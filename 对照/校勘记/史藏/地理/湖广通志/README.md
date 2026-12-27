@@ -7,17 +7,17 @@ kanripo_id: "KR2k0046"
 kanripo_title: "湖廣通志"
 base_edition: "WYG"
 coverage_daizhige: 0.9944
-coverage_kanripo: 0.993
-variants: 909
-missing_in_daizhige: 1424
-missing_in_kanripo: 472
+coverage_kanripo: 0.9951
+variants: 910
+missing_in_daizhige: 469
+missing_in_kanripo: 471
 long_blocks: 1
-repaired: 4771
-restored: 2184
+repaired: 4773
+restored: 0
 parts: 2
 ---
 
 # 湖广通志 校勘记
 
-- [001](001.md) 【耒阳州常寜州】 … 湖广通志卷五十四
-- [002](002.md) 湖广通志卷五十六 … 湖广通志卷一百六
+- [001](001.md) 【耒阳州常寜州】 … 湖广通志卷八十七
+- [002](002.md) 湖广通志卷八十八 … 湖广通志卷一百六

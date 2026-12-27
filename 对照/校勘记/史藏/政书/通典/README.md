@@ -6,11 +6,11 @@ kanripo: "Kanripo/KR2 史部/KR2m 政書類/KR2m0001 通典/README.md"
 kanripo_id: "KR2m0001"
 kanripo_title: "通典"
 base_edition: "WYG"
-coverage_daizhige: 0.9508
+coverage_daizhige: 0.9506
 coverage_kanripo: 0.9786
-variants: 15025
-missing_in_daizhige: 6726
-missing_in_kanripo: 7378
+variants: 15021
+missing_in_daizhige: 6455
+missing_in_kanripo: 7382
 long_blocks: 73
 repaired: 0
 restored: 10

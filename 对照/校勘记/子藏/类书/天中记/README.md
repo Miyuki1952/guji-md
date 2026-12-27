@@ -7,18 +7,17 @@ kanripo_id: "KR3k0049"
 kanripo_title: "天中記"
 base_edition: "WYG"
 coverage_daizhige: 0.9954
-coverage_kanripo: 0.9908
-variants: 420
-missing_in_daizhige: 3319
-missing_in_kanripo: 82
+coverage_kanripo: 0.9957
+variants: 405
+missing_in_daizhige: 60
+missing_in_kanripo: 83
 long_blocks: 0
-repaired: 6232
-restored: 3938
-parts: 3
+repaired: 6252
+restored: 0
+parts: 2
 ---
 
 # 天中记 校勘记
 
-- [001](001.md) 天中记卷一 … 天中记卷二十九
-- [002](002.md) 天中记卷三十 … 天中记卷五十三
-- [003](003.md) 天中记卷五十四 … 【阙】
+- [001](001.md) 天中记卷一 … 天中记卷五十四
+- [002](002.md) 天中记卷五十五 … 【阙】

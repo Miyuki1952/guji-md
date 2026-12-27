@@ -7,17 +7,17 @@ kanripo_id: "KR2k0052"
 kanripo_title: "四川通志"
 base_edition: "WYG"
 coverage_daizhige: 0.9945
-coverage_kanripo: 0.9927
-variants: 420
-missing_in_daizhige: 2067
-missing_in_kanripo: 1099
+coverage_kanripo: 0.9951
+variants: 415
+missing_in_daizhige: 1098
+missing_in_kanripo: 1126
 long_blocks: 4
-repaired: 4218
-restored: 2269
+repaired: 4192
+restored: 0
 parts: 2
 ---
 
 # 四川通志 校勘记
 
-- [001](001.md) 卷四十 … 四川通志卷二十九下
-- [002](002.md) 四川通志卷三十 … 【勅部议覆施行奉防该部议奏】
+- [001](001.md) 卷四十 … 四川通志卷四十四
+- [002](002.md) 四川通志卷四十五 … 【勅部议覆施行奉防该部议奏】

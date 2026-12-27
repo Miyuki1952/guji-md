@@ -6,11 +6,11 @@ kanripo: "Kanripo/KR2 史部/KR2m 政書類/KR2m0002 唐會要/README.md"
 kanripo_id: "KR2m0002"
 kanripo_title: "唐會要"
 base_edition: "WYG"
-coverage_daizhige: 0.9321
+coverage_daizhige: 0.932
 coverage_kanripo: 0.9541
-variants: 17108
-missing_in_daizhige: 4149
-missing_in_kanripo: 6424
+variants: 17106
+missing_in_daizhige: 4037
+missing_in_kanripo: 6427
 long_blocks: 85
 repaired: 0
 restored: 14

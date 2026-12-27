@@ -6,19 +6,18 @@ kanripo: "Kanripo/KR4 集部/KR4h 總集類/KR4h0024 唐文粹/README.md"
 kanripo_id: "KR4h0024"
 kanripo_title: "唐文粹"
 base_edition: "SBCK"
-coverage_daizhige: 0.9728
-coverage_kanripo: 0.9363
-variants: 6436
-missing_in_daizhige: 2535
-missing_in_kanripo: 849
+coverage_daizhige: 0.9726
+coverage_kanripo: 0.9383
+variants: 6478
+missing_in_daizhige: 895
+missing_in_kanripo: 859
 long_blocks: 36
-repaired: 2404
-restored: 29
-parts: 3
+repaired: 2406
+restored: 0
+parts: 2
 ---
 
 # 唐文粹 校勘记
 
-- [001](001.md) 第一章　　　　　　　　　　姚　崇 … 唐文粹卷四十一
-- [002](002.md) 唐文粹卷四十二 … 唐文粹卷九十六
-- [003](003.md) 唐文粹卷九十七
+- [001](001.md) 第一章　　　　　　　　　　姚　崇 … 唐文粹卷四十二
+- [002](002.md) 唐文粹卷五十 … 唐文粹卷九十七

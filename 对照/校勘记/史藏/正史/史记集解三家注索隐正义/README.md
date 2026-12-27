@@ -6,14 +6,14 @@ kanripo: "Kanripo/KR2 史部/KR2a 正史類/KR2a0002 史記集解/README.md"
 kanripo_id: "KR2a0002"
 kanripo_title: "史記集解"
 base_edition: "WYG"
-coverage_daizhige: 0.5303
-coverage_kanripo: 0.85
-variants: 10787
-missing_in_daizhige: 5888
-missing_in_kanripo: 12756
-long_blocks: 1989
+coverage_daizhige: 0.53
+coverage_kanripo: 0.8501
+variants: 10771
+missing_in_daizhige: 5804
+missing_in_kanripo: 12766
+long_blocks: 1993
 repaired: 0
-restored: 3
+restored: 2
 parts: 8
 ---
 

@@ -8,9 +8,9 @@ kanripo_title: "千頃堂書目"
 base_edition: "WYG"
 coverage_daizhige: 0.778
 coverage_kanripo: 0.9041
-variants: 6558
+variants: 6556
 missing_in_daizhige: 2243
-missing_in_kanripo: 7152
+missing_in_kanripo: 7155
 long_blocks: 110
 repaired: 0
 restored: 0

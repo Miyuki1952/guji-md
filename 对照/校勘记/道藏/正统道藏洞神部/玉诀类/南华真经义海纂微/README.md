@@ -9,11 +9,11 @@ base_edition: "HFL"
 coverage_daizhige: 0.9537
 coverage_kanripo: 0.9473
 variants: 7724
-missing_in_daizhige: 285
+missing_in_daizhige: 259
 missing_in_kanripo: 277
 long_blocks: 13
 repaired: 0
-restored: 3
+restored: 0
 parts: 2
 ---
 

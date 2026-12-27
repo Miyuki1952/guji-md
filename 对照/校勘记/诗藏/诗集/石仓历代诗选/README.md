@@ -7,18 +7,18 @@ kanripo_id: "KR4h0117"
 kanripo_title: "石倉歷代詩選"
 base_edition: "WYG"
 coverage_daizhige: 0.9952
-coverage_kanripo: 0.9925
-variants: 1403
-missing_in_daizhige: 2796
+coverage_kanripo: 0.9942
+variants: 1393
+missing_in_daizhige: 523
 missing_in_kanripo: 3
 long_blocks: 0
-repaired: 11734
-restored: 2058
+repaired: 11751
+restored: 0
 parts: 3
 ---
 
 # 石仓历代诗选 校勘记
 
-- [001](001.md) 石仓歴代诗选卷四 … 石仓歴代诗选卷一百七十
-- [002](002.md) 石仓歴代诗选卷一百七十三 … 石仓歴代诗选卷三百六十八
-- [003](003.md) 石仓歴代诗选卷三百六十九 … 石仓歴代诗选卷五百六
+- [001](001.md) 石仓歴代诗选卷四 … 石仓歴代诗选卷二百四十
+- [002](002.md) 石仓歴代诗选卷二百四十八 … 石仓歴代诗选卷四百六十二
+- [003](003.md) 石仓歴代诗选卷四百六十三 … 石仓歴代诗选卷五百六

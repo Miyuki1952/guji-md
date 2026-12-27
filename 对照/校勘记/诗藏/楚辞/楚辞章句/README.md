@@ -6,18 +6,18 @@ kanripo: "Kanripo/KR4 集部/KR4a 楚辭類/KR4a0002 楚辭章句/README.md"
 kanripo_id: "KR4a0002"
 kanripo_title: "楚辭章句"
 base_edition: "SBCK"
-coverage_daizhige: 0.8919
-coverage_kanripo: 0.5073
-variants: 1968
-missing_in_daizhige: 3342
-missing_in_kanripo: 578
+coverage_daizhige: 0.8915
+coverage_kanripo: 0.5088
+variants: 1977
+missing_in_daizhige: 3104
+missing_in_kanripo: 581
 long_blocks: 342
 repaired: 353
-restored: 1
+restored: 0
 parts: 2
 ---
 
 # 楚辞章句 校勘记
 
-- [001](001.md) 离骚经章句第一 … 九辩章句第八
-- [002](002.md) 招魂章句第九 … 九思章句第十七
+- [001](001.md) 离骚经章句第一 … 招魂章句第九
+- [002](002.md) 大招章句第十 … 九思章句第十七

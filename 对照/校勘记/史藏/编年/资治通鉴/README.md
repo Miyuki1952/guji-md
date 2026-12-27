@@ -6,14 +6,14 @@ kanripo: "Kanripo/KR2 史部/KR2b 編年類/KR2b0007 資治通鑑/README.md"
 kanripo_id: "KR2b0007"
 kanripo_title: "資治通鑑"
 base_edition: "SBCK"
-coverage_daizhige: 0.9823
+coverage_daizhige: 0.982
 coverage_kanripo: 0.5674
-variants: 22553
-missing_in_daizhige: 90405
-missing_in_kanripo: 4602
-long_blocks: 5502
+variants: 22349
+missing_in_daizhige: 90170
+missing_in_kanripo: 4842
+long_blocks: 5499
 repaired: 1
-restored: 8
+restored: 4
 parts: 32
 ---
 

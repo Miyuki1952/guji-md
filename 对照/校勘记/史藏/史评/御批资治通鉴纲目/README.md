@@ -6,20 +6,18 @@ kanripo: "Kanripo/KR2 史部/KR2o 史評類/KR2o0020 御批資治通鑑綱目/RE
 kanripo_id: "KR2o0020"
 kanripo_title: "御批資治通鑑綱目"
 base_edition: "WYG"
-coverage_daizhige: 0.9957
-coverage_kanripo: 0.9931
-variants: 612
-missing_in_daizhige: 2141
-missing_in_kanripo: 223
+coverage_daizhige: 0.9956
+coverage_kanripo: 0.9958
+variants: 606
+missing_in_daizhige: 205
+missing_in_kanripo: 226
 long_blocks: 0
-repaired: 10565
-restored: 5681
-parts: 4
+repaired: 10571
+restored: 1
+parts: 2
 ---
 
 # 御批资治通鉴纲目 校勘记
 
-- [001](001.md) 御批资治通鉴纲目卷首上 … 御批资治通鉴纲目卷十五
-- [002](002.md) 御批资治通鉴纲目卷十六 … 御批资治通鉴纲目卷三十六上
-- [003](003.md) 御批资治通鉴纲目卷三十六下 … 【追諡曰唐哀皇帝】
-- [004](004.md) ○六月梁杀其金吾将军王师范夷其族 … 【浚汴口导河流逹于淮于是江淮舟檝始通】
+- [001](001.md) 御批资治通鉴纲目卷首上 … 【居崇训宫】
+- [002](002.md) 【浮山堰士卒死者什七八】 … 【浚汴口导河流逹于淮于是江淮舟檝始通】

@@ -6,14 +6,14 @@ kanripo: "Kanripo/KR5 道部/KR5e 太平部/KR5e0065 孫真人備急千金要方
 kanripo_id: "KR5e0065"
 kanripo_title: "孫真人備急千金要方"
 base_edition: "HFL"
-coverage_daizhige: 0.8293
+coverage_daizhige: 0.829
 coverage_kanripo: 0.9402
-variants: 4128
-missing_in_daizhige: 619
-missing_in_kanripo: 641
+variants: 4129
+missing_in_daizhige: 466
+missing_in_kanripo: 642
 long_blocks: 92
 repaired: 0
-restored: 4
+restored: 0
 parts: 2
 ---
 

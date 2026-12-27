@@ -6,11 +6,11 @@ kanripo: "Kanripo/KR1 經部/KR1d 禮類/KR1d0053 禮記注疏/README.md"
 kanripo_id: "KR1d0053"
 kanripo_title: "禮記注疏"
 base_edition: "WYG"
-coverage_daizhige: 0.9093
+coverage_daizhige: 0.9092
 coverage_kanripo: 0.8757
-variants: 11271
-missing_in_daizhige: 10833
-missing_in_kanripo: 4791
+variants: 11268
+missing_in_daizhige: 10809
+missing_in_kanripo: 4794
 long_blocks: 684
 repaired: 0
 restored: 1

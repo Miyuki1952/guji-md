@@ -6,11 +6,11 @@ kanripo: "Kanripo/KR1 經部/KR1c 詩類/KR1c0004 毛詩注疏/README.md"
 kanripo_id: "KR1c0004"
 kanripo_title: "毛詩注疏"
 base_edition: "WYG"
-coverage_daizhige: 0.8772
+coverage_daizhige: 0.8771
 coverage_kanripo: 0.8726
-variants: 9091
-missing_in_daizhige: 4564
-missing_in_kanripo: 6460
+variants: 9087
+missing_in_daizhige: 4532
+missing_in_kanripo: 6464
 long_blocks: 273
 repaired: 0
 restored: 657

@@ -7,10 +7,10 @@ kanripo_id: "KR4h0034"
 kanripo_title: "樂府詩集"
 base_edition: "SBCK"
 coverage_daizhige: 0.9759
-coverage_kanripo: 0.7881
-variants: 2913
-missing_in_daizhige: 1630
-missing_in_kanripo: 1128
+coverage_kanripo: 0.7882
+variants: 2909
+missing_in_daizhige: 1615
+missing_in_kanripo: 1135
 long_blocks: 18
 repaired: 0
 restored: 0

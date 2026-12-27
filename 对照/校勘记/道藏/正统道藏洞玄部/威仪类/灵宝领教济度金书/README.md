@@ -6,14 +6,14 @@ kanripo: "Kanripo/KR5 道部/KR5b 洞玄部/KR5b0150 靈寶領教濟度金書/RE
 kanripo_id: "KR5b0150"
 kanripo_title: "靈寶領教濟度金書"
 base_edition: "HFL"
-coverage_daizhige: 0.3995
+coverage_daizhige: 0.3994
 coverage_kanripo: 0.5695
-variants: 5350
-missing_in_daizhige: 1044
-missing_in_kanripo: 1409
-long_blocks: 10
+variants: 5353
+missing_in_daizhige: 981
+missing_in_kanripo: 1408
+long_blocks: 13
 repaired: 0
-restored: 27
+restored: 5
 parts: 2
 ---
 

@@ -7,18 +7,17 @@ kanripo_id: "KR2c0012"
 kanripo_title: "平定準噶爾方略"
 base_edition: "WYG"
 coverage_daizhige: 0.9911
-coverage_kanripo: 0.99
+coverage_kanripo: 0.9921
 variants: 234
-missing_in_daizhige: 577
+missing_in_daizhige: 126
 missing_in_kanripo: 109
 long_blocks: 7
 repaired: 9285
-restored: 2335
-parts: 3
+restored: 0
+parts: 2
 ---
 
 # 平定准噶尔方略 校勘记
 
-- [001](001.md) 卷六 … 平定准噶尔方略正编卷二十三
-- [002](002.md) 平定准噶尔方略正编卷二十四 … 平定准噶尔方略续编卷二十二
-- [003](003.md) 平定准噶尔方略续编卷二十三 … 平定准噶尔方略续编卷三十二
+- [001](001.md) 卷六 … 平定准噶尔方略正编卷三十五
+- [002](002.md) 平定准噶尔方略正编卷三十六 … 平定准噶尔方略续编卷三十二

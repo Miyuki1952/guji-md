@@ -7,17 +7,17 @@ kanripo_id: "KR3k0008"
 kanripo_title: "白孔六帖"
 base_edition: "WYG"
 coverage_daizhige: 0.9954
-coverage_kanripo: 0.9928
-variants: 478
-missing_in_daizhige: 1899
+coverage_kanripo: 0.9955
+variants: 475
+missing_in_daizhige: 209
 missing_in_kanripo: 202
 long_blocks: 0
-repaired: 5739
-restored: 2196
+repaired: 5745
+restored: 0
 parts: 2
 ---
 
 # 白孔六帖 校勘记
 
-- [001](001.md) 白孔六帖卷一　　　　唐　白居易　原本 … 白孔六帖卷五十七
-- [002](002.md) 白孔六帖卷五十八　　唐　白居易　原本 … 白孔六帖卷一百　　　唐　白居易　原本
+- [001](001.md) 白孔六帖卷一　　　　唐　白居易　原本 … 白孔六帖卷九十三
+- [002](002.md) 白孔六帖卷九十四　　唐　白居易　原本 … 白孔六帖卷一百　　　唐　白居易　原本

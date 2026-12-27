@@ -7,17 +7,17 @@ kanripo_id: "KR4c0015"
 kanripo_title: "九家集注杜詩"
 base_edition: "WYG"
 coverage_daizhige: 0.9923
-coverage_kanripo: 0.9895
-variants: 217
-missing_in_daizhige: 2580
-missing_in_kanripo: 1840
+coverage_kanripo: 0.9921
+variants: 200
+missing_in_daizhige: 1898
+missing_in_kanripo: 1857
 long_blocks: 0
-repaired: 2660
-restored: 774
+repaired: 2663
+restored: 2
 parts: 2
 ---
 
 # 九家集注杜诗 校勘记
 
-- [001](001.md) 【龙所以驾日车淮南子谓之六螭】 … 【曰挂星查羽仙栖息栖上】
-- [002](002.md) 【赵云房琯摘汉州刺史召而死于道赠太尉】 … 九家集注杜诗卷三十五
+- [001](001.md) 【龙所以驾日车淮南子谓之六螭】 … 【赵云房琯摘汉州刺史召而死于道赠太尉】
+- [002](002.md) 【赵云楚辞曰与佳期兮夕张谢玄晖诗佳期怅何许】 … 九家集注杜诗卷三十五

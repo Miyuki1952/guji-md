@@ -7,18 +7,17 @@ kanripo_id: "KR2k0008"
 kanripo_title: "明一統志"
 base_edition: "WYG"
 coverage_daizhige: 0.9912
-coverage_kanripo: 0.9933
-variants: 489
-missing_in_daizhige: 2798
-missing_in_kanripo: 440
+coverage_kanripo: 0.996
+variants: 481
+missing_in_daizhige: 444
+missing_in_kanripo: 443
 long_blocks: 1
-repaired: 7166
-restored: 3562
-parts: 3
+repaired: 7171
+restored: 0
+parts: 2
 ---
 
 # 明一统志 校勘记
 
-- [001](001.md) 明一统志卷一 … 明一统志卷三十二
-- [002](002.md) 明一统志卷三十三 … 明一统志卷七十三
-- [003](003.md) 明一统志卷七十四 … 明一统志卷九十
+- [001](001.md) 明一统志卷一 … 【粮一十九万四千石零】
+- [002](002.md) 【粮一十七万石零】 … 明一统志卷九十

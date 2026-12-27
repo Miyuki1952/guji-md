@@ -6,14 +6,14 @@ kanripo: "Kanripo/KR4 集部/KR4h 總集類/KR4h0040 宋文鑑/README.md"
 kanripo_id: "KR4h0040"
 kanripo_title: "宋文鑑"
 base_edition: "SBCK"
-coverage_daizhige: 0.977
-coverage_kanripo: 0.9268
-variants: 8535
-missing_in_daizhige: 3298
-missing_in_kanripo: 1681
+coverage_daizhige: 0.9768
+coverage_kanripo: 0.9278
+variants: 8594
+missing_in_daizhige: 2240
+missing_in_kanripo: 1694
 long_blocks: 144
-repaired: 2746
-restored: 13
+repaired: 2747
+restored: 1
 parts: 4
 ---
 

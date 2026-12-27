@@ -8,9 +8,9 @@ kanripo_title: "欽定皇朝通志"
 base_edition: "WYG"
 coverage_daizhige: 0.941
 coverage_kanripo: 0.9612
-variants: 7000
+variants: 6999
 missing_in_daizhige: 1722
-missing_in_kanripo: 2361
+missing_in_kanripo: 2362
 long_blocks: 14
 repaired: 0
 restored: 2

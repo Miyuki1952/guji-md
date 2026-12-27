@@ -6,19 +6,18 @@ kanripo: "Kanripo/KR3 子部/KR3e 醫家類/KR3e0078 證治準繩/README.md"
 kanripo_id: "KR3e0078"
 kanripo_title: "證治準繩"
 base_edition: "WYG"
-coverage_daizhige: 0.9956
-coverage_kanripo: 0.9927
-variants: 296
-missing_in_daizhige: 3803
-missing_in_kanripo: 375
+coverage_daizhige: 0.9955
+coverage_kanripo: 0.9958
+variants: 286
+missing_in_daizhige: 317
+missing_in_kanripo: 377
 long_blocks: 0
-repaired: 6781
-restored: 2178
-parts: 3
+repaired: 6794
+restored: 0
+parts: 2
 ---
 
 # 证治准绳 校勘记
 
-- [001](001.md) 证治准绳卷一 … 证治凖绳卷五十一
-- [002](002.md) 证治准绳卷五十二 … 证治准绳卷一百五
-- [003](003.md) 【数而似淋者肠痈也即肺痈肝痈之属】 … 证治凖绳卷一百二十
+- [001](001.md) 证治准绳卷一 … 【各等分】
+- [002](002.md) 【各一分】 … 证治凖绳卷一百二十

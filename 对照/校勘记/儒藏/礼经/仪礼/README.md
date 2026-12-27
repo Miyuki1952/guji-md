@@ -6,10 +6,10 @@ kanripo: "Kanripo/KR1 經部/KR1d 禮類/KR1d0026 儀禮/README.md"
 kanripo_id: "KR1d0026"
 kanripo_title: "儀禮"
 base_edition: "SBCK"
-coverage_daizhige: 0.9686
+coverage_daizhige: 0.9685
 coverage_kanripo: 0.3895
 variants: 334
-missing_in_daizhige: 3376
+missing_in_daizhige: 3372
 missing_in_kanripo: 78
 long_blocks: 232
 repaired: 0

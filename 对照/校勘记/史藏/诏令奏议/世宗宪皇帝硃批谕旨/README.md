@@ -7,20 +7,19 @@ kanripo_id: "KR2f0009"
 kanripo_title: "世宗憲皇帝硃批諭旨"
 base_edition: "WYG"
 coverage_daizhige: 0.9924
-coverage_kanripo: 0.9914
-variants: 983
-missing_in_daizhige: 3485
-missing_in_kanripo: 245
+coverage_kanripo: 0.9934
+variants: 979
+missing_in_daizhige: 112
+missing_in_kanripo: 244
 long_blocks: 0
-repaired: 20984
-restored: 3244
-parts: 5
+repaired: 20989
+restored: 0
+parts: 4
 ---
 
 # 世宗宪皇帝硃批谕旨 校勘记
 
-- [001](001.md) 硃批谕防卷一上 … 硃批谕防卷四十一
-- [002](002.md) 硃批谕防卷四十二 … 硃批谕防卷一百六
-- [003](003.md) 硃批谕防卷一百二十一 … 【此细事也】
-- [004](004.md) 硃批谕旨卷一百二十九 … 硃批谕旨卷一百八十三
-- [005](005.md) 硃批谕防卷一百八十六 … 【臣】
+- [001](001.md) 硃批谕防卷一上 … 硃批谕旨卷五十七
+- [002](002.md) 硃批谕防卷五十七 … 硃批谕旨卷一百二十六之五
+- [003](003.md) 硃批谕防卷一百二十六之十二 … 硃批谕旨卷一百七十六之四
+- [004](004.md) 【臣】 … 【臣】

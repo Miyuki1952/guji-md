@@ -6,11 +6,11 @@ kanripo: "Kanripo/KR2 史部/KR2a 正史類/KR2a0035 金史/README.md"
 kanripo_id: "KR2a0035"
 kanripo_title: "金史"
 base_edition: "WYG"
-coverage_daizhige: 0.9481
-coverage_kanripo: 0.9384
-variants: 21613
-missing_in_daizhige: 3271
-missing_in_kanripo: 2556
+coverage_daizhige: 0.948
+coverage_kanripo: 0.9385
+variants: 21582
+missing_in_daizhige: 3205
+missing_in_kanripo: 2606
 long_blocks: 31
 repaired: 0
 restored: 85

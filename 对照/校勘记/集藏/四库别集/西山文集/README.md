@@ -6,14 +6,14 @@ kanripo: "Kanripo/KR4 集部/KR4d 別集類-宋/KR4d0306 西山文集/README.md"
 kanripo_id: "KR4d0306"
 kanripo_title: "西山文集"
 base_edition: "SBCK"
-coverage_daizhige: 0.913
-coverage_kanripo: 0.9453
-variants: 5225
-missing_in_daizhige: 1048
-missing_in_kanripo: 523
+coverage_daizhige: 0.9128
+coverage_kanripo: 0.9462
+variants: 5296
+missing_in_daizhige: 537
+missing_in_kanripo: 522
 long_blocks: 16
 repaired: 1638
-restored: 8
+restored: 0
 parts: 2
 ---
 

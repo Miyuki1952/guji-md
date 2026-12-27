@@ -7,18 +7,18 @@ kanripo_id: "KR2k0043"
 kanripo_title: "江西通志"
 base_edition: "WYG"
 coverage_daizhige: 0.9939
-coverage_kanripo: 0.9939
-variants: 858
-missing_in_daizhige: 2539
-missing_in_kanripo: 441
+coverage_kanripo: 0.9956
+variants: 855
+missing_in_daizhige: 342
+missing_in_kanripo: 443
 long_blocks: 10
-repaired: 10464
-restored: 2418
+repaired: 10471
+restored: 0
 parts: 3
 ---
 
 # 江西通志 校勘记
 
-- [001](001.md) 江西通志卷首之一 … 江西通志卷五十
-- [002](002.md) 江西通志卷五十一 … 江西通志卷一百十二
-- [003](003.md) 江西通志卷一百十三 … 江西通志卷一百六十二
+- [001](001.md) 江西通志卷首之一 … 江西通志卷六十二
+- [002](002.md) 江西通志卷六十三 … 江西通志卷一百五十九
+- [003](003.md) 江西通志卷一百六十 … 江西通志卷一百六十二

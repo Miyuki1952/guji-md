@@ -6,11 +6,11 @@ kanripo: "Kanripo/KR3 子部/KR3j 雜家類/KR3j0181 事實類苑/README.md"
 kanripo_id: "KR3j0181"
 kanripo_title: "事實類苑"
 base_edition: "WYG"
-coverage_daizhige: 0.6758
+coverage_daizhige: 0.6757
 coverage_kanripo: 0.9313
-variants: 8442
-missing_in_daizhige: 1795
-missing_in_kanripo: 5014
+variants: 8440
+missing_in_daizhige: 1761
+missing_in_kanripo: 5015
 long_blocks: 86
 repaired: 0
 restored: 0

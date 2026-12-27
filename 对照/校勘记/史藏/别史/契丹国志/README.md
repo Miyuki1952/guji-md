@@ -9,7 +9,7 @@ base_edition: "WYG"
 coverage_daizhige: 0.6181
 coverage_kanripo: 0.7057
 variants: 3139
-missing_in_daizhige: 1321
+missing_in_daizhige: 1319
 missing_in_kanripo: 1884
 long_blocks: 110
 repaired: 0

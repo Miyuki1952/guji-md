@@ -6,11 +6,11 @@ kanripo: "Kanripo/KR2 史部/KR2m 政書類/KR2m0006 西漢會要/README.md"
 kanripo_id: "KR2m0006"
 kanripo_title: "西漢會要"
 base_edition: "WYG"
-coverage_daizhige: 0.9676
+coverage_daizhige: 0.9675
 coverage_kanripo: 0.963
-variants: 3681
-missing_in_daizhige: 1002
-missing_in_kanripo: 1401
+variants: 3671
+missing_in_daizhige: 983
+missing_in_kanripo: 1413
 long_blocks: 3
 repaired: 0
 restored: 4

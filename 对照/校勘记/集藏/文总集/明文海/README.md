@@ -7,18 +7,17 @@ kanripo_id: "KR4h0152"
 kanripo_title: "明文海"
 base_edition: "WYG"
 coverage_daizhige: 0.9962
-coverage_kanripo: 0.9934
-variants: 1072
-missing_in_daizhige: 2437
+coverage_kanripo: 0.9953
+variants: 1067
+missing_in_daizhige: 521
 missing_in_kanripo: 4
 long_blocks: 0
-repaired: 9422
-restored: 2603
-parts: 3
+repaired: 9446
+restored: 0
+parts: 2
 ---
 
 # 明文海 校勘记
 
-- [001](001.md) 明文海卷一 … 明文海卷一百八十六　　　余姚黄宗羲编书四十
-- [002](002.md) 明文海卷一百八十六 … 明文海卷三百八十五
-- [003](003.md) 明文海卷三百八十六　　　余姚黄宗羲编记六十 … 明文海卷四百七十二　　　余姚黄宗羲编墓文四十四
+- [001](001.md) 明文海卷一 … 明文海卷二百三十八　余姚黄宗羲编
+- [002](002.md) 明文海卷二百五十三　　余姚黄宗羲编序四十四 … 明文海卷四百七十二　　　余姚黄宗羲编墓文四十四

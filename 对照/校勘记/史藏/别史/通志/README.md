@@ -7,21 +7,20 @@ kanripo_id: "KR2d0006"
 kanripo_title: "通志"
 base_edition: "WYG"
 coverage_daizhige: 0.994
-coverage_kanripo: 0.9926
-variants: 1841
-missing_in_daizhige: 6142
-missing_in_kanripo: 2591
+coverage_kanripo: 0.9946
+variants: 1815
+missing_in_daizhige: 2645
+missing_in_kanripo: 2616
 long_blocks: 5
-repaired: 19910
-restored: 5507
-parts: 6
+repaired: 19934
+restored: 6
+parts: 5
 ---
 
 # 通志 校勘记
 
-- [001](001.md) 卷第九　　呉纪 … 通志卷四十
-- [002](002.md) 地理略第一 … 宗室传第三
-- [003](003.md) 宗室传第四 … 通志卷一百十一下
-- [004](004.md) 列传第二十五 … 通志卷一百三十七
-- [005](005.md) 通志卷一百三十八 … 通志卷一百六十六
-- [006](006.md) 孝友传第一 … 四夷传第七
+- [001](001.md) 卷第九　　呉纪 … 通志卷五十八
+- [002](002.md) 选举略第二 … 通志卷九十九
+- [003](003.md) 列传第十三 … 通志卷一百三十六
+- [004](004.md) 通志卷一百三十七 … 通志卷一百七十七
+- [005](005.md) 隠逸传第二 … 四夷传第七

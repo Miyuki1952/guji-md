@@ -6,14 +6,14 @@ kanripo: "Kanripo/KR1 經部/KR1j 小學類/KR1j0055 重修廣韻/README.md"
 kanripo_id: "KR1j0055"
 kanripo_title: "重修廣韻"
 base_edition: "WYG"
-coverage_daizhige: 0.9455
-coverage_kanripo: 0.9552
-variants: 876
-missing_in_daizhige: 1514
-missing_in_kanripo: 4612
+coverage_daizhige: 0.9457
+coverage_kanripo: 0.969
+variants: 868
+missing_in_daizhige: 273
+missing_in_kanripo: 4758
 long_blocks: 0
-repaired: 3907
-restored: 83
+repaired: 4005
+restored: 0
 parts: 2
 ---
 

@@ -6,14 +6,14 @@ kanripo: "Kanripo/KR2 史部/KR2b 編年類/KR2b0007 資治通鑑/README.md"
 kanripo_id: "KR2b0007"
 kanripo_title: "資治通鑑"
 base_edition: "SBCK"
-coverage_daizhige: 0.9715
+coverage_daizhige: 0.9713
 coverage_kanripo: 0.9794
-variants: 41942
-missing_in_daizhige: 10831
+variants: 41940
+missing_in_daizhige: 10286
 missing_in_kanripo: 11321
 long_blocks: 87
 repaired: 1
-restored: 40
+restored: 29
 parts: 13
 ---
 
@@ -28,7 +28,7 @@ parts: 13
 - [007](007.md) 资治通鉴卷第一百六十九 … 资治通鉴卷第一百八十九
 - [008](008.md) 资治通鉴卷第一百九十 … 资治通鉴卷第二百三
 - [009](009.md) 资治通鉴卷第二百四
-- [010](010.md) - 殆缺 吐蕃限河源军〔∅｜資治通鑑卷二百二十卷
-- [011](011.md) - 异文 寿元年改广饶〔日｜曰〕东海避太子讳
-- [012](012.md) - 异文 排比收复潞州〔便｜使〕逦迤赴太原进
-- [013](013.md) - 京缺 帝下干佑三年〔庚戍九五零｜∅〕春正月丁
+- [010](010.md) - 京缺 之上干元二年〔己亥七五九｜∅〕春正月己
+- [011](011.md) - 殆缺 之孙也刘正臣〔∅｜見〕二百一十七卷
+- [012](012.md) - 京缺 好于梁命袭吉〔为书｜∅〕以贻梁祖书辞
+- [013](013.md) - 异文 人非能灭其租〔赋｜税〕除其繇役也繇

@@ -6,14 +6,14 @@ kanripo: "Kanripo/KR4 集部/KR4h 總集類/KR4h0081 元文類/README.md"
 kanripo_id: "KR4h0081"
 kanripo_title: "元文類"
 base_edition: "SBCK"
-coverage_daizhige: 0.9597
-coverage_kanripo: 0.9716
-variants: 6988
-missing_in_daizhige: 1275
-missing_in_kanripo: 844
+coverage_daizhige: 0.9595
+coverage_kanripo: 0.9727
+variants: 7011
+missing_in_daizhige: 640
+missing_in_kanripo: 851
 long_blocks: 13
-repaired: 1371
-restored: 9
+repaired: 1375
+restored: 0
 parts: 2
 ---
 

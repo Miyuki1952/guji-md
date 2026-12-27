@@ -7,13 +7,13 @@ kanripo_id: "KR3l0118"
 kanripo_title: "太平廣記"
 base_edition: "WYG"
 coverage_daizhige: 0.9246
-coverage_kanripo: 0.921
-variants: 13737
-missing_in_daizhige: 2944
+coverage_kanripo: 0.9211
+variants: 13736
+missing_in_daizhige: 2890
 missing_in_kanripo: 5546
 long_blocks: 448
 repaired: 0
-restored: 5
+restored: 4
 parts: 5
 ---
 

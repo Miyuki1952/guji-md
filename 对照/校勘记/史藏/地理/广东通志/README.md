@@ -7,18 +7,17 @@ kanripo_id: "KR2k0053"
 kanripo_title: "廣東通志"
 base_edition: "WYG"
 coverage_daizhige: 0.9918
-coverage_kanripo: 0.9905
-variants: 1009
-missing_in_daizhige: 3032
-missing_in_kanripo: 2295
+coverage_kanripo: 0.9923
+variants: 998
+missing_in_daizhige: 2304
+missing_in_kanripo: 2300
 long_blocks: 7
-repaired: 4876
-restored: 1758
-parts: 3
+repaired: 4879
+restored: 0
+parts: 2
 ---
 
 # 广东通志 校勘记
 
-- [001](001.md) 卷六十四 … 广东通志卷三十二
-- [002](002.md) 广东通志卷三十三 … 广东通志卷五十三
-- [003](003.md) 广东通志卷五十四 … 广东通志卷六十四
+- [001](001.md) 卷六十四 … 广东通志卷三十六
+- [002](002.md) 广东通志卷三十七 … 广东通志卷六十四

@@ -8,9 +8,9 @@ kanripo_title: "文選註"
 base_edition: "WYG"
 coverage_daizhige: 0.9777
 coverage_kanripo: 0.9669
-variants: 15614
-missing_in_daizhige: 6175
-missing_in_kanripo: 2355
+variants: 15604
+missing_in_daizhige: 6108
+missing_in_kanripo: 2370
 long_blocks: 13
 repaired: 0
 restored: 18

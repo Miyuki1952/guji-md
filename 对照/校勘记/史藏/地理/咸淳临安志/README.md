@@ -6,11 +6,11 @@ kanripo: "Kanripo/KR2 史部/KR2k 地理類/KR2k0022 咸淳臨安志/README.md"
 kanripo_id: "KR2k0022"
 kanripo_title: "咸淳臨安志"
 base_edition: "WYG"
-coverage_daizhige: 0.8089
+coverage_daizhige: 0.8087
 coverage_kanripo: 0.9734
-variants: 9169
-missing_in_daizhige: 1710
-missing_in_kanripo: 2737
+variants: 9143
+missing_in_daizhige: 1669
+missing_in_kanripo: 2772
 long_blocks: 22
 repaired: 0
 restored: 0

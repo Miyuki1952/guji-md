@@ -7,18 +7,17 @@ kanripo_id: "KR2m0014"
 kanripo_title: "欽定續文獻通考"
 base_edition: "WYG"
 coverage_daizhige: 0.9956
-coverage_kanripo: 0.9931
-variants: 634
-missing_in_daizhige: 2987
-missing_in_kanripo: 508
+coverage_kanripo: 0.996
+variants: 595
+missing_in_daizhige: 552
+missing_in_kanripo: 559
 long_blocks: 0
-repaired: 7867
-restored: 4753
-parts: 3
+repaired: 7870
+restored: 14
+parts: 2
 ---
 
 # 钦定续文献通考 校勘记
 
-- [001](001.md) 卷十五【至】卷十七 … 钦定续文献通考卷八十六
-- [002](002.md) 钦定续文献通考卷八十七 … 钦定续文献通考卷二百四
-- [003](003.md) 钦定续文献通考卷二百五 … 钦定续文献通考卷二百五十
+- [001](001.md) 卷二百二十九【至】卷二百三十六 … 钦定续文献通考卷一百三十五
+- [002](002.md) 钦定续文献通考卷一百三十六 … 钦定续文献通考卷二百五十

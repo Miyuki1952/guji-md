@@ -6,11 +6,11 @@ kanripo: "Kanripo/KR2 史部/KR2m 政書類/KR2m0016 欽定續通典/README.md"
 kanripo_id: "KR2m0016"
 kanripo_title: "欽定續通典"
 base_edition: "WYG"
-coverage_daizhige: 0.9305
+coverage_daizhige: 0.9304
 coverage_kanripo: 0.9731
-variants: 10506
-missing_in_daizhige: 2294
-missing_in_kanripo: 5873
+variants: 10502
+missing_in_daizhige: 2293
+missing_in_kanripo: 5889
 long_blocks: 67
 repaired: 0
 restored: 3

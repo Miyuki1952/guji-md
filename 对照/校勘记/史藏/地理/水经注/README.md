@@ -8,9 +8,9 @@ kanripo_title: "水經注"
 base_edition: "SBCK"
 coverage_daizhige: 0.9602
 coverage_kanripo: 0.7891
-variants: 7129
-missing_in_daizhige: 6771
-missing_in_kanripo: 1024
+variants: 7128
+missing_in_daizhige: 6765
+missing_in_kanripo: 1025
 long_blocks: 64
 repaired: 0
 restored: 0

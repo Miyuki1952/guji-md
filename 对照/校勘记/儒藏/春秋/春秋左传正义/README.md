@@ -6,11 +6,11 @@ kanripo: "Kanripo/KR1 經部/KR1e 春秋類/KR1e0004 春秋左傳注疏/README.m
 kanripo_id: "KR1e0004"
 kanripo_title: "春秋左傳注疏"
 base_edition: "WYG"
-coverage_daizhige: 0.9628
+coverage_daizhige: 0.9627
 coverage_kanripo: 0.898
-variants: 7894
-missing_in_daizhige: 21976
-missing_in_kanripo: 5157
+variants: 7889
+missing_in_daizhige: 21956
+missing_in_kanripo: 5163
 long_blocks: 230
 repaired: 0
 restored: 1

@@ -6,14 +6,14 @@ kanripo: "Kanripo/KR5 道部/KR5g 正一部/KR5g0029 道法會元/README.md"
 kanripo_id: "KR5g0029"
 kanripo_title: "道法會元"
 base_edition: "HFL"
-coverage_daizhige: 0.9721
+coverage_daizhige: 0.9704
 coverage_kanripo: 0.9663
-variants: 10129
-missing_in_daizhige: 4408
-missing_in_kanripo: 4047
+variants: 10109
+missing_in_daizhige: 3447
+missing_in_kanripo: 4042
 long_blocks: 30
 repaired: 0
-restored: 124
+restored: 49
 parts: 4
 ---
 

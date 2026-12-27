@@ -7,19 +7,18 @@ kanripo_id: "KR2k0049"
 kanripo_title: "山西通志"
 base_edition: "WYG"
 coverage_daizhige: 0.996
-coverage_kanripo: 0.9942
-variants: 1224
-missing_in_daizhige: 3201
-missing_in_kanripo: 370
+coverage_kanripo: 0.9966
+variants: 1218
+missing_in_daizhige: 254
+missing_in_kanripo: 374
 long_blocks: 1
-repaired: 10413
-restored: 5757
-parts: 4
+repaired: 10420
+restored: 1
+parts: 3
 ---
 
 # 山西通志 校勘记
 
-- [001](001.md) 【御制第一百八十二卷诏勅制诰第一百八十三卷】 … 山西通志卷七十六
-- [002](002.md) 山西通志卷七十七 … 山西通志卷一百三十五
-- [003](003.md) 山西通志卷一百三十六 … 山西通志卷二百七
-- [004](004.md) 山西通志卷二百八 … 山西通志卷二百二十九
+- [001](001.md) 【御制第一百八十二卷诏勅制诰第一百八十三卷】 … 山西通志卷一百十九
+- [002](002.md) 山西通志卷一百二十 … 山西通志卷二百七
+- [003](003.md) 山西通志卷二百八 … 山西通志卷二百二十九

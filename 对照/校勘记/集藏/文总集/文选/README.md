@@ -6,14 +6,14 @@ kanripo: "Kanripo/KR4 集部/KR4h 總集類/KR4h0002 文選註/README.md"
 kanripo_id: "KR4h0002"
 kanripo_title: "文選註"
 base_edition: "WYG"
-coverage_daizhige: 0.8236
+coverage_daizhige: 0.8235
 coverage_kanripo: 0.9779
 variants: 13495
-missing_in_daizhige: 4174
+missing_in_daizhige: 4053
 missing_in_kanripo: 2478
 long_blocks: 475
 repaired: 0
-restored: 66
+restored: 59
 parts: 4
 ---
 

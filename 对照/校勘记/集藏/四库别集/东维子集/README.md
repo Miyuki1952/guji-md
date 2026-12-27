@@ -7,10 +7,10 @@ kanripo_id: "KR4d0585"
 kanripo_title: "東維子集"
 base_edition: "SBCK"
 coverage_daizhige: 0.9319
-coverage_kanripo: 0.8689
-variants: 5122
-missing_in_daizhige: 643
-missing_in_kanripo: 926
+coverage_kanripo: 0.869
+variants: 5115
+missing_in_daizhige: 639
+missing_in_kanripo: 937
 long_blocks: 14
 repaired: 0
 restored: 0

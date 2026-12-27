@@ -9,7 +9,7 @@ base_edition: "SBCK"
 coverage_daizhige: 0.5426
 coverage_kanripo: 0.8033
 variants: 3334
-missing_in_daizhige: 1051
+missing_in_daizhige: 1050
 missing_in_kanripo: 7719
 long_blocks: 106
 repaired: 0

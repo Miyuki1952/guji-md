@@ -6,20 +6,20 @@ kanripo: "Kanripo/KR4 集部/KR4h 總集類/KR4h0002 文選註/README.md"
 kanripo_id: "KR4h0002"
 kanripo_title: "文選註"
 base_edition: "WYG"
-coverage_daizhige: 0.9778
-coverage_kanripo: 0.9659
-variants: 15423
-missing_in_daizhige: 3235
-missing_in_kanripo: 2455
+coverage_daizhige: 0.9772
+coverage_kanripo: 0.966
+variants: 15185
+missing_in_daizhige: 2989
+missing_in_kanripo: 2801
 long_blocks: 16
 repaired: 0
-restored: 16
+restored: 13
 parts: 4
 ---
 
 # 文选昭明文选 校勘记
 
-- [001](001.md) 卷六十　行状　吊文　祭文 … 【思旧赋（并序）】
-- [002](002.md) 【叹逝赋（并序）】 … 【山鬼】
-- [003](003.md) 【涉江】 … 【史述赞三首】
-- [004](004.md) 【述高纪第一】 … 【祭古冢文（并序）】
+- [001](001.md) 卷六十　行状　吊文　祭文 … 卷十六　志下　哀伤
+- [002](002.md) 【志下】 … 卷三二　骚上
+- [003](003.md) 【骚上】 … 【晋纪论晋武帝革命】
+- [004](004.md) 【晋纪总论】 … 【祭古冢文（并序）】

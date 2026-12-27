@@ -7,17 +7,17 @@ kanripo_id: "KR2k0007"
 kanripo_title: "方輿勝覽"
 base_edition: "WYG"
 coverage_daizhige: 0.979
-coverage_kanripo: 0.9762
-variants: 583
-missing_in_daizhige: 2407
-missing_in_kanripo: 1282
+coverage_kanripo: 0.9789
+variants: 581
+missing_in_daizhige: 1575
+missing_in_kanripo: 1288
 long_blocks: 0
 repaired: 2631
-restored: 605
+restored: 0
 parts: 2
 ---
 
 # 方舆胜览 校勘记
 
-- [001](001.md) 卷一 … 方舆胜览卷四十五
-- [002](002.md) 方舆胜览卷四十六　　　　　　宋　祝穆　撰 … 方舆胜覧卷七十　　　　　宋　祝穆　撰
+- [001](001.md) 卷一 … 方舆胜览卷六十
+- [002](002.md) 方舆胜览卷六十一　　　　宋　祝穆　撰 … 方舆胜覧卷七十　　　　　宋　祝穆　撰

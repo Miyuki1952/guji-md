@@ -6,13 +6,13 @@ kanripo: "Kanripo/KR4 集部/KR4c 別集類-唐/KR4c0069 白氏長慶集/README.
 kanripo_id: "KR4c0069"
 kanripo_title: "白氏長慶集"
 base_edition: "SBCK"
-coverage_daizhige: 0.7286
-coverage_kanripo: 0.7259
-variants: 3691
-missing_in_daizhige: 1355
-missing_in_kanripo: 1452
+coverage_daizhige: 0.7285
+coverage_kanripo: 0.7276
+variants: 3685
+missing_in_daizhige: 652
+missing_in_kanripo: 1459
 long_blocks: 50
-repaired: 927
+repaired: 928
 restored: 0
 parts: 2
 ---

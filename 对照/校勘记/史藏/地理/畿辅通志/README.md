@@ -7,17 +7,17 @@ kanripo_id: "KR2k0041"
 kanripo_title: "畿輔通志"
 base_edition: "WYG"
 coverage_daizhige: 0.9896
-coverage_kanripo: 0.9862
-variants: 2569
-missing_in_daizhige: 3722
-missing_in_kanripo: 1227
+coverage_kanripo: 0.9866
+variants: 2573
+missing_in_daizhige: 3557
+missing_in_kanripo: 1244
 long_blocks: 9
 repaired: 0
-restored: 605
+restored: 290
 parts: 2
 ---
 
 # 畿辅通志 校勘记
 
-- [001](001.md) 畿辅通志  卷一 … 书畿辅通志卷六十九
-- [002](002.md) 畿辅通志卷七十 … 卷一百二十
+- [001](001.md) 畿辅通志  卷一 … 畿辅通志卷七十
+- [002](002.md) 畿辅通志卷七十一 … 卷一百二十

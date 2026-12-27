@@ -7,17 +7,17 @@ kanripo_id: "KR3k0029"
 kanripo_title: "羣書考索"
 base_edition: "WYG"
 coverage_daizhige: 0.9959
-coverage_kanripo: 0.9936
-variants: 312
-missing_in_daizhige: 1455
+coverage_kanripo: 0.996
+variants: 310
+missing_in_daizhige: 128
 missing_in_kanripo: 122
 long_blocks: 0
-repaired: 5432
-restored: 2542
+repaired: 5435
+restored: 0
 parts: 2
 ---
 
 # 群书考索 校勘记
 
-- [001](001.md) 羣书考索卷一　　　　　宋　章如愚　撰六经门 … 羣书考索后集卷六十三
-- [002](002.md) 羣书考索后集卷六十四 … 羣书考索别集卷二十五　宋　章如愚　撰邉防门
+- [001](001.md) 羣书考索卷一　　　　　宋　章如愚　撰六经门 … 羣书考索别集卷二十二
+- [002](002.md) 羣书考索别集卷二十三　宋　章如愚　撰邉防门 … 羣书考索别集卷二十五　宋　章如愚　撰邉防门

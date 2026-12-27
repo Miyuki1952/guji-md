@@ -6,10 +6,10 @@ kanripo: "Kanripo/KR5 道部/KR5d 太玄部/KR5d0040 黃帝內經素問補註釋
 kanripo_id: "KR5d0040"
 kanripo_title: "黃帝內經素問補註釋文"
 base_edition: "HFL"
-coverage_daizhige: 0.9296
+coverage_daizhige: 0.9295
 coverage_kanripo: 0.9567
 variants: 5556
-missing_in_daizhige: 206
+missing_in_daizhige: 182
 missing_in_kanripo: 246
 long_blocks: 48
 repaired: 0

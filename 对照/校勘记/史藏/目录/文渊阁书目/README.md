@@ -6,7 +6,7 @@ kanripo: "Kanripo/KR2 史部/KR2n 目錄類/KR2n0007 文淵閣書目.md"
 kanripo_id: "KR2n0007"
 kanripo_title: "文淵閣書目"
 base_edition: "WYG"
-coverage_daizhige: 0.6541
+coverage_daizhige: 0.654
 coverage_kanripo: 0.7787
 variants: 1909
 missing_in_daizhige: 1344

@@ -7,17 +7,17 @@ kanripo_id: "KR3h0061"
 kanripo_title: "御定佩文齋書畫譜"
 base_edition: "WYG"
 coverage_daizhige: 0.9946
-coverage_kanripo: 0.9915
-variants: 371
-missing_in_daizhige: 2286
-missing_in_kanripo: 225
+coverage_kanripo: 0.9953
+variants: 369
+missing_in_daizhige: 165
+missing_in_kanripo: 227
 long_blocks: 0
-repaired: 6016
-restored: 3143
+repaired: 6020
+restored: 0
 parts: 2
 ---
 
 # 御定佩文斋书画谱 校勘记
 
-- [001](001.md) 第一百卷 … 御定佩文斋书画谱卷四十九
-- [002](002.md) 第五十卷 … 李息斋墨竹文衡山于卷首
+- [001](001.md) 第一百卷 … 第八十六卷
+- [002](002.md) 御定佩文斋书画谱卷八十六 … 李息斋墨竹文衡山隶于卷首

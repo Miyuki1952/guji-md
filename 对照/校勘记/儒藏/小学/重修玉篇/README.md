@@ -6,14 +6,14 @@ kanripo: "Kanripo/KR1 經部/KR1j 小學類/KR1j0022 重修玉篇/README.md"
 kanripo_id: "KR1j0022"
 kanripo_title: "重修玉篇"
 base_edition: "WYG"
-coverage_daizhige: 0.927
-coverage_kanripo: 0.9355
-variants: 1128
-missing_in_daizhige: 3549
-missing_in_kanripo: 9218
-long_blocks: 10
-repaired: 3785
-restored: 59
+coverage_daizhige: 0.9217
+coverage_kanripo: 0.9388
+variants: 1050
+missing_in_daizhige: 2963
+missing_in_kanripo: 9291
+long_blocks: 7
+repaired: 3812
+restored: 4
 parts: 4
 ---
 

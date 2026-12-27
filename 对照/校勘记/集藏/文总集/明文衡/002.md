@@ -8,8 +8,8 @@ kanripo_title: "明文衡"
 base_edition: "SBCK"
 coverage_daizhige: 0.9836
 coverage_kanripo: 0.9523
-variants: 5845
-missing_in_daizhige: 602
+variants: 5846
+missing_in_daizhige: 597
 missing_in_kanripo: 720
 long_blocks: 35
 repaired: 0

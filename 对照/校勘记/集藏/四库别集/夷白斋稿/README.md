@@ -6,14 +6,14 @@ kanripo: "Kanripo/KR4 集部/KR4d 別集類-宋/KR4d0590 夷白齋稿/README.md"
 kanripo_id: "KR4d0590"
 kanripo_title: "夷白齋稿"
 base_edition: "SBCK"
-coverage_daizhige: 0.9092
-coverage_kanripo: 0.7173
-variants: 5719
-missing_in_daizhige: 1579
-missing_in_kanripo: 926
+coverage_daizhige: 0.909
+coverage_kanripo: 0.7184
+variants: 5727
+missing_in_daizhige: 1411
+missing_in_kanripo: 929
 long_blocks: 12
 repaired: 341
-restored: 4
+restored: 1
 parts: 3
 ---
 

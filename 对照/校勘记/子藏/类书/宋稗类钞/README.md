@@ -7,9 +7,9 @@ kanripo_id: "KR3k0065"
 kanripo_title: "宋稗類鈔"
 base_edition: "WYG"
 coverage_daizhige: 0.9627
-coverage_kanripo: 0.9619
+coverage_kanripo: 0.962
 variants: 2043
-missing_in_daizhige: 110
+missing_in_daizhige: 94
 missing_in_kanripo: 346
 long_blocks: 7
 repaired: 0

@@ -6,14 +6,14 @@ kanripo: "Kanripo/KR3 子部/KR3b 兵家類/KR3b0012 武經總要/README.md"
 kanripo_id: "KR3b0012"
 kanripo_title: "武經總要"
 base_edition: "WYG"
-coverage_daizhige: 0.8859
-coverage_kanripo: 0.8933
-variants: 9589
-missing_in_daizhige: 3178
-missing_in_kanripo: 3794
-long_blocks: 57
+coverage_daizhige: 0.8835
+coverage_kanripo: 0.8934
+variants: 9498
+missing_in_daizhige: 2548
+missing_in_kanripo: 3892
+long_blocks: 59
 repaired: 0
-restored: 2
+restored: 1
 parts: 3
 ---
 

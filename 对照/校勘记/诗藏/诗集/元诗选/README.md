@@ -6,19 +6,19 @@ kanripo: "Kanripo/KR4 集部/KR4h 總集類/KR4h0160 元詩選/README.md"
 kanripo_id: "KR4h0160"
 kanripo_title: "元詩選"
 base_edition: "WYG"
-coverage_daizhige: 0.9301
+coverage_daizhige: 0.93
 coverage_kanripo: 0.9872
-variants: 10289
-missing_in_daizhige: 720
-missing_in_kanripo: 1859
+variants: 10278
+missing_in_daizhige: 551
+missing_in_kanripo: 1875
 long_blocks: 282
 repaired: 0
-restored: 1
+restored: 0
 parts: 3
 ---
 
 # 元诗选 校勘记
 
-- [001](001.md) 卷首 … ○奉和赵秋巘闰七夕乐章
-- [002](002.md) ○送钱塘琴士汪水云 … ○赵松雪山居图二首
-- [003](003.md) ○黄荃花溪仙舫图 … ○挽安南国王
+- [001](001.md) 卷首 … ○题赵子昂画马歌
+- [002](002.md) ○将离京师别李朝端陈伯奎二同年 … ○苏东坡竹
+- [003](003.md) ○郭忠恕仙峰春色图五首 … ○挽安南国王

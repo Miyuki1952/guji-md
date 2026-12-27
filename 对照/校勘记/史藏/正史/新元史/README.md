@@ -8,9 +8,9 @@ kanripo_title: "元史"
 base_edition: "WYG"
 coverage_daizhige: 0.2234
 coverage_kanripo: 0.2182
-variants: 27100
-missing_in_daizhige: 21111
-missing_in_kanripo: 9228
+variants: 27092
+missing_in_daizhige: 21102
+missing_in_kanripo: 9237
 long_blocks: 1714
 repaired: 0
 restored: 10

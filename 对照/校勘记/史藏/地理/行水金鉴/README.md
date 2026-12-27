@@ -7,17 +7,17 @@ kanripo_id: "KR2k0078"
 kanripo_title: "行水金鑑"
 base_edition: "WYG"
 coverage_daizhige: 0.9926
-coverage_kanripo: 0.9914
-variants: 1785
-missing_in_daizhige: 2116
-missing_in_kanripo: 994
+coverage_kanripo: 0.9934
+variants: 1775
+missing_in_daizhige: 1070
+missing_in_kanripo: 1001
 long_blocks: 5
-repaired: 4966
-restored: 1368
+repaired: 4971
+restored: 0
 parts: 2
 ---
 
 # 行水金鉴 校勘记
 
-- [001](001.md) 第一百七十五卷 … 行水金鉴卷七十八
-- [002](002.md) 行水金鉴卷八十 … 行水金鉴卷一百七十五
+- [001](001.md) 第一百七十五卷 … 行水金鉴卷九十五
+- [002](002.md) 【洪闸吕梁洪上下二闸今废】 … 行水金鉴卷一百七十五
