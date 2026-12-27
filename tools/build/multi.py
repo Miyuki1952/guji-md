@@ -86,7 +86,7 @@ def work(bi):
     code={};cc=iter('甲乙丙丁戊己庚辛壬癸子丑寅卯辰')
     for w in W: code[w.name]='京' if w is kr else code.get(w.name) or next(cc)
     keys=sorted({k for w in T for k in w.d if k[1]-k[0]<=60 and w.d[k][1]-w.d[k][0]<=60})
-    H=heads(t,pos if isD else np.nonzero(F[np.frombuffer(t.encode('utf-32-le'),np.uint32)])[0]);hi=0;last=None;out=[];ins=[];c=collections.Counter();fix=0;SQ=[];EX=CT.excl(b['i']) if CT and isD else None;HOT=[];H4_=hashes(fa,4).tolist() if CT and isD else None
+    H=heads(t,pos if isD else np.nonzero(F[np.frombuffer(t.encode('utf-32-le'),np.uint32)])[0]);hi=0;last=None;out=[];ins=[];c=collections.Counter();fix=0;SQ=[];EX=CT.excl(b['i']) if CT and isD else None;HOT=[];CD=[];INA=[];H4_=hashes(fa,4).tolist() if CT and isD else None
     sA={k[0] for k in keys};sE={k[1] for k in keys}
     for a0,a1 in keys:
         while hi<len(H) and H[hi][0]<=a0: last=H[hi][1];hi+=1
@@ -109,7 +109,7 @@ def work(bi):
             if all(not v for v in rd): continue
             k='殆阙字'
             if a1-a0==1 and len(tv)==1 and len(rd)==1 and ind and not sup and tv[0] not in(0x3013,0x25a1) and a0 not in sE and a1 not in sA: k='代码字';fix=1;arr0[pos[a0]]=tv[0]
-        elif isD and a0==a1 and len(tv)==1 and not sup and len(rd)==1 and any(len(z)==1 and ord(z)>0xffff for z in show): k='已补';ins.append((ipos(pos,fa,a0,tv[0]),chr(tv[0])))
+        elif isD and a0==a1 and len(tv)==1 and not sup and len(rd)==1 and any(len(z)==1 and ord(z)>0xffff for z in show): k='已补';ins.append((ipos(pos,fa,a0,tv[0]),chr(tv[0])));INA.append(a0)
         elif hw-ORIG: hw-=ORIG;k='有古本'
         elif hw: hw=set();k='CBETA已订'
         elif ind>=2 and not so: k='多证异'
@@ -128,11 +128,14 @@ def work(bi):
         if isD and k in('多证异','同版互证','单证异','分歧','京本独异','有古本') and a1-a0<=3 and len(tv)<=3 and not (o1==0x3013).any() and not (tv==0x3013).any():
             if DRY: SQ.append((a0,a1-a0,len(tv)))
             elif CT and a0>=4 and a1+4<=len(fa):
+                n1=n2=0;u2={}
                 u1,u2=[CT.get(cite.mix1(H4_[a0-4],H4_[a1],len(v_)),EX).get(cite.pk(v_),{}) for v_ in (o1,tv)]
                 if u1 or u2:
                     n1,n2=len(u1),len(u2);cs=f'｜他书：殆 {n1}、异 {n2}（'+('异：'+'、'.join(list(u2.values())[:3]) if u2 else '殆：'+'、'.join(list(u1.values())[:3]))+'）'
                     c['他书证异' if n2>=2 and not n1 else '他书证殆' if n1>=2 and not n2 else '他书两存' if n1 and n2 else '他书孤证']+=1
                     if n2>=2 and not n1 and k in('多证异','同版互证','单证异'): HOT.append((k,last or '',sh(ca[max(0,a0-6):a0]),sh(ca[a0:a1]),sh(tv),sh(ca[a1:a1+6]),ind,n2,'、'.join(list(u2.values())[:4])))
+                if k=='多证异' or (n2>=2 and not n1 and k in('同版互证','单证异')) or (k in('同版互证','单证异') and a1-a0==1 and o1[0]==0x25a1):
+                    CD.append((k,last or '',sh(ca[max(0,a0-6):a0]),sh(ca[a0:a1]),sh(tv),sh(ca[a1:a1+6]),ind,n1,n2,'、'.join(list(u2.values())[:4]),a0,a1,o1.tobytes(),tv.tobytes(),fa[a0-2:a0].tobytes(),fa[a1:a1+2].tobytes(),max([(len(z_),y_) for y_,z_ in show.items() if y_ not in('=','∅') and cps(y_)[1].tobytes()==top and len(y_)==len(tv)],default=(0,''))[1]))
         rs='；'.join(f'{"/".join(dict.fromkeys(code[u] for u in z))}＝{"同本" if y=="=" else y}' for y,z in show.items())
         out.append((last,f'- {k} {sh(ca[max(0,a0-6):a0]) if a0 else ""}〔{sh(ca[a0:a1])}〕{sh(ca[a1:a1+6]) if a1<len(ca) else ""} ｜{rs}'+(f'｜古本同此：{"/".join(sorted("大正校本"+z if z in "甲乙丙丁戊己庚辛" else z for z in hw))}' if hw else '')+cs))
     if DRY:
@@ -150,6 +153,7 @@ def work(bi):
     lab=lambda w:('来源未注明，仅列参考' if w.g==0 and (w.kind=='tcm' or w.m.get('simp')) else '与殆知阁同源，不计票' if w.g==0 else ('与京本同系或同版，合计一票' if kr and w.g==1 and w is not kr else '独立证本'))
     ws=[dict(code=code[w.name],name=w.name+(f'·{w.id}' if w is kr else ''),group=lab(w),cov=round(w.eq/max(1,len(fa)),4),rate=round(w.rate,2),kind=getattr(w,'kind','kr'),src=w.m['src'] if hasattr(w,'m') else KC.get(b['i']),date=w.m.get('date','') if hasattr(w,'m') else '',q=w.m.get('q') if hasattr(w,'m') else None) for w in W]
     st=dict(b=b['b'],i=b['i'],title=b['title'],base=b['path'],n=len(fa),c=dict(c),w=ws,path='',hot=HOT)
+    if CD: pickle.dump((b['i'],x['path'],b['title'],CD,INA),open(f'{S}/work/cand/{bi}.pkl','wb'),4)
     if out:
         rel='对照/第三方校勘/'+(b['path'] if not isD else b['path'][len('殆知阁/'):]).replace('/README.md','').removesuffix('.md')
         meta=dict(title=b['title']+' 第三方校勘',base=b['path'],**{'witnesses':'；'.join(w['name'] for w in ws)},counts='；'.join(f'{k} {v}' for k,v in c.items() if v and k in('乱码','代码字','殆阙字','CBETA已订','有古本','多证异','同版互证','京本独异','第三方独异','分歧','单证异','他书证异','他书证殆')))

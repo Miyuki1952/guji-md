@@ -1,6 +1,6 @@
 import sys;sys.path.insert(0,'/tmp/claude-0/s/904275036739/scratchpad/work')
 from common import *
-import csv,collections,urllib.parse as U,shutil,kr as KM
+import pickle,csv,collections,urllib.parse as U,shutil,kr as KM
 D=json.load(open(S+'/work/dzg.json'));K=json.load(open(S+'/work/kr.json'));KD={x['id']:x for x in K}
 C={q['i']:q for q in json.load(open(S+'/work/coll.json'))};R=json.load(open(S+'/work/rel.json'));MU=json.load(open(S+'/work/multi.json'));MD={m['i']:m for m in MU if m['b']=='D'}
 WL={int(k):v for k,v in json.load(open(S+'/work/wild.json')).items()}
@@ -45,9 +45,16 @@ W('全部关系.csv',['殆知阁书名','Kanripo编号','Kanripo书名','关系'
 ORTH=set('馀余 迳径 锺钟 谘咨 借藉 钜巨 韂卫 仇雠 它他 阁合 迭叠 闲间 销消 链炼 燕宴 复覆 浓厚 瞠嗔 沪沪 他它 于於 辩辨 辨辩 耶邪 邪耶 坐座 座坐 才材 材才 已以 以已 涂途 途涂 奈柰 群羣 鉴监 向嚮 弦絃 弦弦 余馀 径迳 傍旁 旁傍 弟第 第弟 太大 大太 唯惟 惟唯 维惟 惟维 却卻 著着 着著 藉借 间闲 磐盘 盘磐 寮僚 沉沈 沈沉'.split())
 import glob as _g
 SR=os.path.join(OUT,'目录','疑误清单');os.makedirs(SR,exist_ok=True);HT=collections.defaultdict(list);HN=collections.Counter()
+DR=pickle.load(open(S+'/work/ding.pkl','rb'));DK=set();DC=collections.defaultdict(collections.Counter)
+_MP={m['i']:m['path'] for m in MU if m['b']=='D'};DZ=os.path.join(OUT,'目录','订正记录');os.makedirs(DZ,exist_ok=True);DB=collections.defaultdict(list)
+for r in DR: DK.add((r[12],*r[13]))
+for r in DR: DB[r[0].split('/')[1]].append(r[:12]+[_MP.get(r[12],'')]);DC[r[7]][r[0].split('/')[1]]+=1
+for z,v in DB.items():
+    with open(f'{DZ}/{z}.csv','w',encoding='utf-8-sig',newline='') as f: w=csv.writer(f);w.writerow(['路径','书名','篇章','前文','原作','订正为','后文','类别','对勘结论','独立证本数','他书数','他书(节)','校勘文件']);w.writerows(v)
 for m in MU:
     if m['b']!='D': continue
     for k,h,a,x,y,b,ind,n,bk in m.get('hot',[]):
+        if (m['i'],h,a,x,y,b) in DK: continue
         t='用字' if x+y in ORTH else '异文';HN[k,t]+=1;HT[m['base'].split('/')[1]].append([m['title'],h,a,x,y,b,t,k,ind,n,bk,m['path']])
 for z,v in HT.items():
     v.sort(key=lambda r:(r[6]!='异文',-(r[8]*3+min(r[9],9))))
@@ -110,6 +117,8 @@ MT=lambda k:sum(m['c'].get(k,0) for m in MU)
 tb=lambda c:'；'.join(f'{k} {v}' for k,v in c.most_common())
 kn=sum(1 for x in K if x['chars'])
 EN=collections.Counter(w['name'].split('·')[1] for m in MU for w in m['w'] if w['kind']=='br');KD_=collections.Counter(w['kind'] for m in MU for w in m['w'])
+DE=[('形近讹','「金刚七曰」→「七日」，以及人入、遣遗、剌刺、戌戍等'),('补□','后汉书「□中尚方」→「敕中尚方」'),('编码丢字','毛诗「骙∅」→「骙骙」；录入时整字丢失'),('繁简转换','「九州岛」→「九州」，「百链」→「百炼」，「依例程」→「依常式」'),('乱码字','后汉书「韂羽」→「卫羽」；一书之中成批错成同一个怪字'),('「防」乱码','「杳杳防防」→「杳杳冥冥」'),('拆字复原','「守亻卒」→「守倅」，「战忄栗」→「战栗」'),('讹字','晋书「大昆」→「大祲」；字形不近，证据要求更高'),('脱字','庄子「夫昭昭生于冥」→「生于冥冥」'),('衍重','资治通鉴注「浙西观察察使」→「观察使」')]
+ACC=json.load(open(S+'/work/acc.json'))['t']
 open(OUT+'/README.md','w',encoding='utf8').write(f'''# 古籍全文 Markdown 库：殆知阁 × 京大 Kanripo
 
 | 库 | 部数 | 汉字数 | 文字 | 来源 |
@@ -174,9 +183,29 @@ open(OUT+'/README.md','w',encoding='utf8').write(f'''# 古籍全文 Markdown 库
 - 他书证异（至少两部他书同证本，没有同殆知阁的）：{MT('他书证异'):,} 处
 - 他书证殆（至少两部他书同殆知阁，没有同证本的）：{MT('他书证殆'):,} 处；这类不宜改动
 
-**最值得先看的是 `目录/疑误清单/`**：证本与他书都不支持殆知阁的 {sum(HN.values()):,} 处，按部类分文件，可能性大的排在前面；其中「用字」类（馀余、迳径等）{sum(v for (k,t),v in HN.items() if t=='用字'):,} 处一般不算错。他书引文常有节略改写，且辗转相抄，书数不等于独立证据数。
+**还没订正的疑误在 `目录/疑误清单/`**：除去下节已订正入正文的，证本与他书都不支持殆知阁的还有 {sum(HN.values()):,} 处，按部类分文件，可能性大的排在前面；其中「用字」类（馀余、迳径等）{sum(v for (k,t),v in HN.items() if t=='用字'):,} 处一般不算错。他书引文常有节略改写，且辗转相抄，书数不等于独立证据数。
 
-这些标记只说明各本支持情况，不是最后的是非判断；除下述几类编码损坏外，正文一律未改。
+校勘文件里的标记只说明各本支持情况，不是最后的是非判断。
+
+## 审定订正
+
+证据够强的讹误已经订正进殆知阁正文，共 **{len(DR):,}** 处，涉及 {len({r[0] for r in DR}):,} 部书。每处都记在 `目录/订正记录/<部类>.csv`（前文、原作、订正为、后文、类别、证本数、他书数），文件头 `corrected` 为处数，照记录可以逐处改回。校勘文件里〔 〕内写的仍是**订正前**的原读。
+
+| 类别 | 例 | 处数 |
+|---|---|---|
+{chr(10).join(f"| {k} | {e} | {sum(DC[k].values()):,} |" for k,e in DE)}
+
+各部类：{'；'.join(f'{k} {v:,}' for k,v in collections.Counter(r[0].split('/')[1] for r in DR).most_common())}。
+
+条件：没有任何他书支持原读，且原读连同前后字（五字左右）在全库其他书里一次也不见，证本的读法则有他书作证；只有一个版本作证的，对他书数目要求更高。例外有三类：「补□」「乱码字」中有些只凭两个以上独立证本，没有他书佐证；「拆字复原」是把录入时拆开的偏旁拼回原字，依据字形结构，不靠他书；记录里的他书数为 0 即属此类。{ACC}
+
+**有意没改的**：
+
+- 通假、异体、避讳与两可的字：馀余、迳径、郄（姓）、仇雠、才材、圆圜、论议等。
+- 族名、敌我称谓的改写（虏、敌、辽人、契丹等），多半是清人或后人改字，不是手误。
+- 夹在正文里的注号数字，如史记三家注的「一」「二」「三」。这是点校本的注码掉进了正文，不是衍字；数量大、又不能一律删去，仍留在疑误清单。
+- 说文、字典、释文、考异一类讨论字形的书，只补阙字、复原乱码和拆开的字。
+- 点校本可能已据别本改过，今本与旧本不同未必是错；证据不到上述条件的，一律留在疑误清单。
 
 ## 对原文做过的处理
 
@@ -191,7 +220,7 @@ open(OUT+'/README.md','w',encoding='utf8').write(f'''# 古籍全文 Markdown 库
 
 **殆知阁丢字**：另有扩展 B 区以后的字整字缺失。凡前后文都对齐、恰缺一字、证本该字正属此类的，已补回 **{sum(map(in_,range(len(D)))):,}** 处，标「已补」，文件头 `restored` 为处数。（本库早期版本把上述私用区代码误当作丢字，在代码旁补字共 61 万余处，现已全部从源文件重新生成。）
 
-没有对应本的书仍可能残留这些损坏，读到不通的「防」、方框或缺字请留意。除此之外未改动殆知阁的汉字；其余缺字、异文只列入校勘记，不回填。
+没有对应本的书仍可能残留这些损坏，读到不通的「防」、方框或缺字请留意。除此处与「审定订正」一节所列之外，未改动殆知阁的汉字；其余缺字、异文只列入校勘记。
 
 **Kanripo**：去掉版面断行并合并段落（按行满与否推断，个别分段可能不准）；页码保留为 `<!-- p.底本_卷-页 -->`，表示其后段落起始于该页；双行夹注转为（ ），少数底本左右行颠倒的按语感统计调正；外字 `&KRnnnn;` 按 KR-Gaiji 表还原为本字或通行异体，表中无对应的 {sum(x['un'] for x in K):,} 处原样保留。
 
