@@ -3,8 +3,9 @@ title: "左传事纬"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 312035
+chars: 312560
 source_path: "儒藏/春秋/左传事纬.txt"
+decoded: 525
 parts: 3
 ---
 

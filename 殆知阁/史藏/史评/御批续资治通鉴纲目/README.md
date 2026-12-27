@@ -3,8 +3,9 @@ title: "御批续资治通鉴纲目"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/史评"
 script: "简体"
-chars: 938270
+chars: 939400
 source_path: "史藏/史评/御批续资治通鉴纲目.txt"
+decoded: 1130
 parts: 8
 ---
 

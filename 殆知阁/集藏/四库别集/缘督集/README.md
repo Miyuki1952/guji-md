@@ -3,8 +3,9 @@ title: "缘督集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 132006
+chars: 132155
 source_path: "集藏/四库别集/缘督集.txt"
+decoded: 149
 parts: 2
 ---
 

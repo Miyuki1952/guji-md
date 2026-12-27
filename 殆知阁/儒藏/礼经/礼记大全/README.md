@@ -3,8 +3,9 @@ title: "礼记大全"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/礼经"
 script: "简体"
-chars: 546750
+chars: 547592
 source_path: "儒藏/礼经/礼记大全.txt"
+decoded: 842
 parts: 5
 ---
 

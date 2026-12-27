@@ -3,8 +3,9 @@ title: "尚书日记"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/尚书"
 script: "简体"
-chars: 284494
+chars: 284894
 source_path: "儒藏/尚书/尚书日记.txt"
+decoded: 400
 parts: 3
 ---
 

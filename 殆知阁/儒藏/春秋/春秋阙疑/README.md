@@ -3,8 +3,9 @@ title: "春秋阙疑"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 377649
+chars: 378063
 source_path: "儒藏/春秋/春秋阙疑.txt"
+decoded: 414
 parts: 4
 ---
 

@@ -3,8 +3,9 @@ title: "丹铅余录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 363555
+chars: 364624
 source_path: "子藏/笔记/丹铅余录.txt"
+decoded: 1069
 parts: 3
 ---
 

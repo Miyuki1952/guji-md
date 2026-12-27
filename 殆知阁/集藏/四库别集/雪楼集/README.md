@@ -3,8 +3,9 @@ title: "雪楼集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 269177
+chars: 269580
 source_path: "集藏/四库别集/雪楼集.txt"
+decoded: 403
 parts: 3
 ---
 

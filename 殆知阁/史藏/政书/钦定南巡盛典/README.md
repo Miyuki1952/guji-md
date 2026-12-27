@@ -3,8 +3,9 @@ title: "钦定南巡盛典"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/政书"
 script: "简体"
-chars: 657374
+chars: 659344
 source_path: "史藏/政书/钦定南巡盛典.txt"
+decoded: 1970
 parts: 6
 ---
 

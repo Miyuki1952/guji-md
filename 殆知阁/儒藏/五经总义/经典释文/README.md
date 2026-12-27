@@ -3,8 +3,9 @@ title: "经典释文"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/五经总义"
 script: "简体"
-chars: 518856
+chars: 519821
 source_path: "儒藏/五经总义/经典释文.txt"
+decoded: 965
 parts: 6
 ---
 

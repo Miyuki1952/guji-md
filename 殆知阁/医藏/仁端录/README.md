@@ -3,8 +3,9 @@ title: "仁端录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "医藏"
 script: "简体"
-chars: 154726
+chars: 155100
 source_path: "医藏/仁端录.txt"
+decoded: 374
 parts: 2
 ---
 

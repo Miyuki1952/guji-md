@@ -3,8 +3,9 @@ title: "钦定授时通考"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/农家"
 script: "简体"
-chars: 477172
+chars: 478149
 source_path: "子藏/农家/钦定授时通考.txt"
+decoded: 977
 parts: 5
 ---
 

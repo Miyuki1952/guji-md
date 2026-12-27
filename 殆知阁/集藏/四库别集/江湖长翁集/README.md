@@ -3,8 +3,9 @@ title: "江湖长翁集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 283957
+chars: 284293
 source_path: "集藏/四库别集/江湖长翁集.txt"
+decoded: 336
 parts: 3
 ---
 

@@ -3,8 +3,9 @@ title: "荥阳外史集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 349127
+chars: 349132
 source_path: "集藏/四库别集/荥阳外史集.txt"
+decoded: 5
 parts: 3
 ---
 

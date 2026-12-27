@@ -3,8 +3,9 @@ title: "龙龛手鉴"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/小学"
 script: "简体"
-chars: 170274
+chars: 171157
 source_path: "儒藏/小学/龙龛手鉴.txt"
+decoded: 883
 parts: 2
 ---
 

@@ -3,8 +3,9 @@ title: "絜斋家塾书钞"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/尚书"
 script: "简体"
-chars: 169158
+chars: 169364
 source_path: "儒藏/尚书/絜斋家塾书钞.txt"
+decoded: 206
 parts: 2
 ---
 

@@ -3,8 +3,9 @@ title: "世宗宪皇帝上谕内阁"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/诏令奏议"
 script: "简体"
-chars: 879961
+chars: 881320
 source_path: "史藏/诏令奏议/世宗宪皇帝上谕内阁.txt"
+decoded: 1359
 parts: 8
 ---
 

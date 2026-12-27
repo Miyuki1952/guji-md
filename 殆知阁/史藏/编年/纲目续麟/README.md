@@ -3,8 +3,9 @@ title: "纲目续麟"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/编年"
 script: "简体"
-chars: 336655
+chars: 337363
 source_path: "史藏/编年/纲目续麟.txt"
+decoded: 708
 parts: 4
 ---
 

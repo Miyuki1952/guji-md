@@ -3,8 +3,9 @@ title: "礼部志稿"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/职官"
 script: "简体"
-chars: 1064370
+chars: 1067653
 source_path: "史藏/职官/礼部志稿.txt"
+decoded: 3283
 parts: 10
 ---
 

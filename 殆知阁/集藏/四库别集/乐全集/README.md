@@ -3,8 +3,9 @@ title: "乐全集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 323094
+chars: 323433
 source_path: "集藏/四库别集/乐全集.txt"
+decoded: 339
 parts: 3
 ---
 

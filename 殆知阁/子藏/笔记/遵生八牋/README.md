@@ -3,8 +3,9 @@ title: "遵生八牋"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 293042
+chars: 293861
 source_path: "子藏/笔记/遵生八牋.txt"
+decoded: 819
 parts: 3
 ---
 

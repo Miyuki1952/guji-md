@@ -3,8 +3,9 @@ title: "钦定平定金川方略"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/纪事本末"
 script: "简体"
-chars: 253072
+chars: 253422
 source_path: "史藏/纪事本末/钦定平定金川方略.txt"
+decoded: 350
 parts: 3
 ---
 

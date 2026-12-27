@@ -3,8 +3,9 @@ title: "刘宾客文集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 147526
+chars: 147827
 source_path: "集藏/四库别集/刘宾客文集.txt"
+decoded: 301
 parts: 2
 ---
 

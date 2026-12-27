@@ -3,8 +3,9 @@ title: "宋百家诗存"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 475639
+chars: 476278
 source_path: "诗藏/诗集/宋百家诗存.txt"
+decoded: 639
 parts: 4
 ---
 

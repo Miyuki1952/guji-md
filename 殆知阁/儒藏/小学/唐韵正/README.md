@@ -3,8 +3,9 @@ title: "唐韵正"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/小学"
 script: "简体"
-chars: 289011
+chars: 289947
 source_path: "儒藏/小学/唐韵正.txt"
+decoded: 936
 parts: 3
 ---
 

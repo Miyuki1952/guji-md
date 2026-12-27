@@ -3,8 +3,9 @@ title: "衡庐精舍藏稿"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 342866
+chars: 343473
 source_path: "集藏/四库别集/衡庐精舍藏稿.txt"
+decoded: 607
 parts: 4
 ---
 

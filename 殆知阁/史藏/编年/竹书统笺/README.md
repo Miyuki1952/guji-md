@@ -3,8 +3,9 @@ title: "竹书统笺"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/编年"
 script: "简体"
-chars: 145776
+chars: 146373
 source_path: "史藏/编年/竹书统笺.txt"
+decoded: 597
 parts: 2
 ---
 

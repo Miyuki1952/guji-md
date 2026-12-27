@@ -3,8 +3,9 @@ title: "说郛"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 2822802
+chars: 2829458
 source_path: "子藏/笔记/说郛.txt"
+decoded: 6656
 parts: 25
 ---
 

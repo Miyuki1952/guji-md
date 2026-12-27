@@ -3,8 +3,9 @@ title: "古微书"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/五经总义"
 script: "简体"
-chars: 140420
+chars: 141208
 source_path: "儒藏/五经总义/古微书.txt"
+decoded: 788
 parts: 2
 ---
 

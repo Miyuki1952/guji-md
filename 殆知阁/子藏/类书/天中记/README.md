@@ -3,8 +3,9 @@ title: "天中记"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 1620704
+chars: 1627967
 source_path: "子藏/类书/天中记.txt"
+decoded: 7263
 parts: 16
 ---
 

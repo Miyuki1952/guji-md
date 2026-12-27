@@ -3,8 +3,9 @@ title: "明文海"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 2837197
+chars: 2841740
 source_path: "集藏/文总集/明文海.txt"
+decoded: 4543
 parts: 28
 ---
 

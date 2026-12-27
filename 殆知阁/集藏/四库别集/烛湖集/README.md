@@ -3,8 +3,9 @@ title: "烛湖集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 135308
+chars: 135468
 source_path: "集藏/四库别集/烛湖集.txt"
+decoded: 160
 parts: 2
 ---
 

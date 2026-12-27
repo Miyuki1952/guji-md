@@ -3,8 +3,9 @@ title: "书经大全"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/尚书"
 script: "简体"
-chars: 372509
+chars: 373038
 source_path: "儒藏/尚书/书经大全.txt"
+decoded: 529
 parts: 4
 ---
 

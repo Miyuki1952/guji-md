@@ -3,8 +3,9 @@ title: "居易录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 254253
+chars: 254680
 source_path: "子藏/笔记/居易录.txt"
+decoded: 427
 parts: 3
 ---
 

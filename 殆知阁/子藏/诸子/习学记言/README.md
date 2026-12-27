@@ -3,8 +3,9 @@ title: "习学记言"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/诸子"
 script: "简体"
-chars: 281051
+chars: 281607
 source_path: "子藏/诸子/习学记言.txt"
+decoded: 556
 parts: 3
 ---
 

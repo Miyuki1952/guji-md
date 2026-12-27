@@ -3,8 +3,9 @@ title: "词律"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/词话"
 script: "简体"
-chars: 229795
+chars: 229961
 source_path: "诗藏/词话/词律.txt"
+decoded: 166
 parts: 2
 ---
 

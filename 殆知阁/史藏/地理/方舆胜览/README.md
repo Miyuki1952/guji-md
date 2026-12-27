@@ -3,8 +3,9 @@ title: "方舆胜览"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 564129
+chars: 565598
 source_path: "史藏/地理/方舆胜览.txt"
+decoded: 1469
 parts: 5
 ---
 

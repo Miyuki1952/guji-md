@@ -3,8 +3,9 @@ title: "郝氏续后汉书"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/别史"
 script: "简体"
-chars: 888557
+chars: 891523
 source_path: "史藏/别史/郝氏续后汉书.txt"
+decoded: 2966
 parts: 8
 ---
 

@@ -3,8 +3,9 @@ title: "张子全书"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/语录"
 script: "简体"
-chars: 144017
+chars: 144250
 source_path: "儒藏/语录/张子全书.txt"
+decoded: 233
 parts: 2
 ---
 

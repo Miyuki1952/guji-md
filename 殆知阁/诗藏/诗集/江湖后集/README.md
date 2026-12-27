@@ -3,8 +3,9 @@ title: "江湖后集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 137412
+chars: 137697
 source_path: "诗藏/诗集/江湖后集.txt"
+decoded: 285
 parts: 2
 ---
 

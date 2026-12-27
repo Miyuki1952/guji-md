@@ -3,8 +3,9 @@ title: "春秋集传释义大成"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 377228
+chars: 377733
 source_path: "儒藏/春秋/春秋集传释义大成.txt"
+decoded: 505
 parts: 4
 ---
 

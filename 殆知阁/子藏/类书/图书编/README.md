@@ -3,8 +3,9 @@ title: "图书编"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 2212296
+chars: 2217753
 source_path: "子藏/类书/图书编.txt"
+decoded: 5457
 parts: 20
 ---
 

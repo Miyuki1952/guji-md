@@ -3,8 +3,9 @@ title: "华阳集（宋王珪）"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 272985
+chars: 273289
 source_path: "集藏/四库别集/华阳集（宋王珪）.txt"
+decoded: 304
 parts: 4
 ---
 

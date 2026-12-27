@@ -3,8 +3,9 @@ title: "通雅"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 592430
+chars: 594980
 source_path: "子藏/笔记/通雅.txt"
+decoded: 2550
 parts: 5
 ---
 

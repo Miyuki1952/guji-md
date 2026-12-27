@@ -3,8 +3,9 @@ title: "星学大成"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/术数"
 script: "简体"
-chars: 330517
+chars: 330960
 source_path: "易藏/术数/星学大成.txt"
+decoded: 443
 parts: 3
 ---
 

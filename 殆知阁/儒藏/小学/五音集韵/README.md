@@ -3,8 +3,9 @@ title: "五音集韵"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/小学"
 script: "简体"
-chars: 348911
+chars: 350326
 source_path: "儒藏/小学/五音集韵.txt"
+decoded: 1415
 parts: 5
 ---
 

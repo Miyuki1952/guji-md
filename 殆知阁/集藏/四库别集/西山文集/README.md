@@ -3,8 +3,9 @@ title: "西山文集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 525836
+chars: 526378
 source_path: "集藏/四库别集/西山文集.txt"
+decoded: 542
 parts: 5
 ---
 

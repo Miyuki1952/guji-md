@@ -3,8 +3,9 @@ title: "通鉴纪事本末"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/纪事本末"
 script: "简体"
-chars: 1751276
+chars: 1755472
 source_path: "史藏/纪事本末/通鉴纪事本末.txt"
+decoded: 4196
 parts: 16
 ---
 

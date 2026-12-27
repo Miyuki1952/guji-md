@@ -3,8 +3,9 @@ title: "墨池编"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "艺藏/书法"
 script: "简体"
-chars: 198371
+chars: 199021
 source_path: "艺藏/书法/墨池编.txt"
+decoded: 650
 parts: 2
 ---
 

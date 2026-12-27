@@ -3,8 +3,9 @@ title: "武编"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/兵家"
 script: "简体"
-chars: 277362
+chars: 278020
 source_path: "子藏/兵家/武编.txt"
+decoded: 658
 parts: 3
 ---
 

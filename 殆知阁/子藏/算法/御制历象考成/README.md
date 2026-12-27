@@ -3,8 +3,9 @@ title: "御制历象考成"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/算法"
 script: "简体"
-chars: 270456
+chars: 271401
 source_path: "子藏/算法/御制历象考成.txt"
+decoded: 945
 parts: 3
 ---
 

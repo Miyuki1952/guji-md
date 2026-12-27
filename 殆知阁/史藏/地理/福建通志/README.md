@@ -3,8 +3,9 @@ title: "福建通志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 2154601
+chars: 2159939
 source_path: "史藏/地理/福建通志.txt"
+decoded: 5338
 parts: 23
 ---
 

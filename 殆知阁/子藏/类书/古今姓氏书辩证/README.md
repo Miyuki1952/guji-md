@@ -3,8 +3,9 @@ title: "古今姓氏书辩证"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 160442
+chars: 161013
 source_path: "子藏/类书/古今姓氏书辩证.txt"
+decoded: 571
 parts: 2
 ---
 

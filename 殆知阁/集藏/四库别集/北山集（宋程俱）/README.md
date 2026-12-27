@@ -3,8 +3,9 @@ title: "北山集（宋程俱）"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 225091
+chars: 225426
 source_path: "集藏/四库别集/北山集（宋程俱）.txt"
+decoded: 335
 parts: 3
 ---
 

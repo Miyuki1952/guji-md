@@ -3,8 +3,9 @@ title: "惠氏春秋说"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 212260
+chars: 212672
 source_path: "儒藏/春秋/惠氏春秋说.txt"
+decoded: 412
 parts: 2
 ---
 

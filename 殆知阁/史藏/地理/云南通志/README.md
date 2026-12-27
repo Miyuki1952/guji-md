@@ -3,8 +3,9 @@ title: "云南通志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 907607
+chars: 909646
 source_path: "史藏/地理/云南通志.txt"
+decoded: 2039
 parts: 9
 ---
 

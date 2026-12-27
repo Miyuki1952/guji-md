@@ -3,8 +3,9 @@ title: "名臣碑传琬琰集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/传记"
 script: "简体"
-chars: 533923
+chars: 533929
 source_path: "史藏/传记/名臣碑传琬琰集.txt"
+decoded: 6
 parts: 5
 ---
 

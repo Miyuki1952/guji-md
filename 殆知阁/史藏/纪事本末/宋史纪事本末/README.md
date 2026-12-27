@@ -3,8 +3,9 @@ title: "宋史纪事本末"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/纪事本末"
 script: "简体"
-chars: 475800
+chars: 476736
 source_path: "史藏/纪事本末/宋史纪事本末.txt"
+decoded: 936
 parts: 4
 ---
 

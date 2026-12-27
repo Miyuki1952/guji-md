@@ -3,8 +3,9 @@ title: "宋宰辅编年录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/职官"
 script: "简体"
-chars: 446713
+chars: 447367
 source_path: "史藏/职官/宋宰辅编年录.txt"
+decoded: 654
 parts: 5
 ---
 

@@ -3,8 +3,9 @@ title: "河南通志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 1798969
+chars: 1803793
 source_path: "史藏/地理/河南通志.txt"
+decoded: 4824
 parts: 19
 ---
 

@@ -3,8 +3,9 @@ title: "旴江集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 199907
+chars: 200028
 source_path: "集藏/四库别集/旴江集.txt"
+decoded: 121
 parts: 2
 ---
 

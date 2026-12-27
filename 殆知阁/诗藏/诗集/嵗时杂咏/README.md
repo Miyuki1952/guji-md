@@ -3,8 +3,9 @@ title: "嵗时杂咏"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 147335
+chars: 147674
 source_path: "诗藏/诗集/嵗时杂咏.txt"
+decoded: 339
 parts: 2
 ---
 

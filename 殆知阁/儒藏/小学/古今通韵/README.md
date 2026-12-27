@@ -3,8 +3,9 @@ title: "古今通韵"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/小学"
 script: "简体"
-chars: 249469
+chars: 250491
 source_path: "儒藏/小学/古今通韵.txt"
+decoded: 1022
 parts: 3
 ---
 

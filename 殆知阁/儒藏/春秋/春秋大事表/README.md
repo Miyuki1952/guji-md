@@ -3,8 +3,9 @@ title: "春秋大事表"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 306105
+chars: 307158
 source_path: "儒藏/春秋/春秋大事表.txt"
+decoded: 1053
 parts: 3
 ---
 

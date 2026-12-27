@@ -3,8 +3,9 @@ title: "秘殿珠林"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "艺藏/书法"
 script: "简体"
-chars: 129775
+chars: 130046
 source_path: "艺藏/书法/秘殿珠林.txt"
+decoded: 271
 parts: 2
 ---
 

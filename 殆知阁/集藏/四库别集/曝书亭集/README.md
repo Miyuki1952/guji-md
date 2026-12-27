@@ -3,8 +3,9 @@ title: "曝书亭集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 491140
+chars: 492005
 source_path: "集藏/四库别集/曝书亭集.txt"
+decoded: 865
 parts: 5
 ---
 

@@ -3,8 +3,9 @@ title: "氏族大全"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 237357
+chars: 238043
 source_path: "子藏/类书/氏族大全.txt"
+decoded: 686
 parts: 3
 ---
 

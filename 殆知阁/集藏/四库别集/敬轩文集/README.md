@@ -3,8 +3,9 @@ title: "敬轩文集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 201360
+chars: 201596
 source_path: "集藏/四库别集/敬轩文集.txt"
+decoded: 236
 parts: 2
 ---
 

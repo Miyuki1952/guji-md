@@ -3,8 +3,9 @@ title: "四书通"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/四书"
 script: "简体"
-chars: 503587
+chars: 503851
 source_path: "儒藏/四书/四书通.txt"
+decoded: 264
 parts: 5
 ---
 

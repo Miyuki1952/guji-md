@@ -3,8 +3,9 @@ title: "诗缉"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/诗经"
 script: "简体"
-chars: 363626
+chars: 364556
 source_path: "儒藏/诗经/诗缉.txt"
+decoded: 930
 parts: 4
 ---
 

@@ -3,8 +3,9 @@ title: "山西通志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 3798899
+chars: 3807561
 source_path: "史藏/地理/山西通志.txt"
+decoded: 8662
 parts: 34
 ---
 

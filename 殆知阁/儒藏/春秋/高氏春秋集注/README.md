@@ -3,8 +3,9 @@ title: "高氏春秋集注"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 166299
+chars: 166488
 source_path: "儒藏/春秋/高氏春秋集注.txt"
+decoded: 189
 parts: 2
 ---
 

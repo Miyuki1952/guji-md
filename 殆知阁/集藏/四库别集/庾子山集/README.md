@@ -3,8 +3,9 @@ title: "庾子山集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 524736
+chars: 526103
 source_path: "集藏/四库别集/庾子山集.txt"
+decoded: 1367
 parts: 6
 ---
 

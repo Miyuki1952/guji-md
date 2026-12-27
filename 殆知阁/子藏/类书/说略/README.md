@@ -3,8 +3,9 @@ title: "说略"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 334908
+chars: 336170
 source_path: "子藏/类书/说略.txt"
+decoded: 1262
 parts: 3
 ---
 

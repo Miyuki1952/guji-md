@@ -3,8 +3,9 @@ title: "万寿盛典初集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/政书"
 script: "简体"
-chars: 507978
+chars: 509037
 source_path: "史藏/政书/万寿盛典初集.txt"
+decoded: 1059
 parts: 5
 ---
 

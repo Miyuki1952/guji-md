@@ -3,8 +3,9 @@ title: "禹贡长笺"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/尚书"
 script: "简体"
-chars: 136523
+chars: 137327
 source_path: "儒藏/尚书/禹贡长笺.txt"
+decoded: 804
 parts: 2
 ---
 

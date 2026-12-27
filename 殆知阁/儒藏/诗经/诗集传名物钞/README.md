@@ -3,8 +3,9 @@ title: "诗集传名物钞"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/诗经"
 script: "简体"
-chars: 132009
+chars: 132276
 source_path: "儒藏/诗经/诗集传名物钞.txt"
+decoded: 267
 parts: 2
 ---
 

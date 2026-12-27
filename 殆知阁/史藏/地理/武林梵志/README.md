@@ -3,8 +3,9 @@ title: "武林梵志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 172134
+chars: 172531
 source_path: "史藏/地理/武林梵志.txt"
+decoded: 397
 parts: 2
 ---
 

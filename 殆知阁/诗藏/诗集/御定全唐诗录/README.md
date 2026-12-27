@@ -3,8 +3,9 @@ title: "御定全唐诗录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 794138
+chars: 795378
 source_path: "诗藏/诗集/御定全唐诗录.txt"
+decoded: 1240
 parts: 8
 ---
 

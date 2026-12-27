@@ -3,8 +3,9 @@ title: "绛雪园古方选注"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "医藏"
 script: "简体"
-chars: 127235
+chars: 127391
 source_path: "医藏/绛雪园古方选注.txt"
+decoded: 156
 parts: 2
 ---
 

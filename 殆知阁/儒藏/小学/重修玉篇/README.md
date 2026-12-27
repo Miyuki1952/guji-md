@@ -3,8 +3,9 @@ title: "重修玉篇"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/小学"
 script: "简体"
-chars: 213168
+chars: 213774
 source_path: "儒藏/小学/重修玉篇.txt"
+decoded: 606
 parts: 3
 ---
 

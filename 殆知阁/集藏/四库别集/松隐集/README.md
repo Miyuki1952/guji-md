@@ -3,8 +3,9 @@ title: "松隐集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 131316
+chars: 131467
 source_path: "集藏/四库别集/松隐集.txt"
+decoded: 151
 parts: 2
 ---
 

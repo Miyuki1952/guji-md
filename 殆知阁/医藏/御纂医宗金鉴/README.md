@@ -3,8 +3,9 @@ title: "御纂医宗金鉴"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "医藏"
 script: "简体"
-chars: 854874
+chars: 857399
 source_path: "医藏/御纂医宗金鉴.txt"
+decoded: 2525
 parts: 8
 ---
 

@@ -3,8 +3,9 @@ title: "南华真经义海纂微"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "道藏/藏外"
 script: "简体"
-chars: 454412
+chars: 456138
 source_path: "道藏/藏外/南华真经义海纂微.txt"
+decoded: 1726
 parts: 4
 ---
 

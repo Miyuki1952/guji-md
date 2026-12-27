@@ -3,8 +3,9 @@ title: "御览经史讲义"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/语录"
 script: "简体"
-chars: 557023
+chars: 557426
 source_path: "儒藏/语录/御览经史讲义.txt"
+decoded: 403
 parts: 5
 ---
 

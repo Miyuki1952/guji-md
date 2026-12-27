@@ -3,8 +3,9 @@ title: "御选古文渊鉴"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 988980
+chars: 990223
 source_path: "集藏/文总集/御选古文渊鉴.txt"
+decoded: 1243
 parts: 10
 ---
 

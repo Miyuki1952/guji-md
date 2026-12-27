@@ -3,8 +3,9 @@ title: "钦定皇舆西域图志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 393076
+chars: 393851
 source_path: "史藏/地理/钦定皇舆西域图志.txt"
+decoded: 775
 parts: 4
 ---
 

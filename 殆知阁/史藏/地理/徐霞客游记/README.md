@@ -3,8 +3,9 @@ title: "徐霞客游记"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 347340
+chars: 348163
 source_path: "史藏/地理/徐霞客游记.txt"
+decoded: 823
 parts: 3
 ---
 

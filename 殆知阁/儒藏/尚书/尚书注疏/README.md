@@ -3,8 +3,9 @@ title: "尚书注疏"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/尚书"
 script: "简体"
-chars: 421600
+chars: 424147
 source_path: "儒藏/尚书/尚书注疏.txt"
+decoded: 2547
 parts: 4
 ---
 

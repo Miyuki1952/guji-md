@@ -3,8 +3,9 @@ title: "石仓历代诗选"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 2806797
+chars: 2811248
 source_path: "诗藏/诗集/石仓历代诗选.txt"
+decoded: 4451
 parts: 27
 ---
 

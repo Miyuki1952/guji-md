@@ -3,8 +3,9 @@ title: "古周易订诂"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 402098
+chars: 402818
 source_path: "易藏/易经/古周易订诂.txt"
+decoded: 720
 parts: 4
 ---
 

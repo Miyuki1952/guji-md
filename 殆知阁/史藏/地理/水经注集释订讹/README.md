@@ -3,8 +3,9 @@ title: "水经注集释订讹"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 472599
+chars: 473587
 source_path: "史藏/地理/水经注集释订讹.txt"
+decoded: 988
 parts: 4
 ---
 

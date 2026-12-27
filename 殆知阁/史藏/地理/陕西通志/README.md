@@ -3,8 +3,9 @@ title: "陕西通志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 2774827
+chars: 2781746
 source_path: "史藏/地理/陕西通志.txt"
+decoded: 6919
 parts: 29
 ---
 

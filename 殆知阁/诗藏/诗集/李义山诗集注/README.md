@@ -3,8 +3,9 @@ title: "李义山诗集注"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 122034
+chars: 122052
 source_path: "诗藏/诗集/李义山诗集注.txt"
+decoded: 18
 parts: 2
 ---
 

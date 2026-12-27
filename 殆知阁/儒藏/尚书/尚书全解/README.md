@@ -3,8 +3,9 @@ title: "尚书全解"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/尚书"
 script: "简体"
-chars: 500906
+chars: 501650
 source_path: "儒藏/尚书/尚书全解.txt"
+decoded: 744
 parts: 5
 ---
 

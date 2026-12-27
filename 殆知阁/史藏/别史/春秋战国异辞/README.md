@@ -3,8 +3,9 @@ title: "春秋战国异辞"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/别史"
 script: "简体"
-chars: 611254
+chars: 612021
 source_path: "史藏/别史/春秋战国异辞.txt"
+decoded: 767
 parts: 6
 ---
 

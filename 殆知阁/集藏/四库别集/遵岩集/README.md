@@ -3,8 +3,9 @@ title: "遵岩集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 341255
+chars: 341642
 source_path: "集藏/四库别集/遵岩集.txt"
+decoded: 387
 parts: 4
 ---
 

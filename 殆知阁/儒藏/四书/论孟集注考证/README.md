@@ -3,8 +3,9 @@ title: "论孟集注考证"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/四书"
 script: "简体"
-chars: 122988
+chars: 123082
 source_path: "儒藏/四书/论孟集注考证.txt"
+decoded: 94
 parts: 2
 ---
 

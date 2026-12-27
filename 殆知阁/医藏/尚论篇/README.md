@@ -3,8 +3,9 @@ title: "尚论篇"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "医藏"
 script: "简体"
-chars: 144359
+chars: 144557
 source_path: "医藏/尚论篇.txt"
+decoded: 198
 parts: 2
 ---
 

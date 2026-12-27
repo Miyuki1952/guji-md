@@ -3,8 +3,9 @@ title: "御纂春秋直解"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 130827
+chars: 131106
 source_path: "儒藏/春秋/御纂春秋直解.txt"
+decoded: 279
 parts: 2
 ---
 

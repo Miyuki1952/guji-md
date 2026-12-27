@@ -3,8 +3,9 @@ title: "平定两金川方略"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/纪事本末"
 script: "简体"
-chars: 935195
+chars: 938186
 source_path: "史藏/纪事本末/平定两金川方略.txt"
+decoded: 2991
 parts: 8
 ---
 

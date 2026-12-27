@@ -3,8 +3,9 @@ title: "皇王大纪"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/编年"
 script: "简体"
-chars: 547830
+chars: 548686
 source_path: "史藏/编年/皇王大纪.txt"
+decoded: 856
 parts: 5
 ---
 

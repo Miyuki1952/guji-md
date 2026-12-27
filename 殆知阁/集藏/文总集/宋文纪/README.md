@@ -3,8 +3,9 @@ title: "宋文纪"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 243307
+chars: 243873
 source_path: "集藏/文总集/宋文纪.txt"
+decoded: 566
 parts: 3
 ---
 

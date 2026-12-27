@@ -3,8 +3,9 @@ title: "金佗稡编"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/传记"
 script: "简体"
-chars: 258640
+chars: 259056
 source_path: "史藏/传记/金佗稡编.txt"
+decoded: 416
 parts: 3
 ---
 

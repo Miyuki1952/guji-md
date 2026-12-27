@@ -3,8 +3,9 @@ title: "海录碎事"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 289585
+chars: 290891
 source_path: "子藏/类书/海录碎事.txt"
+decoded: 1306
 parts: 3
 ---
 

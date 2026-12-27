@@ -3,8 +3,9 @@ title: "古文苑"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 124251
+chars: 124596
 source_path: "集藏/文总集/古文苑.txt"
+decoded: 345
 parts: 2
 ---
 

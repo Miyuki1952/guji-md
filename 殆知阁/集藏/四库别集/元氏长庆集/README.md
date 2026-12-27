@@ -3,8 +3,9 @@ title: "元氏长庆集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 173050
+chars: 173504
 source_path: "集藏/四库别集/元氏长庆集.txt"
+decoded: 454
 parts: 2
 ---
 

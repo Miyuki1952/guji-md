@@ -3,8 +3,9 @@ title: "石渠宝笈"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "艺藏/绘画"
 script: "简体"
-chars: 613093
+chars: 614397
 source_path: "艺藏/绘画/石渠宝笈.txt"
+decoded: 1304
 parts: 6
 ---
 

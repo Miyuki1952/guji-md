@@ -3,8 +3,9 @@ title: "增修东莱书说"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/尚书"
 script: "简体"
-chars: 187626
+chars: 188376
 source_path: "儒藏/尚书/增修东莱书说.txt"
+decoded: 750
 parts: 2
 ---
 

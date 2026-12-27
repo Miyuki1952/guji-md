@@ -3,8 +3,9 @@ title: "癸巳孟子说"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/四书"
 script: "简体"
-chars: 139379
+chars: 139452
 source_path: "儒藏/四书/癸巳孟子说.txt"
+decoded: 73
 parts: 2
 ---
 

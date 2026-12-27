@@ -3,8 +3,9 @@ title: "明一统志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 2161774
+chars: 2167730
 source_path: "史藏/地理/明一统志.txt"
+decoded: 5956
 parts: 20
 ---
 

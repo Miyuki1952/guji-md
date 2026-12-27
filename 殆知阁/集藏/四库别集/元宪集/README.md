@@ -3,8 +3,9 @@ title: "元宪集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 150380
+chars: 150714
 source_path: "集藏/四库别集/元宪集.txt"
+decoded: 334
 parts: 2
 ---
 

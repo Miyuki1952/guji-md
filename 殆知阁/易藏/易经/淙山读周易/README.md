@@ -3,8 +3,9 @@ title: "淙山读周易"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 183373
+chars: 183541
 source_path: "易藏/易经/淙山读周易.txt"
+decoded: 168
 parts: 2
 ---
 

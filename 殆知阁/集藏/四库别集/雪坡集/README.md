@@ -3,8 +3,9 @@ title: "雪坡集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 197241
+chars: 197426
 source_path: "集藏/四库别集/雪坡集.txt"
+decoded: 185
 parts: 2
 ---
 

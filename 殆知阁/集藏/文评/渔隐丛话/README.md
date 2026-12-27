@@ -3,8 +3,9 @@ title: "渔隐丛话"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文评"
 script: "简体"
-chars: 357623
+chars: 358049
 source_path: "集藏/文评/渔隐丛话.txt"
+decoded: 426
 parts: 3
 ---
 

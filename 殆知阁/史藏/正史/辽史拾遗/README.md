@@ -3,8 +3,9 @@ title: "辽史拾遗"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/正史"
 script: "简体"
-chars: 191656
+chars: 191939
 source_path: "史藏/正史/辽史拾遗.txt"
+decoded: 283
 parts: 2
 ---
 

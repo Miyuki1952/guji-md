@@ -3,8 +3,9 @@ title: "史记正义"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/正史"
 script: "简体"
-chars: 669557
+chars: 671229
 source_path: "史藏/正史/史记正义.txt"
+decoded: 1672
 parts: 6
 ---
 

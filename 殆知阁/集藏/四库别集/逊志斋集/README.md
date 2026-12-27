@@ -3,8 +3,9 @@ title: "逊志斋集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 408854
+chars: 409327
 source_path: "集藏/四库别集/逊志斋集.txt"
+decoded: 473
 parts: 4
 ---
 

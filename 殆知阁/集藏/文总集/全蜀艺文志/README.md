@@ -3,8 +3,9 @@ title: "全蜀艺文志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 481000
+chars: 481779
 source_path: "集藏/文总集/全蜀艺文志.txt"
+decoded: 779
 parts: 6
 ---
 

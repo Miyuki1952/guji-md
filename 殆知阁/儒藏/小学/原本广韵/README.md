@@ -3,8 +3,9 @@ title: "原本广韵"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/小学"
 script: "简体"
-chars: 173205
+chars: 173745
 source_path: "儒藏/小学/原本广韵.txt"
+decoded: 540
 parts: 3
 ---
 

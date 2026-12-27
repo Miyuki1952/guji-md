@@ -3,8 +3,9 @@ title: "西山读书记"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/语录"
 script: "简体"
-chars: 704191
+chars: 704891
 source_path: "儒藏/语录/西山读书记.txt"
+decoded: 700
 parts: 6
 ---
 

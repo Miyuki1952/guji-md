@@ -3,8 +3,9 @@ title: "广博物志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 673161
+chars: 675343
 source_path: "子藏/类书/广博物志.txt"
+decoded: 2182
 parts: 6
 ---
 

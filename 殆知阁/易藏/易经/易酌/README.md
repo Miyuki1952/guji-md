@@ -3,8 +3,9 @@ title: "易酌"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 241991
+chars: 242784
 source_path: "易藏/易经/易酌.txt"
+decoded: 793
 parts: 2
 ---
 

@@ -3,8 +3,9 @@ title: "元文类"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 551991
+chars: 552619
 source_path: "集藏/文总集/元文类.txt"
+decoded: 628
 parts: 6
 ---
 

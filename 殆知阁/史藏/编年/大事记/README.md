@@ -3,8 +3,9 @@ title: "大事记"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/编年"
 script: "简体"
-chars: 314109
+chars: 314684
 source_path: "史藏/编年/大事记.txt"
+decoded: 575
 parts: 4
 ---
 

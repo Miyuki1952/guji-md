@@ -3,8 +3,9 @@ title: "传家集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 425857
+chars: 426428
 source_path: "集藏/四库别集/传家集.txt"
+decoded: 571
 parts: 5
 ---
 

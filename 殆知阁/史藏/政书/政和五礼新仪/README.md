@@ -3,8 +3,9 @@ title: "政和五礼新仪"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/政书"
 script: "简体"
-chars: 514604
+chars: 515448
 source_path: "史藏/政书/政和五礼新仪.txt"
+decoded: 844
 parts: 5
 ---
 

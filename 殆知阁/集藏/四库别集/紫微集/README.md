@@ -3,8 +3,9 @@ title: "紫微集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 168198
+chars: 168394
 source_path: "集藏/四库别集/紫微集.txt"
+decoded: 196
 parts: 2
 ---
 

@@ -3,8 +3,9 @@ title: "式古堂书画汇考"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "艺藏/绘画"
 script: "简体"
-chars: 1295136
+chars: 1299268
 source_path: "艺藏/绘画/式古堂书画汇考.txt"
+decoded: 4132
 parts: 12
 ---
 

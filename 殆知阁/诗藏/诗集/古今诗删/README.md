@@ -3,8 +3,9 @@ title: "古今诗删"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 135068
+chars: 135285
 source_path: "诗藏/诗集/古今诗删.txt"
+decoded: 217
 parts: 2
 ---
 

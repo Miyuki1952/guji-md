@@ -3,8 +3,9 @@ title: "临川文集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 413640
+chars: 414052
 source_path: "集藏/四库别集/临川文集.txt"
+decoded: 412
 parts: 5
 ---
 

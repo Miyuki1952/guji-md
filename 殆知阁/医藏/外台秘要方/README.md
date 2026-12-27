@@ -3,8 +3,9 @@ title: "外台秘要方"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "医藏"
 script: "简体"
-chars: 652705
+chars: 655611
 source_path: "医藏/外台秘要方.txt"
+decoded: 2906
 parts: 7
 ---
 

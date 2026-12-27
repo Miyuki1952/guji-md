@@ -3,8 +3,9 @@ title: "宛陵集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 214999
+chars: 215286
 source_path: "集藏/四库别集/宛陵集.txt"
+decoded: 287
 parts: 2
 ---
 

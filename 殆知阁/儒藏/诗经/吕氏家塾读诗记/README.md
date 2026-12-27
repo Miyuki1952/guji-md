@@ -3,8 +3,9 @@ title: "吕氏家塾读诗记"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/诗经"
 script: "简体"
-chars: 310456
+chars: 310800
 source_path: "儒藏/诗经/吕氏家塾读诗记.txt"
+decoded: 344
 parts: 3
 ---
 

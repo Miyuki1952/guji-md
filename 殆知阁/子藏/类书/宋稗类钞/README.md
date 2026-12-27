@@ -3,8 +3,9 @@ title: "宋稗类钞"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 304611
+chars: 304625
 source_path: "子藏/类书/宋稗类钞.txt"
+decoded: 14
 parts: 4
 ---
 

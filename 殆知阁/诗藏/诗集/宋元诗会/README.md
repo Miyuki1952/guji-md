@@ -3,8 +3,9 @@ title: "宋元诗会"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 814462
+chars: 815478
 source_path: "诗藏/诗集/宋元诗会.txt"
+decoded: 1016
 parts: 7
 ---
 

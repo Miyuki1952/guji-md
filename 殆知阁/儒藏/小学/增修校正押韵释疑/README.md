@@ -3,8 +3,9 @@ title: "增修校正押韵释疑"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/小学"
 script: "简体"
-chars: 192054
+chars: 192793
 source_path: "儒藏/小学/增修校正押韵释疑.txt"
+decoded: 739
 parts: 3
 ---
 

@@ -3,8 +3,9 @@ title: "春秋宗朱辨义"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 249827
+chars: 250059
 source_path: "儒藏/春秋/春秋宗朱辨义.txt"
+decoded: 232
 parts: 3
 ---
 

@@ -3,8 +3,9 @@ title: "辍耕录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 174121
+chars: 175174
 source_path: "子藏/笔记/辍耕录.txt"
+decoded: 1053
 parts: 2
 ---
 

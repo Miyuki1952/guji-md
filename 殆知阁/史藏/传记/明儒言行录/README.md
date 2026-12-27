@@ -3,8 +3,9 @@ title: "明儒言行录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/传记"
 script: "简体"
-chars: 280193
+chars: 280959
 source_path: "史藏/传记/明儒言行录.txt"
+decoded: 766
 parts: 3
 ---
 

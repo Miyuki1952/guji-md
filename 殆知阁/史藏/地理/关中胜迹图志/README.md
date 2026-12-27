@@ -3,8 +3,9 @@ title: "关中胜迹图志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 245548
+chars: 245823
 source_path: "史藏/地理/关中胜迹图志.txt"
+decoded: 275
 parts: 2
 ---
 

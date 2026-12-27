@@ -3,8 +3,9 @@ title: "演山集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 202262
+chars: 202407
 source_path: "集藏/四库别集/演山集.txt"
+decoded: 145
 parts: 2
 ---
 

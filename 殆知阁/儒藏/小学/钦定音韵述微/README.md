@@ -3,8 +3,9 @@ title: "钦定音韵述微"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/小学"
 script: "简体"
-chars: 338099
+chars: 339619
 source_path: "儒藏/小学/钦定音韵述微.txt"
+decoded: 1520
 parts: 4
 ---
 

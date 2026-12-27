@@ -3,8 +3,9 @@ title: "钦定千叟宴诗"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 264983
+chars: 265396
 source_path: "诗藏/诗集/钦定千叟宴诗.txt"
+decoded: 413
 parts: 3
 ---
 

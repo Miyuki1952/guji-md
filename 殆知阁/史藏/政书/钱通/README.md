@@ -3,8 +3,9 @@ title: "钱通"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/政书"
 script: "简体"
-chars: 251640
+chars: 251644
 source_path: "史藏/政书/钱通.txt"
+decoded: 4
 parts: 3
 ---
 

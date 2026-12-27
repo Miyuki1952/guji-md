@@ -3,8 +3,9 @@ title: "小学绀珠"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 108414
+chars: 108741
 source_path: "子藏/类书/小学绀珠.txt"
+decoded: 327
 parts: 2
 ---
 

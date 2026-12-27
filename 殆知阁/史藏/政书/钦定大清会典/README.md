@@ -3,8 +3,9 @@ title: "钦定大清会典"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/政书"
 script: "简体"
-chars: 362574
+chars: 363538
 source_path: "史藏/政书/钦定大清会典.txt"
+decoded: 964
 parts: 4
 ---
 

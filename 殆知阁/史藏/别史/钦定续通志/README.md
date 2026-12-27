@@ -3,8 +3,9 @@ title: "钦定续通志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/别史"
 script: "简体"
-chars: 4772977
+chars: 4785057
 source_path: "史藏/别史/钦定续通志.txt"
+decoded: 12080
 parts: 41
 ---
 

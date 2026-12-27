@@ -3,8 +3,9 @@ title: "群书考索"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 1662196
+chars: 1666080
 source_path: "子藏/类书/群书考索.txt"
+decoded: 3884
 parts: 14
 ---
 

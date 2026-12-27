@@ -3,8 +3,9 @@ title: "左氏博议"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 187773
+chars: 188165
 source_path: "儒藏/春秋/左氏博议.txt"
+decoded: 392
 parts: 2
 ---
 

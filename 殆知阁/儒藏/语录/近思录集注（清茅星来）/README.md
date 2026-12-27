@@ -3,8 +3,9 @@ title: "近思录集注（清茅星来）"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/语录"
 script: "简体"
-chars: 236332
+chars: 236626
 source_path: "儒藏/语录/近思录集注（清茅星来）.txt"
+decoded: 294
 parts: 2
 ---
 

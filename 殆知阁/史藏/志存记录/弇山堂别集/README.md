@@ -3,8 +3,9 @@ title: "弇山堂别集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/志存记录"
 script: "简体"
-chars: 727012
+chars: 727016
 source_path: "史藏/志存记录/弇山堂别集.txt"
+decoded: 4
 parts: 7
 ---
 

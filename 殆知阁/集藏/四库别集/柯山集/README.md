@@ -3,8 +3,9 @@ title: "柯山集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 222098
+chars: 222672
 source_path: "集藏/四库别集/柯山集.txt"
+decoded: 574
 parts: 3
 ---
 

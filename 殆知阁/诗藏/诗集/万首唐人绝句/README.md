@@ -3,8 +3,9 @@ title: "万首唐人绝句"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 278088
+chars: 278553
 source_path: "诗藏/诗集/万首唐人绝句.txt"
+decoded: 465
 parts: 3
 ---
 

@@ -3,8 +3,9 @@ title: "薛氏医案"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "医藏"
 script: "简体"
-chars: 815799
+chars: 818926
 source_path: "医藏/薛氏医案.txt"
+decoded: 3127
 parts: 8
 ---
 

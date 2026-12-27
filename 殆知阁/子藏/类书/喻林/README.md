@@ -3,8 +3,9 @@ title: "喻林"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 891234
+chars: 893785
 source_path: "子藏/类书/喻林.txt"
+decoded: 2551
 parts: 8
 ---
 

@@ -3,8 +3,9 @@ title: "合订删补大易集义粹言"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 881789
+chars: 883195
 source_path: "易藏/易经/合订删补大易集义粹言.txt"
+decoded: 1406
 parts: 8
 ---
 

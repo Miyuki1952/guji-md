@@ -3,8 +3,9 @@ title: "宋文鉴"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 935129
+chars: 936157
 source_path: "集藏/文总集/宋文鉴.txt"
+decoded: 1028
 parts: 9
 ---
 

@@ -3,8 +3,9 @@ title: "读春秋编"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 168683
+chars: 168814
 source_path: "儒藏/春秋/读春秋编.txt"
+decoded: 131
 parts: 2
 ---
 

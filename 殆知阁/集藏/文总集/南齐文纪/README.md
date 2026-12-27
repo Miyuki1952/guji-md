@@ -3,8 +3,9 @@ title: "南齐文纪"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 135326
+chars: 135676
 source_path: "集藏/文总集/南齐文纪.txt"
+decoded: 350
 parts: 2
 ---
 

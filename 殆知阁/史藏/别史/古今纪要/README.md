@@ -3,8 +3,9 @@ title: "古今纪要"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/别史"
 script: "简体"
-chars: 313921
+chars: 314599
 source_path: "史藏/别史/古今纪要.txt"
+decoded: 678
 parts: 3
 ---
 

@@ -3,8 +3,9 @@ title: "翰林记"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/职官"
 script: "简体"
-chars: 130345
+chars: 130348
 source_path: "史藏/职官/翰林记.txt"
+decoded: 3
 parts: 2
 ---
 

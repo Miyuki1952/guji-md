@@ -3,8 +3,9 @@ title: "宋文选"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 281840
+chars: 282061
 source_path: "集藏/文总集/宋文选.txt"
+decoded: 221
 parts: 3
 ---
 

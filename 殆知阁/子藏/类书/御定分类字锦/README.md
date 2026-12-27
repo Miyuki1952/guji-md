@@ -3,8 +3,9 @@ title: "御定分类字锦"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 2579175
+chars: 2584489
 source_path: "子藏/类书/御定分类字锦.txt"
+decoded: 5314
 parts: 24
 ---
 

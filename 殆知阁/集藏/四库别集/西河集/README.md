@@ -3,8 +3,9 @@ title: "西河集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 945287
+chars: 946517
 source_path: "集藏/四库别集/西河集.txt"
+decoded: 1230
 parts: 9
 ---
 

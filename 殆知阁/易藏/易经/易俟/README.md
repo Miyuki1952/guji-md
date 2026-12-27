@@ -3,8 +3,9 @@ title: "易俟"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 131903
+chars: 132145
 source_path: "易藏/易经/易俟.txt"
+decoded: 242
 parts: 2
 ---
 

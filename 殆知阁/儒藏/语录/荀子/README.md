@@ -3,8 +3,9 @@ title: "荀子"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/语录"
 script: "简体"
-chars: 158486
+chars: 158715
 source_path: "儒藏/语录/荀子.txt"
+decoded: 229
 parts: 2
 ---
 

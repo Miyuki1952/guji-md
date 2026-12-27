@@ -3,8 +3,9 @@ title: "诗传通释"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/诗经"
 script: "简体"
-chars: 397042
+chars: 397380
 source_path: "儒藏/诗经/诗传通释.txt"
+decoded: 338
 parts: 4
 ---
 

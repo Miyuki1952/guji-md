@@ -3,8 +3,9 @@ title: "华泉集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 125579
+chars: 125769
 source_path: "集藏/四库别集/华泉集.txt"
+decoded: 190
 parts: 2
 ---
 

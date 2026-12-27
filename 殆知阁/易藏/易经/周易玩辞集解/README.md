@@ -3,8 +3,9 @@ title: "周易玩辞集解"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 237652
+chars: 237758
 source_path: "易藏/易经/周易玩辞集解.txt"
+decoded: 106
 parts: 3
 ---
 

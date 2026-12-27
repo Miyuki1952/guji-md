@@ -3,8 +3,9 @@ title: "唐大诏令集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/诏令奏议"
 script: "简体"
-chars: 545125
+chars: 547536
 source_path: "史藏/诏令奏议/唐大诏令集.txt"
+decoded: 2411
 parts: 5
 ---
 

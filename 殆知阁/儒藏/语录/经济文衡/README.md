@@ -3,8 +3,9 @@ title: "经济文衡"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/语录"
 script: "简体"
-chars: 270437
+chars: 270625
 source_path: "儒藏/语录/经济文衡.txt"
+decoded: 188
 parts: 3
 ---
 

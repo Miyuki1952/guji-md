@@ -3,8 +3,9 @@ title: "春秋事义全考"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 221641
+chars: 221945
 source_path: "儒藏/春秋/春秋事义全考.txt"
+decoded: 304
 parts: 2
 ---
 

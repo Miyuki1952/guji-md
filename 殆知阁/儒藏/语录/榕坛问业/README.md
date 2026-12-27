@@ -3,8 +3,9 @@ title: "榕坛问业"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/语录"
 script: "简体"
-chars: 153226
+chars: 153559
 source_path: "儒藏/语录/榕坛问业.txt"
+decoded: 333
 parts: 2
 ---
 

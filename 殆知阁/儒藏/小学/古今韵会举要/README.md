@@ -3,8 +3,9 @@ title: "古今韵会举要"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/小学"
 script: "简体"
-chars: 606482
+chars: 610143
 source_path: "儒藏/小学/古今韵会举要.txt"
+decoded: 3661
 parts: 6
 ---
 

@@ -3,8 +3,9 @@ title: "古今律历考"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/算法"
 script: "简体"
-chars: 340347
+chars: 341107
 source_path: "子藏/算法/古今律历考.txt"
+decoded: 760
 parts: 3
 ---
 

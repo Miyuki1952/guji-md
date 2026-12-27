@@ -3,8 +3,9 @@ title: "御定佩文斋书画谱"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "艺藏/绘画"
 script: "简体"
-chars: 1505037
+chars: 1510311
 source_path: "艺藏/绘画/御定佩文斋书画谱.txt"
+decoded: 5274
 parts: 14
 ---
 

@@ -3,8 +3,9 @@ title: "乐府诗集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 328172
+chars: 328184
 source_path: "诗藏/诗集/乐府诗集.txt"
+decoded: 12
 parts: 4
 ---
 

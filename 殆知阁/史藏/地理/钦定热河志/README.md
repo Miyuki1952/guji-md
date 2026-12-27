@@ -3,8 +3,9 @@ title: "钦定热河志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 743043
+chars: 745322
 source_path: "史藏/地理/钦定热河志.txt"
+decoded: 2279
 parts: 7
 ---
 

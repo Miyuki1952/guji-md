@@ -3,8 +3,9 @@ title: "鲍氏战国策注"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/志存记录"
 script: "简体"
-chars: 182664
+chars: 182992
 source_path: "史藏/志存记录/鲍氏战国策注.txt"
+decoded: 328
 parts: 2
 ---
 

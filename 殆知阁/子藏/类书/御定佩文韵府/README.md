@@ -3,8 +3,9 @@ title: "御定佩文韵府"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 19497089
+chars: 19627328
 source_path: "子藏/类书/御定佩文韵府.txt"
+decoded: 130239
 parts: 212
 ---
 

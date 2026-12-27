@@ -3,8 +3,9 @@ title: "重修广韵"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/小学"
 script: "简体"
-chars: 205522
+chars: 206923
 source_path: "儒藏/小学/重修广韵.txt"
+decoded: 1401
 parts: 3
 ---
 

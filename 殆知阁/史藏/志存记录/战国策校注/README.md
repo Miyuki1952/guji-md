@@ -3,8 +3,9 @@ title: "战国策校注"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/志存记录"
 script: "简体"
-chars: 278066
+chars: 278418
 source_path: "史藏/志存记录/战国策校注.txt"
+decoded: 352
 parts: 3
 ---
 

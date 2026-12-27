@@ -3,8 +3,9 @@ title: "御定历代题画诗类"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 653556
+chars: 654584
 source_path: "诗藏/诗集/御定历代题画诗类.txt"
+decoded: 1028
 parts: 7
 ---
 

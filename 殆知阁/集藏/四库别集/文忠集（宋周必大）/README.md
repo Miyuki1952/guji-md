@@ -3,8 +3,9 @@ title: "文忠集（宋周必大）"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 1250492
+chars: 1252435
 source_path: "集藏/四库别集/文忠集（宋周必大）.txt"
+decoded: 1943
 parts: 11
 ---
 

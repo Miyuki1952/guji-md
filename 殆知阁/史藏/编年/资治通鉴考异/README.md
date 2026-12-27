@@ -3,8 +3,9 @@ title: "资治通鉴考异"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/编年"
 script: "简体"
-chars: 304679
+chars: 306008
 source_path: "史藏/编年/资治通鉴考异.txt"
+decoded: 1329
 parts: 3
 ---
 

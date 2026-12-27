@@ -3,8 +3,9 @@ title: "左传杜林合注"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 498235
+chars: 498771
 source_path: "儒藏/春秋/左传杜林合注.txt"
+decoded: 536
 parts: 5
 ---
 

@@ -3,8 +3,9 @@ title: "抱朴子内外篇"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "道藏/藏外"
 script: "简体"
-chars: 131632
+chars: 132484
 source_path: "道藏/藏外/抱朴子内外篇.txt"
+decoded: 852
 parts: 2
 ---
 

@@ -3,8 +3,9 @@ title: "挥麈录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 150718
+chars: 151424
 source_path: "子藏/笔记/挥麈录.txt"
+decoded: 706
 parts: 2
 ---
 

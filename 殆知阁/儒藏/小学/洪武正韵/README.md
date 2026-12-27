@@ -3,8 +3,9 @@ title: "洪武正韵"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/小学"
 script: "简体"
-chars: 281581
+chars: 282762
 source_path: "儒藏/小学/洪武正韵.txt"
+decoded: 1181
 parts: 3
 ---
 

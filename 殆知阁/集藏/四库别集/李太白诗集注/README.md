@@ -3,8 +3,9 @@ title: "李太白诗集注"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 331876
+chars: 331883
 source_path: "集藏/四库别集/李太白诗集注.txt"
+decoded: 7
 parts: 3
 ---
 

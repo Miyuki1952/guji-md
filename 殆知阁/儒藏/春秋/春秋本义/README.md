@@ -3,8 +3,9 @@ title: "春秋本义"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 281038
+chars: 281404
 source_path: "儒藏/春秋/春秋本义.txt"
+decoded: 366
 parts: 3
 ---
 

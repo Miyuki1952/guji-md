@@ -3,8 +3,9 @@ title: "骈志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 282179
+chars: 283078
 source_path: "子藏/类书/骈志.txt"
+decoded: 899
 parts: 3
 ---
 

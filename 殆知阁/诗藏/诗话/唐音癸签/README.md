@@ -3,8 +3,9 @@ title: "唐音癸签"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗话"
 script: "简体"
-chars: 133066
+chars: 133332
 source_path: "诗藏/诗话/唐音癸签.txt"
+decoded: 266
 parts: 2
 ---
 

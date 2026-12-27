@@ -3,8 +3,9 @@ title: "钦定历代职官表"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/职官"
 script: "简体"
-chars: 708866
+chars: 711139
 source_path: "史藏/职官/钦定历代职官表.txt"
+decoded: 2273
 parts: 6
 ---
 

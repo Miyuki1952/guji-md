@@ -3,8 +3,9 @@ title: "丹渊集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 130040
+chars: 130191
 source_path: "集藏/四库别集/丹渊集.txt"
+decoded: 151
 parts: 2
 ---
 

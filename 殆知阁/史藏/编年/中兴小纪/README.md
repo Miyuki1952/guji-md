@@ -3,8 +3,9 @@ title: "中兴小纪"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/编年"
 script: "简体"
-chars: 265255
+chars: 265533
 source_path: "史藏/编年/中兴小纪.txt"
+decoded: 278
 parts: 3
 ---
 

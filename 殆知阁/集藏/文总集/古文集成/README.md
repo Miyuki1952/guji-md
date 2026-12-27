@@ -3,8 +3,9 @@ title: "古文集成"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 329130
+chars: 329378
 source_path: "集藏/文总集/古文集成.txt"
+decoded: 248
 parts: 3
 ---
 

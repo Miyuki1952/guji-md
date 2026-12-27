@@ -3,8 +3,9 @@ title: "林蕙堂全集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 289380
+chars: 289925
 source_path: "集藏/四库别集/林蕙堂全集.txt"
+decoded: 545
 parts: 4
 ---
 

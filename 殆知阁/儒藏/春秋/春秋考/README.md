@@ -3,8 +3,9 @@ title: "春秋考"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 155221
+chars: 155386
 source_path: "儒藏/春秋/春秋考.txt"
+decoded: 165
 parts: 2
 ---
 

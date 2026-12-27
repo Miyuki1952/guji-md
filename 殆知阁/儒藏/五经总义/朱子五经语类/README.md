@@ -3,8 +3,9 @@ title: "朱子五经语类"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/五经总义"
 script: "简体"
-chars: 368359
+chars: 368793
 source_path: "儒藏/五经总义/朱子五经语类.txt"
+decoded: 434
 parts: 4
 ---
 

@@ -3,8 +3,9 @@ title: "荒政丛书"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/政书"
 script: "简体"
-chars: 126234
+chars: 126375
 source_path: "史藏/政书/荒政丛书.txt"
+decoded: 141
 parts: 2
 ---
 

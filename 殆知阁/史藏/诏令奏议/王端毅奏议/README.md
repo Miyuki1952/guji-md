@@ -3,8 +3,9 @@ title: "王端毅奏议"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/诏令奏议"
 script: "简体"
-chars: 155096
+chars: 155587
 source_path: "史藏/诏令奏议/王端毅奏议.txt"
+decoded: 491
 parts: 2
 ---
 

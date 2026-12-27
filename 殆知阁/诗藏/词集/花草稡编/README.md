@@ -3,8 +3,9 @@ title: "花草稡编"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/词集"
 script: "简体"
-chars: 272012
+chars: 272559
 source_path: "诗藏/词集/花草稡编.txt"
+decoded: 547
 parts: 3
 ---
 

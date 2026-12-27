@@ -3,8 +3,9 @@ title: "宋名臣奏议"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/诏令奏议"
 script: "简体"
-chars: 1183176
+chars: 1184874
 source_path: "史藏/诏令奏议/宋名臣奏议.txt"
+decoded: 1698
 parts: 13
 ---
 

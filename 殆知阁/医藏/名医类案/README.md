@@ -3,8 +3,9 @@ title: "名医类案"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "医藏"
 script: "简体"
-chars: 295580
+chars: 296496
 source_path: "医藏/名医类案.txt"
+decoded: 916
 parts: 3
 ---
 

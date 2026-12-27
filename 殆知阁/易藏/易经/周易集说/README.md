@@ -3,8 +3,9 @@ title: "周易集说"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 211780
+chars: 212276
 source_path: "易藏/易经/周易集说.txt"
+decoded: 496
 parts: 2
 ---
 

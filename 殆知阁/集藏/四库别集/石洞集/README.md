@@ -3,8 +3,9 @@ title: "石洞集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 227597
+chars: 227616
 source_path: "集藏/四库别集/石洞集.txt"
+decoded: 19
 parts: 2
 ---
 

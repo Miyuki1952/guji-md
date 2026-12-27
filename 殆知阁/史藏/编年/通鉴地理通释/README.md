@@ -3,8 +3,9 @@ title: "通鉴地理通释"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/编年"
 script: "简体"
-chars: 137664
+chars: 137956
 source_path: "史藏/编年/通鉴地理通释.txt"
+decoded: 292
 parts: 2
 ---
 

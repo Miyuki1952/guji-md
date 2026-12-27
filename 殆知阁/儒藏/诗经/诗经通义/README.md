@@ -3,8 +3,9 @@ title: "诗经通义"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/诗经"
 script: "简体"
-chars: 251532
+chars: 251881
 source_path: "儒藏/诗经/诗经通义.txt"
+decoded: 349
 parts: 3
 ---
 

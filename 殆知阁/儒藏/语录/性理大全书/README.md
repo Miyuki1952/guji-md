@@ -3,8 +3,9 @@ title: "性理大全书"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/语录"
 script: "简体"
-chars: 863546
+chars: 865200
 source_path: "儒藏/语录/性理大全书.txt"
+decoded: 1654
 parts: 8
 ---
 

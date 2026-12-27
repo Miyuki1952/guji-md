@@ -3,8 +3,9 @@ title: "周礼详解"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/礼经"
 script: "简体"
-chars: 400038
+chars: 401069
 source_path: "儒藏/礼经/周礼详解.txt"
+decoded: 1031
 parts: 4
 ---
 

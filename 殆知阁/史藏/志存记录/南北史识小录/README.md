@@ -3,8 +3,9 @@ title: "南北史识小录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/志存记录"
 script: "简体"
-chars: 182679
+chars: 183447
 source_path: "史藏/志存记录/南北史识小录.txt"
+decoded: 768
 parts: 2
 ---
 

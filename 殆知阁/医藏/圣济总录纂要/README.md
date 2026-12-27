@@ -3,8 +3,9 @@ title: "圣济总录纂要"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "医藏"
 script: "简体"
-chars: 232520
+chars: 233443
 source_path: "医藏/圣济总录纂要.txt"
+decoded: 923
 parts: 3
 ---
 

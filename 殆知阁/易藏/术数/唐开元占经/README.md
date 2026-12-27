@@ -3,8 +3,9 @@ title: "唐开元占经"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/术数"
 script: "简体"
-chars: 491689
+chars: 492763
 source_path: "易藏/术数/唐开元占经.txt"
+decoded: 1074
 parts: 5
 ---
 

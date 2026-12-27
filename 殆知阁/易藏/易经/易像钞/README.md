@@ -3,8 +3,9 @@ title: "易像钞"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 153173
+chars: 153794
 source_path: "易藏/易经/易像钞.txt"
+decoded: 621
 parts: 2
 ---
 

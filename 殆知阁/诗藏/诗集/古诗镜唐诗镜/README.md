@@ -3,8 +3,9 @@ title: "古诗镜唐诗镜"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 460419
+chars: 461226
 source_path: "诗藏/诗集/古诗镜唐诗镜.txt"
+decoded: 807
 parts: 4
 ---
 

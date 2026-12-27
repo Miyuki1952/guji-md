@@ -3,8 +3,9 @@ title: "续古今攷"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 298338
+chars: 298798
 source_path: "子藏/笔记/续古今攷.txt"
+decoded: 460
 parts: 3
 ---
 

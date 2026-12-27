@@ -3,8 +3,9 @@ title: "三传折诸"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 394438
+chars: 395137
 source_path: "儒藏/春秋/三传折诸.txt"
+decoded: 699
 parts: 4
 ---
 

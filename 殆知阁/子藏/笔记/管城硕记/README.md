@@ -3,8 +3,9 @@ title: "管城硕记"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 237577
+chars: 238401
 source_path: "子藏/笔记/管城硕记.txt"
+decoded: 824
 parts: 2
 ---
 

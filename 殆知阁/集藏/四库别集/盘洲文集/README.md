@@ -3,8 +3,9 @@ title: "盘洲文集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 299109
+chars: 299503
 source_path: "集藏/四库别集/盘洲文集.txt"
+decoded: 394
 parts: 3
 ---
 

@@ -3,8 +3,9 @@ title: "御定历代赋汇"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 2092745
+chars: 2098680
 source_path: "诗藏/诗集/御定历代赋汇.txt"
+decoded: 5935
 parts: 22
 ---
 

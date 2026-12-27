@@ -3,8 +3,9 @@ title: "紫山大全集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 280186
+chars: 280436
 source_path: "集藏/四库别集/紫山大全集.txt"
+decoded: 250
 parts: 3
 ---
 

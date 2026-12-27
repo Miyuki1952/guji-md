@@ -3,8 +3,9 @@ title: "幸鲁盛典"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/政书"
 script: "简体"
-chars: 211932
+chars: 212332
 source_path: "史藏/政书/幸鲁盛典.txt"
+decoded: 400
 parts: 2
 ---
 

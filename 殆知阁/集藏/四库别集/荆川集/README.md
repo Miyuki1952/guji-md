@@ -3,8 +3,9 @@ title: "荆川集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 187105
+chars: 187418
 source_path: "集藏/四库别集/荆川集.txt"
+decoded: 313
 parts: 3
 ---
 

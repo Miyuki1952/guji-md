@@ -3,8 +3,9 @@ title: "宋诗纪事"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗话"
 script: "简体"
-chars: 790271
+chars: 791436
 source_path: "诗藏/诗话/宋诗纪事.txt"
+decoded: 1165
 parts: 7
 ---
 

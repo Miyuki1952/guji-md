@@ -3,8 +3,9 @@ title: "养吾斋集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 186166
+chars: 186416
 source_path: "集藏/四库别集/养吾斋集.txt"
+decoded: 250
 parts: 2
 ---
 

@@ -3,8 +3,9 @@ title: "六家诗名物疏"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/诗经"
 script: "简体"
-chars: 290322
+chars: 290979
 source_path: "儒藏/诗经/六家诗名物疏.txt"
+decoded: 657
 parts: 3
 ---
 

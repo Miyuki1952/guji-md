@@ -3,8 +3,9 @@ title: "海塘录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 250587
+chars: 251003
 source_path: "史藏/地理/海塘录.txt"
+decoded: 416
 parts: 3
 ---
 

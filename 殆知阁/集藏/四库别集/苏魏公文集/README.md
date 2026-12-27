@@ -3,8 +3,9 @@ title: "苏魏公文集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 358401
+chars: 358855
 source_path: "集藏/四库别集/苏魏公文集.txt"
+decoded: 454
 parts: 5
 ---
 

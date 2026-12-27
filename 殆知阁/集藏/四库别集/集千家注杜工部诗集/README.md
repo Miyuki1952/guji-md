@@ -3,8 +3,9 @@ title: "集千家注杜工部诗集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 291972
+chars: 292598
 source_path: "集藏/四库别集/集千家注杜工部诗集.txt"
+decoded: 626
 parts: 3
 ---
 

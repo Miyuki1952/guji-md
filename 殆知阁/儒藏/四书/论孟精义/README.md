@@ -3,8 +3,9 @@ title: "论孟精义"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/四书"
 script: "简体"
-chars: 298877
+chars: 299118
 source_path: "儒藏/四书/论孟精义.txt"
+decoded: 241
 parts: 3
 ---
 

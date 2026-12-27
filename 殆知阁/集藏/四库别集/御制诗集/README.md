@@ -3,8 +3,9 @@ title: "御制诗集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 3942843
+chars: 3950465
 source_path: "集藏/四库别集/御制诗集.txt"
+decoded: 7622
 parts: 41
 ---
 

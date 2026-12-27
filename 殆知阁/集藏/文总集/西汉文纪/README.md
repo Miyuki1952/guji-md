@@ -3,8 +3,9 @@ title: "西汉文纪"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 315941
+chars: 316388
 source_path: "集藏/文总集/西汉文纪.txt"
+decoded: 447
 parts: 3
 ---
 

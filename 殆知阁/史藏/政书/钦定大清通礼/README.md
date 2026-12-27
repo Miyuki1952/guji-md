@@ -3,8 +3,9 @@ title: "钦定大清通礼"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/政书"
 script: "简体"
-chars: 205683
+chars: 205981
 source_path: "史藏/政书/钦定大清通礼.txt"
+decoded: 298
 parts: 2
 ---
 

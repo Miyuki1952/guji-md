@@ -3,8 +3,9 @@ title: "十国春秋"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/载记"
 script: "简体"
-chars: 592437
+chars: 594365
 source_path: "史藏/载记/十国春秋.txt"
+decoded: 1928
 parts: 5
 ---
 

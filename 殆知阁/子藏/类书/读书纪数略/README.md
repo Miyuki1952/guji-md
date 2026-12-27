@@ -3,8 +3,9 @@ title: "读书纪数略"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 297374
+chars: 299993
 source_path: "子藏/类书/读书纪数略.txt"
+decoded: 2619
 parts: 3
 ---
 

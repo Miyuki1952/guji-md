@@ -3,8 +3,9 @@ title: "东坡全集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 925368
+chars: 926566
 source_path: "集藏/四库别集/东坡全集.txt"
+decoded: 1198
 parts: 9
 ---
 

@@ -3,8 +3,9 @@ title: "类说"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 419153
+chars: 420382
 source_path: "子藏/笔记/类说.txt"
+decoded: 1229
 parts: 4
 ---
 

@@ -3,8 +3,9 @@ title: "西汉年纪"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/编年"
 script: "简体"
-chars: 278425
+chars: 278882
 source_path: "史藏/编年/西汉年纪.txt"
+decoded: 457
 parts: 3
 ---
 

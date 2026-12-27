@@ -3,8 +3,9 @@ title: "世宗宪皇帝圣训"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/诏令奏议"
 script: "简体"
-chars: 264546
+chars: 264989
 source_path: "史藏/诏令奏议/世宗宪皇帝圣训.txt"
+decoded: 443
 parts: 4
 ---
 

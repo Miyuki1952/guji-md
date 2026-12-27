@@ -3,8 +3,9 @@ title: "乐书"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/乐经"
 script: "简体"
-chars: 378304
+chars: 379595
 source_path: "儒藏/乐经/乐书.txt"
+decoded: 1291
 parts: 4
 ---
 

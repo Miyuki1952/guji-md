@@ -3,8 +3,9 @@ title: "古文雅正"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 159226
+chars: 159402
 source_path: "集藏/文总集/古文雅正.txt"
+decoded: 176
 parts: 2
 ---
 

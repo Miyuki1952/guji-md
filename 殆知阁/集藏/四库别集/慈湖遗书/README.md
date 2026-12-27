@@ -3,8 +3,9 @@ title: "慈湖遗书"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 195547
+chars: 195550
 source_path: "集藏/四库别集/慈湖遗书.txt"
+decoded: 3
 parts: 2
 ---
 

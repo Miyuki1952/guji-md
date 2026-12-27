@@ -3,8 +3,9 @@ title: "释氏稽古略"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "佛藏/藏外"
 script: "简体"
-chars: 206171
+chars: 207209
 source_path: "佛藏/藏外/释氏稽古略.txt"
+decoded: 1038
 parts: 2
 ---
 

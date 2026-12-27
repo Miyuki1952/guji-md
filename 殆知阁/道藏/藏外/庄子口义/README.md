@@ -3,8 +3,9 @@ title: "庄子口义"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "道藏/藏外"
 script: "简体"
-chars: 184556
+chars: 185311
 source_path: "道藏/藏外/庄子口义.txt"
+decoded: 755
 parts: 2
 ---
 

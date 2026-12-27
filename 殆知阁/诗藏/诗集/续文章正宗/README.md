@@ -3,8 +3,9 @@ title: "续文章正宗"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 256054
+chars: 256140
 source_path: "诗藏/诗集/续文章正宗.txt"
+decoded: 86
 parts: 4
 ---
 

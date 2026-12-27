@@ -3,8 +3,9 @@ title: "日讲易经解义"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 293542
+chars: 293872
 source_path: "易藏/易经/日讲易经解义.txt"
+decoded: 330
 parts: 3
 ---
 

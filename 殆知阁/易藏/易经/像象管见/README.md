@@ -3,8 +3,9 @@ title: "像象管见"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 150327
+chars: 150603
 source_path: "易藏/易经/像象管见.txt"
+decoded: 276
 parts: 2
 ---
 

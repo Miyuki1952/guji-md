@@ -3,8 +3,9 @@ title: "经问"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/五经总义"
 script: "简体"
-chars: 146694
+chars: 146926
 source_path: "儒藏/五经总义/经问.txt"
+decoded: 232
 parts: 2
 ---
 

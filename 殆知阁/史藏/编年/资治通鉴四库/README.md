@@ -3,8 +3,9 @@ title: "资治通鉴四库"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/编年"
 script: "简体"
-chars: 4472206
+chars: 4483649
 source_path: "史藏/编年/资治通鉴四库.txt"
+decoded: 11443
 parts: 42
 ---
 

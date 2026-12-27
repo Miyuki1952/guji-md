@@ -3,8 +3,9 @@ title: "陈检讨四六"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 249903
+chars: 250423
 source_path: "集藏/四库别集/陈检讨四六.txt"
+decoded: 520
 parts: 3
 ---
 

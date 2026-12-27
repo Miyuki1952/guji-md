@@ -3,8 +3,9 @@ title: "诗补传"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/诗经"
 script: "简体"
-chars: 242331
+chars: 242569
 source_path: "儒藏/诗经/诗补传.txt"
+decoded: 238
 parts: 3
 ---
 

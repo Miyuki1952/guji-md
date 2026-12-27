@@ -3,8 +3,9 @@ title: "御定词谱"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/词话"
 script: "简体"
-chars: 505958
+chars: 506326
 source_path: "诗藏/词话/御定词谱.txt"
+decoded: 368
 parts: 5
 ---
 

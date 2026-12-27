@@ -3,8 +3,9 @@ title: "跨鼇集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 128746
+chars: 128906
 source_path: "集藏/四库别集/跨鼇集.txt"
+decoded: 160
 parts: 2
 ---
 

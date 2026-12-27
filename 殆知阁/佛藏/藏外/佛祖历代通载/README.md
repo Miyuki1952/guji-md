@@ -3,8 +3,9 @@ title: "佛祖历代通载"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "佛藏/藏外"
 script: "简体"
-chars: 346231
+chars: 348639
 source_path: "佛藏/藏外/佛祖历代通载.txt"
+decoded: 2408
 parts: 4
 ---
 

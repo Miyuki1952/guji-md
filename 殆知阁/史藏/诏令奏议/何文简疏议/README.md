@@ -3,8 +3,9 @@ title: "何文简疏议"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/诏令奏议"
 script: "简体"
-chars: 157483
+chars: 157989
 source_path: "史藏/诏令奏议/何文简疏议.txt"
+decoded: 506
 parts: 2
 ---
 

@@ -3,8 +3,9 @@ title: "后汉书四库"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/正史"
 script: "简体"
-chars: 1169990
+chars: 1172850
 source_path: "史藏/正史/后汉书四库.txt"
+decoded: 2860
 parts: 10
 ---
 

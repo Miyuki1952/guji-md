@@ -3,8 +3,9 @@ title: "待轩诗记"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/诗经"
 script: "简体"
-chars: 321737
+chars: 322419
 source_path: "儒藏/诗经/待轩诗记.txt"
+decoded: 682
 parts: 3
 ---
 

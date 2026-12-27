@@ -3,8 +3,9 @@ title: "文庄集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 167715
+chars: 167982
 source_path: "集藏/四库别集/文庄集.txt"
+decoded: 267
 parts: 2
 ---
 

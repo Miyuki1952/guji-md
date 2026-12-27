@@ -3,8 +3,9 @@ title: "东都事略"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/别史"
 script: "简体"
-chars: 498835
+chars: 499251
 source_path: "史藏/别史/东都事略.txt"
+decoded: 416
 parts: 5
 ---
 

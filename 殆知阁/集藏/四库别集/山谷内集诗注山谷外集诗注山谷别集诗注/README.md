@@ -3,8 +3,9 @@ title: "山谷内集诗注山谷外集诗注山谷别集诗注"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 457028
+chars: 458410
 source_path: "集藏/四库别集/山谷内集诗注山谷外集诗注山谷别集诗注.txt"
+decoded: 1382
 parts: 5
 ---
 

@@ -3,8 +3,9 @@ title: "甫田集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 163340
+chars: 163629
 source_path: "集藏/四库别集/甫田集.txt"
+decoded: 289
 parts: 2
 ---
 

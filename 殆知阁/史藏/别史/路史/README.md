@@ -3,8 +3,9 @@ title: "路史"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/别史"
 script: "简体"
-chars: 446503
+chars: 447595
 source_path: "史藏/别史/路史.txt"
+decoded: 1092
 parts: 4
 ---
 

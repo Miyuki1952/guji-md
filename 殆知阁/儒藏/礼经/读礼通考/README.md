@@ -3,8 +3,9 @@ title: "读礼通考"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/礼经"
 script: "简体"
-chars: 1570820
+chars: 1573568
 source_path: "儒藏/礼经/读礼通考.txt"
+decoded: 2748
 parts: 14
 ---
 

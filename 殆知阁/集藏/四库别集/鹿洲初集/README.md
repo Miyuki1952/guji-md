@@ -3,8 +3,9 @@ title: "鹿洲初集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 184398
+chars: 184578
 source_path: "集藏/四库别集/鹿洲初集.txt"
+decoded: 180
 parts: 3
 ---
 

@@ -3,8 +3,9 @@ title: "隋文纪"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 133423
+chars: 133853
 source_path: "集藏/文总集/隋文纪.txt"
+decoded: 430
 parts: 2
 ---
 

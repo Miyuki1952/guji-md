@@ -3,8 +3,9 @@ title: "中州集中州乐府"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 179430
+chars: 179838
 source_path: "诗藏/诗集/中州集中州乐府.txt"
+decoded: 408
 parts: 2
 ---
 

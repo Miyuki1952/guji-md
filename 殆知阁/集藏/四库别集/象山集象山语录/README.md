@@ -3,8 +3,9 @@ title: "象山集象山语录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 207134
+chars: 207333
 source_path: "集藏/四库别集/象山集象山语录.txt"
+decoded: 199
 parts: 2
 ---
 

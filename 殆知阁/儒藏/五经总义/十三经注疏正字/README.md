@@ -3,8 +3,9 @@ title: "十三经注疏正字"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/五经总义"
 script: "简体"
-chars: 610816
+chars: 612550
 source_path: "儒藏/五经总义/十三经注疏正字.txt"
+decoded: 1734
 parts: 6
 ---
 

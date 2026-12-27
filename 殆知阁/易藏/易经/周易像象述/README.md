@@ -3,8 +3,9 @@ title: "周易像象述"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 176906
+chars: 177072
 source_path: "易藏/易经/周易像象述.txt"
+decoded: 166
 parts: 2
 ---
 

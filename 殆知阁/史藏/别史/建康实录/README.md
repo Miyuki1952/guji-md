@@ -3,8 +3,9 @@ title: "建康实录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/别史"
 script: "简体"
-chars: 243610
+chars: 244533
 source_path: "史藏/别史/建康实录.txt"
+decoded: 923
 parts: 2
 ---
 

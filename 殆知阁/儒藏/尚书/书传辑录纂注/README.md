@@ -3,8 +3,9 @@ title: "书传辑录纂注"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/尚书"
 script: "简体"
-chars: 357852
+chars: 358549
 source_path: "儒藏/尚书/书传辑录纂注.txt"
+decoded: 697
 parts: 4
 ---
 

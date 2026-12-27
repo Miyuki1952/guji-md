@@ -3,8 +3,9 @@ title: "明诗综"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 872953
+chars: 874681
 source_path: "诗藏/诗集/明诗综.txt"
+decoded: 1728
 parts: 8
 ---
 

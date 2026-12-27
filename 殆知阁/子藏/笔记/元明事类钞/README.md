@@ -3,8 +3,9 @@ title: "元明事类钞"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 316902
+chars: 317571
 source_path: "子藏/笔记/元明事类钞.txt"
+decoded: 669
 parts: 3
 ---
 

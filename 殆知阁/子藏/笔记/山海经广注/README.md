@@ -3,8 +3,9 @@ title: "山海经广注"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 149920
+chars: 151039
 source_path: "子藏/笔记/山海经广注.txt"
+decoded: 1119
 parts: 2
 ---
 

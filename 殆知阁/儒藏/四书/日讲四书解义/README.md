@@ -3,8 +3,9 @@ title: "日讲四书解义"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/四书"
 script: "简体"
-chars: 377430
+chars: 377957
 source_path: "儒藏/四书/日讲四书解义.txt"
+decoded: 527
 parts: 4
 ---
 

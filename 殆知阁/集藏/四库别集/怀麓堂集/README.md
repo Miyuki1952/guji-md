@@ -3,8 +3,9 @@ title: "怀麓堂集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 616340
+chars: 617194
 source_path: "集藏/四库别集/怀麓堂集.txt"
+decoded: 854
 parts: 6
 ---
 

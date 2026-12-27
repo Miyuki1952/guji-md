@@ -3,8 +3,9 @@ title: "文宪集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 623665
+chars: 624830
 source_path: "集藏/四库别集/文宪集.txt"
+decoded: 1165
 parts: 6
 ---
 

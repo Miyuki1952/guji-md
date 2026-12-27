@@ -3,8 +3,9 @@ title: "文选补遗"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 457530
+chars: 458218
 source_path: "集藏/文总集/文选补遗.txt"
+decoded: 688
 parts: 5
 ---
 

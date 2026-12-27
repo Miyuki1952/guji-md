@@ -3,8 +3,9 @@ title: "钦定国子监志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/职官"
 script: "简体"
-chars: 291864
+chars: 292587
 source_path: "史藏/职官/钦定国子监志.txt"
+decoded: 723
 parts: 3
 ---
 

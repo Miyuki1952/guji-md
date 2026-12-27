@@ -3,8 +3,9 @@ title: "史记集解"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/正史"
 script: "简体"
-chars: 626264
+chars: 627532
 source_path: "史藏/正史/史记集解.txt"
+decoded: 1268
 parts: 6
 ---
 

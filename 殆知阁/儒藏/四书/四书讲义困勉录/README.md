@@ -3,8 +3,9 @@ title: "四书讲义困勉录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/四书"
 script: "简体"
-chars: 489845
+chars: 490298
 source_path: "儒藏/四书/四书讲义困勉录.txt"
+decoded: 453
 parts: 5
 ---
 

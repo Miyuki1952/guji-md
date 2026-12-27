@@ -3,8 +3,9 @@ title: "诚斋集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 766253
+chars: 767494
 source_path: "集藏/四库别集/诚斋集.txt"
+decoded: 1241
 parts: 9
 ---
 

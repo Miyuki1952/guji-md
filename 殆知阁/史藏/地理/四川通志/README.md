@@ -3,8 +3,9 @@ title: "四川通志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 1502243
+chars: 1505505
 source_path: "史藏/地理/四川通志.txt"
+decoded: 3262
 parts: 16
 ---
 

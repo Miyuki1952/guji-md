@@ -3,8 +3,9 @@ title: "文章辨体汇选"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 4073079
+chars: 4073118
 source_path: "集藏/文总集/文章辨体汇选.txt"
+decoded: 39
 parts: 34
 ---
 

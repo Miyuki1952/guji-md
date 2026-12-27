@@ -3,8 +3,9 @@ title: "宝庆四明志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 265778
+chars: 266324
 source_path: "史藏/地理/宝庆四明志.txt"
+decoded: 546
 parts: 3
 ---
 

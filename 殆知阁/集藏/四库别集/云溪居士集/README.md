@@ -3,8 +3,9 @@ title: "云溪居士集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 157919
+chars: 158100
 source_path: "集藏/四库别集/云溪居士集.txt"
+decoded: 181
 parts: 2
 ---
 

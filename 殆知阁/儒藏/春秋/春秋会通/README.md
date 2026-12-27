@@ -3,8 +3,9 @@ title: "春秋会通"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 437323
+chars: 437897
 source_path: "儒藏/春秋/春秋会通.txt"
+decoded: 574
 parts: 4
 ---
 

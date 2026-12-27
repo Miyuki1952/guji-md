@@ -3,8 +3,9 @@ title: "历代名臣奏议"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/诏令奏议"
 script: "简体"
-chars: 5368163
+chars: 5378682
 source_path: "史藏/诏令奏议/历代名臣奏议.txt"
+decoded: 10519
 parts: 46
 ---
 

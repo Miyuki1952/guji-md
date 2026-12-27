@@ -3,8 +3,9 @@ title: "三国志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/正史"
 script: "简体"
-chars: 724432
+chars: 725938
 source_path: "史藏/正史/三国志.txt"
+decoded: 1506
 parts: 7
 ---
 

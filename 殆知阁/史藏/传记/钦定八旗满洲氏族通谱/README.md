@@ -3,8 +3,9 @@ title: "钦定八旗满洲氏族通谱"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/传记"
 script: "简体"
-chars: 629471
+chars: 630567
 source_path: "史藏/传记/钦定八旗满洲氏族通谱.txt"
+decoded: 1096
 parts: 6
 ---
 

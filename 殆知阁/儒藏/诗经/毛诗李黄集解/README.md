@@ -3,8 +3,9 @@ title: "毛诗李黄集解"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/诗经"
 script: "简体"
-chars: 482767
+chars: 483993
 source_path: "儒藏/诗经/毛诗李黄集解.txt"
+decoded: 1226
 parts: 5
 ---
 

@@ -3,8 +3,9 @@ title: "礼记述注"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/礼经"
 script: "简体"
-chars: 358999
+chars: 359604
 source_path: "儒藏/礼经/礼记述注.txt"
+decoded: 605
 parts: 3
 ---
 

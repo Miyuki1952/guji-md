@@ -3,8 +3,9 @@ title: "汉魏六朝百三家集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 1636099
+chars: 1641079
 source_path: "诗藏/诗集/汉魏六朝百三家集.txt"
+decoded: 4980
 parts: 18
 ---
 

@@ -3,8 +3,9 @@ title: "别本韩文考异"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 351824
+chars: 352587
 source_path: "集藏/四库别集/别本韩文考异.txt"
+decoded: 763
 parts: 3
 ---
 

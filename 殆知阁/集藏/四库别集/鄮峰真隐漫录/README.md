@@ -3,8 +3,9 @@ title: "鄮峰真隐漫录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 208367
+chars: 208677
 source_path: "集藏/四库别集/鄮峰真隐漫录.txt"
+decoded: 310
 parts: 2
 ---
 

@@ -3,8 +3,9 @@ title: "赤水元珠"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "医藏"
 script: "简体"
-chars: 526223
+chars: 528562
 source_path: "医藏/赤水元珠.txt"
+decoded: 2339
 parts: 5
 ---
 

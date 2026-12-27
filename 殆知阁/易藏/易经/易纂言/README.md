@@ -3,8 +3,9 @@ title: "易纂言"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 195549
+chars: 195726
 source_path: "易藏/易经/易纂言.txt"
+decoded: 177
 parts: 2
 ---
 

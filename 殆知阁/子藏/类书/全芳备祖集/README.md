@@ -3,8 +3,9 @@ title: "全芳备祖集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 260464
+chars: 261250
 source_path: "子藏/类书/全芳备祖集.txt"
+decoded: 786
 parts: 3
 ---
 

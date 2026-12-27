@@ -3,8 +3,9 @@ title: "南轩集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 214784
+chars: 214957
 source_path: "集藏/四库别集/南轩集.txt"
+decoded: 173
 parts: 3
 ---
 

@@ -3,8 +3,9 @@ title: "周易注疏"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 267850
+chars: 268590
 source_path: "易藏/易经/周易注疏.txt"
+decoded: 740
 parts: 3
 ---
 

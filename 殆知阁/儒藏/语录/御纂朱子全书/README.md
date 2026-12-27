@@ -3,8 +3,9 @@ title: "御纂朱子全书"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/语录"
 script: "简体"
-chars: 922291
+chars: 923537
 source_path: "儒藏/语录/御纂朱子全书.txt"
+decoded: 1246
 parts: 8
 ---
 

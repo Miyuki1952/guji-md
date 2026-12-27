@@ -3,8 +3,9 @@ title: "三命通会"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/术数"
 script: "简体"
-chars: 433301
+chars: 433810
 source_path: "易藏/术数/三命通会.txt"
+decoded: 509
 parts: 4
 ---
 

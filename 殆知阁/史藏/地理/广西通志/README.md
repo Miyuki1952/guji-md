@@ -3,8 +3,9 @@ title: "广西通志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 1313352
+chars: 1316016
 source_path: "史藏/地理/广西通志.txt"
+decoded: 2664
 parts: 12
 ---
 

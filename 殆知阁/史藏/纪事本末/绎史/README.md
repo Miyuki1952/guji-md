@@ -3,8 +3,9 @@ title: "绎史"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/纪事本末"
 script: "简体"
-chars: 1892355
+chars: 1895085
 source_path: "史藏/纪事本末/绎史.txt"
+decoded: 2730
 parts: 17
 ---
 

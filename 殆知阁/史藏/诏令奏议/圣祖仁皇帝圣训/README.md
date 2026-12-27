@@ -3,8 +3,9 @@ title: "圣祖仁皇帝圣训"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/诏令奏议"
 script: "简体"
-chars: 362857
+chars: 363900
 source_path: "史藏/诏令奏议/圣祖仁皇帝圣训.txt"
+decoded: 1043
 parts: 4
 ---
 

@@ -3,8 +3,9 @@ title: "舆地广记"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 155614
+chars: 155991
 source_path: "史藏/地理/舆地广记.txt"
+decoded: 377
 parts: 2
 ---
 

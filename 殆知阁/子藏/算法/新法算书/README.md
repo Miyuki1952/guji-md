@@ -3,8 +3,9 @@ title: "新法算书"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/算法"
 script: "简体"
-chars: 698288
+chars: 700914
 source_path: "子藏/算法/新法算书.txt"
+decoded: 2626
 parts: 6
 ---
 

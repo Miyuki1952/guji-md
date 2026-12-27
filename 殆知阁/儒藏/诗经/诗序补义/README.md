@@ -3,8 +3,9 @@ title: "诗序补义"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/诗经"
 script: "简体"
-chars: 196623
+chars: 196788
 source_path: "儒藏/诗经/诗序补义.txt"
+decoded: 165
 parts: 2
 ---
 

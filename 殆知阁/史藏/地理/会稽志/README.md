@@ -3,8 +3,9 @@ title: "会稽志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 297694
+chars: 298300
 source_path: "史藏/地理/会稽志.txt"
+decoded: 606
 parts: 3
 ---
 

@@ -3,8 +3,9 @@ title: "施注苏诗"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 569524
+chars: 570486
 source_path: "集藏/四库别集/施注苏诗.txt"
+decoded: 962
 parts: 5
 ---
 

@@ -3,8 +3,9 @@ title: "曲海总目提要"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/剧曲"
 script: "简体"
-chars: 702422
+chars: 702441
 source_path: "诗藏/剧曲/曲海总目提要.txt"
+decoded: 19
 parts: 7
 ---
 

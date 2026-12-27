@@ -3,8 +3,9 @@ title: "于清端政书"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 143162
+chars: 143437
 source_path: "集藏/四库别集/于清端政书.txt"
+decoded: 275
 parts: 2
 ---
 

@@ -3,8 +3,9 @@ title: "太常续考"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/职官"
 script: "简体"
-chars: 166154
+chars: 167092
 source_path: "史藏/职官/太常续考.txt"
+decoded: 938
 parts: 2
 ---
 

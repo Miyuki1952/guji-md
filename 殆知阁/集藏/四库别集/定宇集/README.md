@@ -3,8 +3,9 @@ title: "定宇集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 173407
+chars: 173689
 source_path: "集藏/四库别集/定宇集.txt"
+decoded: 282
 parts: 2
 ---
 

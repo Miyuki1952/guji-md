@@ -3,8 +3,9 @@ title: "姑溪居士前集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 166852
+chars: 167036
 source_path: "集藏/四库别集/姑溪居士前集.txt"
+decoded: 184
 parts: 2
 ---
 

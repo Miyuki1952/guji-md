@@ -3,8 +3,9 @@ title: "仪礼经传通解"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/礼经"
 script: "简体"
-chars: 1651999
+chars: 1655371
 source_path: "儒藏/礼经/仪礼经传通解.txt"
+decoded: 3372
 parts: 16
 ---
 

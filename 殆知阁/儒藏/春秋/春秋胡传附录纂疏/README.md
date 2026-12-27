@@ -3,8 +3,9 @@ title: "春秋胡传附录纂疏"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 731709
+chars: 733233
 source_path: "儒藏/春秋/春秋胡传附录纂疏.txt"
+decoded: 1524
 parts: 7
 ---
 

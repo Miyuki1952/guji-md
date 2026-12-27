@@ -3,8 +3,9 @@ title: "记纂渊海"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 1428845
+chars: 1433086
 source_path: "子藏/类书/记纂渊海.txt"
+decoded: 4241
 parts: 14
 ---
 

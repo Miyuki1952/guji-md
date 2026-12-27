@@ -3,8 +3,9 @@ title: "文忠集（宋欧阳修）"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 826559
+chars: 827970
 source_path: "集藏/四库别集/文忠集（宋欧阳修）.txt"
+decoded: 1411
 parts: 8
 ---
 

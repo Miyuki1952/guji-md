@@ -3,8 +3,9 @@ title: "钦定周官义疏"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/礼经"
 script: "简体"
-chars: 703880
+chars: 704960
 source_path: "儒藏/礼经/钦定周官义疏.txt"
+decoded: 1080
 parts: 6
 ---
 

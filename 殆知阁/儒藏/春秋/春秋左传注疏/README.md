@@ -3,8 +3,9 @@ title: "春秋左传注疏"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 1071452
+chars: 1074193
 source_path: "儒藏/春秋/春秋左传注疏.txt"
+decoded: 2741
 parts: 10
 ---
 

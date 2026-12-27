@@ -3,8 +3,9 @@ title: "淮海集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 150706
+chars: 150987
 source_path: "集藏/四库别集/淮海集.txt"
+decoded: 281
 parts: 2
 ---
 

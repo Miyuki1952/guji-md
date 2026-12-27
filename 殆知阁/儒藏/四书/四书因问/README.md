@@ -3,8 +3,9 @@ title: "四书因问"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/四书"
 script: "简体"
-chars: 128145
+chars: 128242
 source_path: "儒藏/四书/四书因问.txt"
+decoded: 97
 parts: 2
 ---
 

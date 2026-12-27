@@ -3,8 +3,9 @@ title: "世宗宪皇帝上谕八旗"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/诏令奏议"
 script: "简体"
-chars: 333612
+chars: 334372
 source_path: "史藏/诏令奏议/世宗宪皇帝上谕八旗.txt"
+decoded: 760
 parts: 3
 ---
 

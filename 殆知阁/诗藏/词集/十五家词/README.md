@@ -3,8 +3,9 @@ title: "十五家词"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/词集"
 script: "简体"
-chars: 222170
+chars: 222598
 source_path: "诗藏/词集/十五家词.txt"
+decoded: 428
 parts: 3
 ---
 

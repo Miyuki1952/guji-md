@@ -3,8 +3,9 @@ title: "诗经疏义会通"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/诗经"
 script: "简体"
-chars: 362505
+chars: 363462
 source_path: "儒藏/诗经/诗经疏义会通.txt"
+decoded: 957
 parts: 4
 ---
 

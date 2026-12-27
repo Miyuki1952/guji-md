@@ -3,8 +3,9 @@ title: "国语"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/志存记录"
 script: "简体"
-chars: 154214
+chars: 154549
 source_path: "史藏/志存记录/国语.txt"
+decoded: 335
 parts: 2
 ---
 

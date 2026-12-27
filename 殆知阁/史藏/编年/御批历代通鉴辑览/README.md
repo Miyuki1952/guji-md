@@ -3,8 +3,9 @@ title: "御批历代通鉴辑览"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/编年"
 script: "简体"
-chars: 2489436
+chars: 2493775
 source_path: "史藏/编年/御批历代通鉴辑览.txt"
+decoded: 4339
 parts: 23
 ---
 

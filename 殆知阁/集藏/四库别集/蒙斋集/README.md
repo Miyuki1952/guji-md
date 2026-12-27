@@ -3,8 +3,9 @@ title: "蒙斋集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 139631
+chars: 139680
 source_path: "集藏/四库别集/蒙斋集.txt"
+decoded: 49
 parts: 2
 ---
 

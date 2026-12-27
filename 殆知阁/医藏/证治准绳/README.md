@@ -3,8 +3,9 @@ title: "证治准绳"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "医藏"
 script: "简体"
-chars: 1950392
+chars: 1955927
 source_path: "医藏/证治准绳.txt"
+decoded: 5535
 parts: 18
 ---
 

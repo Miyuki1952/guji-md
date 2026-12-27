@@ -3,8 +3,9 @@ title: "钦定春秋传说汇纂"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 982704
+chars: 984642
 source_path: "儒藏/春秋/钦定春秋传说汇纂.txt"
+decoded: 1938
 parts: 9
 ---
 

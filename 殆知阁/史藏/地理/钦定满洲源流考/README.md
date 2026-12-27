@@ -3,8 +3,9 @@ title: "钦定满洲源流考"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 172935
+chars: 172994
 source_path: "史藏/地理/钦定满洲源流考.txt"
+decoded: 59
 parts: 2
 ---
 

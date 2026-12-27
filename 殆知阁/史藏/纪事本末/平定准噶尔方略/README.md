@@ -3,8 +3,9 @@ title: "平定准噶尔方略"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/纪事本末"
 script: "简体"
-chars: 1330442
+chars: 1333229
 source_path: "史藏/纪事本末/平定准噶尔方略.txt"
+decoded: 2787
 parts: 11
 ---
 

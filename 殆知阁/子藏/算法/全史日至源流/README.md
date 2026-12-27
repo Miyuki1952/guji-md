@@ -3,8 +3,9 @@ title: "全史日至源流"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/算法"
 script: "简体"
-chars: 299167
+chars: 299208
 source_path: "子藏/算法/全史日至源流.txt"
+decoded: 41
 parts: 3
 ---
 

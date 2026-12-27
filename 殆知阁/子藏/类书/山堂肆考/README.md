@@ -3,8 +3,9 @@ title: "山堂肆考"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 1634393
+chars: 1639265
 source_path: "子藏/类书/山堂肆考.txt"
+decoded: 4872
 parts: 14
 ---
 

@@ -3,8 +3,9 @@ title: "物理小识"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 155855
+chars: 156229
 source_path: "子藏/笔记/物理小识.txt"
+decoded: 374
 parts: 2
 ---
 

@@ -3,8 +3,9 @@ title: "玉芝堂谈荟"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 543157
+chars: 544994
 source_path: "子藏/笔记/玉芝堂谈荟.txt"
+decoded: 1837
 parts: 5
 ---
 

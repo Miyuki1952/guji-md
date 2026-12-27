@@ -3,8 +3,9 @@ title: "臞轩集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 141129
+chars: 141298
 source_path: "集藏/四库别集/臞轩集.txt"
+decoded: 169
 parts: 2
 ---
 

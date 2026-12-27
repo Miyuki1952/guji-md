@@ -3,8 +3,9 @@ title: "礼记注疏"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/礼经"
 script: "简体"
-chars: 1143310
+chars: 1144933
 source_path: "儒藏/礼经/礼记注疏.txt"
+decoded: 1623
 parts: 10
 ---
 

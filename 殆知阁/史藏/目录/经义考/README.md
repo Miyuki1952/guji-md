@@ -3,8 +3,9 @@ title: "经义考"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/目录"
 script: "简体"
-chars: 1453350
+chars: 1456279
 source_path: "史藏/目录/经义考.txt"
+decoded: 2929
 parts: 13
 ---
 

@@ -3,8 +3,9 @@ title: "世说新语"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 151335
+chars: 152650
 source_path: "子藏/笔记/世说新语.txt"
+decoded: 1315
 parts: 2
 ---
 

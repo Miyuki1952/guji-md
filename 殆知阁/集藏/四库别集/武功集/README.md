@@ -3,8 +3,9 @@ title: "武功集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 135304
+chars: 135477
 source_path: "集藏/四库别集/武功集.txt"
+decoded: 173
 parts: 2
 ---
 

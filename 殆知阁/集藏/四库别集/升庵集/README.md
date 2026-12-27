@@ -3,8 +3,9 @@ title: "升庵集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 425178
+chars: 426385
 source_path: "集藏/四库别集/升庵集.txt"
+decoded: 1207
 parts: 4
 ---
 

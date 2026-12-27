@@ -3,8 +3,9 @@ title: "古诗纪"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 685521
+chars: 687388
 source_path: "诗藏/诗集/古诗纪.txt"
+decoded: 1867
 parts: 6
 ---
 

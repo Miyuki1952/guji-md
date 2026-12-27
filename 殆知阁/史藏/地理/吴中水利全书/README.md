@@ -3,8 +3,9 @@ title: "吴中水利全书"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 488685
+chars: 489488
 source_path: "史藏/地理/吴中水利全书.txt"
+decoded: 803
 parts: 5
 ---
 

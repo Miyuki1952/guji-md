@@ -3,8 +3,9 @@ title: "钦定书经传说汇纂"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/尚书"
 script: "简体"
-chars: 495075
+chars: 495515
 source_path: "儒藏/尚书/钦定书经传说汇纂.txt"
+decoded: 440
 parts: 5
 ---
 

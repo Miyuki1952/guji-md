@@ -3,8 +3,9 @@ title: "格物通"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/语录"
 script: "简体"
-chars: 500944
+chars: 501614
 source_path: "儒藏/语录/格物通.txt"
+decoded: 670
 parts: 5
 ---
 

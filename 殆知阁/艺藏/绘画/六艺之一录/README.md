@@ -3,8 +3,9 @@ title: "六艺之一录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "艺藏/绘画"
 script: "简体"
-chars: 3048261
+chars: 3060457
 source_path: "艺藏/绘画/六艺之一录.txt"
+decoded: 12196
 parts: 27
 ---
 

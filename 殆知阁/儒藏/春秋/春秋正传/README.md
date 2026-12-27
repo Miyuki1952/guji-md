@@ -3,8 +3,9 @@ title: "春秋正传"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 361743
+chars: 362575
 source_path: "儒藏/春秋/春秋正传.txt"
+decoded: 832
 parts: 4
 ---
 

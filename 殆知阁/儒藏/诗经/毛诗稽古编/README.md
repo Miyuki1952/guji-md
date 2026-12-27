@@ -3,8 +3,9 @@ title: "毛诗稽古编"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/诗经"
 script: "简体"
-chars: 305311
+chars: 305871
 source_path: "儒藏/诗经/毛诗稽古编.txt"
+decoded: 560
 parts: 3
 ---
 

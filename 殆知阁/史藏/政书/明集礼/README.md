@@ -3,8 +3,9 @@ title: "明集礼"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/政书"
 script: "简体"
-chars: 491200
+chars: 492264
 source_path: "史藏/政书/明集礼.txt"
+decoded: 1064
 parts: 5
 ---
 

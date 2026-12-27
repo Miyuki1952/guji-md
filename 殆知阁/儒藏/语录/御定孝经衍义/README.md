@@ -3,8 +3,9 @@ title: "御定孝经衍义"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/语录"
 script: "简体"
-chars: 674297
+chars: 675431
 source_path: "儒藏/语录/御定孝经衍义.txt"
+decoded: 1134
 parts: 6
 ---
 

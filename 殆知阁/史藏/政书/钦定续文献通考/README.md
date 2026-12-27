@@ -3,8 +3,9 @@ title: "钦定续文献通考"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/政书"
 script: "简体"
-chars: 2581852
+chars: 2589051
 source_path: "史藏/政书/钦定续文献通考.txt"
+decoded: 7199
 parts: 23
 ---
 

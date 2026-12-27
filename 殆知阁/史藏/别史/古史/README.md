@@ -3,8 +3,9 @@ title: "古史"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/别史"
 script: "简体"
-chars: 281056
+chars: 281337
 source_path: "史藏/别史/古史.txt"
+decoded: 281
 parts: 3
 ---
 

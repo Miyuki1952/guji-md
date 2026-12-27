@@ -3,8 +3,9 @@ title: "陈氏尚书详解"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/尚书"
 script: "简体"
-chars: 262440
+chars: 263591
 source_path: "儒藏/尚书/陈氏尚书详解.txt"
+decoded: 1151
 parts: 3
 ---
 

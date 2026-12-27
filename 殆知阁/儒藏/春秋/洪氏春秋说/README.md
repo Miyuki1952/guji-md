@@ -3,8 +3,9 @@ title: "洪氏春秋说"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 130499
+chars: 130784
 source_path: "儒藏/春秋/洪氏春秋说.txt"
+decoded: 285
 parts: 2
 ---
 

@@ -3,8 +3,9 @@ title: "仁斋直指"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "医藏"
 script: "简体"
-chars: 308138
+chars: 309350
 source_path: "医藏/仁斋直指.txt"
+decoded: 1212
 parts: 4
 ---
 

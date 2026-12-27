@@ -3,8 +3,9 @@ title: "大唐开元礼"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/政书"
 script: "简体"
-chars: 525665
+chars: 526421
 source_path: "史藏/政书/大唐开元礼.txt"
+decoded: 756
 parts: 5
 ---
 

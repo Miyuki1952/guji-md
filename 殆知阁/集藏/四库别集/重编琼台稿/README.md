@@ -3,8 +3,9 @@ title: "重编琼台稿"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 299615
+chars: 299975
 source_path: "集藏/四库别集/重编琼台稿.txt"
+decoded: 360
 parts: 4
 ---
 

@@ -3,8 +3,9 @@ title: "自警编"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 149873
+chars: 150015
 source_path: "子藏/笔记/自警编.txt"
+decoded: 142
 parts: 2
 ---
 

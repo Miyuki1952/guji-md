@@ -3,8 +3,9 @@ title: "西台集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 146174
+chars: 146372
 source_path: "集藏/四库别集/西台集.txt"
+decoded: 198
 parts: 2
 ---
 

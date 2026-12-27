@@ -3,8 +3,9 @@ title: "大易缉说"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 147924
+chars: 148261
 source_path: "易藏/易经/大易缉说.txt"
+decoded: 337
 parts: 2
 ---
 

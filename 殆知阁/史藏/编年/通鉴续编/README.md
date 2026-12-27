@@ -3,8 +3,9 @@ title: "通鉴续编"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/编年"
 script: "简体"
-chars: 571837
+chars: 572849
 source_path: "史藏/编年/通鉴续编.txt"
+decoded: 1012
 parts: 5
 ---
 

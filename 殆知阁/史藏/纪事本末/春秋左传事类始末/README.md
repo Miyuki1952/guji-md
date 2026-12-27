@@ -3,8 +3,9 @@ title: "春秋左传事类始末"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/纪事本末"
 script: "简体"
-chars: 162054
+chars: 162312
 source_path: "史藏/纪事本末/春秋左传事类始末.txt"
+decoded: 258
 parts: 2
 ---
 

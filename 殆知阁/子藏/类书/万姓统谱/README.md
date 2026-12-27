@@ -3,8 +3,9 @@ title: "万姓统谱"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 1436973
+chars: 1440461
 source_path: "子藏/类书/万姓统谱.txt"
+decoded: 3488
 parts: 13
 ---
 

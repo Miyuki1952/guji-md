@@ -3,8 +3,9 @@ title: "读易日钞"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 143838
+chars: 143899
 source_path: "易藏/易经/读易日钞.txt"
+decoded: 61
 parts: 2
 ---
 

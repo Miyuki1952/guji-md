@@ -3,8 +3,9 @@ title: "大学衍义补"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/语录"
 script: "简体"
-chars: 989017
+chars: 990924
 source_path: "儒藏/语录/大学衍义补.txt"
+decoded: 1907
 parts: 9
 ---
 

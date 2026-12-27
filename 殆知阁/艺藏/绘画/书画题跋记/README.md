@@ -3,8 +3,9 @@ title: "书画题跋记"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "艺藏/绘画"
 script: "简体"
-chars: 196367
+chars: 197179
 source_path: "艺藏/绘画/书画题跋记.txt"
+decoded: 812
 parts: 2
 ---
 

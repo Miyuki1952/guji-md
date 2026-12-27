@@ -3,8 +3,9 @@ title: "旧五代史四库"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/正史"
 script: "简体"
-chars: 735772
+chars: 737619
 source_path: "史藏/正史/旧五代史四库.txt"
+decoded: 1847
 parts: 6
 ---
 

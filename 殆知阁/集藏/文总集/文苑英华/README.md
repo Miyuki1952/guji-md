@@ -3,8 +3,9 @@ title: "文苑英华"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 4449543
+chars: 4461906
 source_path: "集藏/文总集/文苑英华.txt"
+decoded: 12363
 parts: 46
 ---
 

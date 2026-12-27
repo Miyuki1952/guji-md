@@ -3,8 +3,9 @@ title: "易象正"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 260899
+chars: 261400
 source_path: "易藏/易经/易象正.txt"
+decoded: 501
 parts: 3
 ---
 

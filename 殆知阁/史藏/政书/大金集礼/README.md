@@ -3,8 +3,9 @@ title: "大金集礼"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/政书"
 script: "简体"
-chars: 164563
+chars: 164726
 source_path: "史藏/政书/大金集礼.txt"
+decoded: 163
 parts: 2
 ---
 

@@ -3,8 +3,9 @@ title: "道乡集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 196962
+chars: 197209
 source_path: "集藏/四库别集/道乡集.txt"
+decoded: 247
 parts: 3
 ---
 

@@ -3,8 +3,9 @@ title: "御定音韵阐微"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/小学"
 script: "简体"
-chars: 270395
+chars: 271885
 source_path: "儒藏/小学/御定音韵阐微.txt"
+decoded: 1490
 parts: 3
 ---
 

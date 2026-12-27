@@ -3,8 +3,9 @@ title: "公是集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 244715
+chars: 245031
 source_path: "集藏/四库别集/公是集.txt"
+decoded: 316
 parts: 3
 ---
 

@@ -3,8 +3,9 @@ title: "日讲春秋解义"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 527234
+chars: 528486
 source_path: "儒藏/春秋/日讲春秋解义.txt"
+decoded: 1252
 parts: 5
 ---
 

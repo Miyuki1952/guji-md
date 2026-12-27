@@ -3,8 +3,9 @@ title: "春秋三传谳"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 169775
+chars: 169952
 source_path: "儒藏/春秋/春秋三传谳.txt"
+decoded: 177
 parts: 2
 ---
 

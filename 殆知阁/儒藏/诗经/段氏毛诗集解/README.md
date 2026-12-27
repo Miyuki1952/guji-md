@@ -3,8 +3,9 @@ title: "段氏毛诗集解"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/诗经"
 script: "简体"
-chars: 292364
+chars: 293054
 source_path: "儒藏/诗经/段氏毛诗集解.txt"
+decoded: 690
 parts: 3
 ---
 

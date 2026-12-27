@@ -3,8 +3,9 @@ title: "两宋名贤小集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 1055011
+chars: 1056535
 source_path: "诗藏/诗集/两宋名贤小集.txt"
+decoded: 1524
 parts: 11
 ---
 

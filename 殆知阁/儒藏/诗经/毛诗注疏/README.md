@@ -3,8 +3,9 @@ title: "毛诗注疏"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/诗经"
 script: "简体"
-chars: 986767
+chars: 989996
 source_path: "儒藏/诗经/毛诗注疏.txt"
+decoded: 3229
 parts: 10
 ---
 

@@ -3,8 +3,9 @@ title: "东塘集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 161537
+chars: 161686
 source_path: "集藏/四库别集/东塘集.txt"
+decoded: 149
 parts: 2
 ---
 

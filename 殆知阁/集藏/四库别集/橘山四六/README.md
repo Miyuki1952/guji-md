@@ -3,8 +3,9 @@ title: "橘山四六"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 259244
+chars: 259674
 source_path: "集藏/四库别集/橘山四六.txt"
+decoded: 430
 parts: 3
 ---
 

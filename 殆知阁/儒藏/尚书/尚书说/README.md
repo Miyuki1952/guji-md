@@ -3,8 +3,9 @@ title: "尚书说"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/尚书"
 script: "简体"
-chars: 138190
+chars: 138518
 source_path: "儒藏/尚书/尚书说.txt"
+decoded: 328
 parts: 2
 ---
 

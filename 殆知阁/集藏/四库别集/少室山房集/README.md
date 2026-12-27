@@ -3,8 +3,9 @@ title: "少室山房集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 474083
+chars: 475122
 source_path: "集藏/四库别集/少室山房集.txt"
+decoded: 1039
 parts: 6
 ---
 

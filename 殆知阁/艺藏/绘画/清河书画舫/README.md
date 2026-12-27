@@ -3,8 +3,9 @@ title: "清河书画舫"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "艺藏/绘画"
 script: "简体"
-chars: 297188
+chars: 298038
 source_path: "艺藏/绘画/清河书画舫.txt"
+decoded: 850
 parts: 3
 ---
 

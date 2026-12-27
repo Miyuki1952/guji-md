@@ -3,8 +3,9 @@ title: "元和郡县志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 252873
+chars: 253256
 source_path: "史藏/地理/元和郡县志.txt"
+decoded: 383
 parts: 3
 ---
 

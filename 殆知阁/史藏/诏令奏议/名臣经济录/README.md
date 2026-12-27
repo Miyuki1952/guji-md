@@ -3,8 +3,9 @@ title: "名臣经济录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/诏令奏议"
 script: "简体"
-chars: 768654
+chars: 770914
 source_path: "史藏/诏令奏议/名臣经济录.txt"
+decoded: 2260
 parts: 7
 ---
 

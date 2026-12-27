@@ -3,8 +3,9 @@ title: "春明梦余录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 662921
+chars: 664195
 source_path: "子藏/笔记/春明梦余录.txt"
+decoded: 1274
 parts: 6
 ---
 

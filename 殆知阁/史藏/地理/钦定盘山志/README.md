@@ -3,8 +3,9 @@ title: "钦定盘山志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 144522
+chars: 144738
 source_path: "史藏/地理/钦定盘山志.txt"
+decoded: 216
 parts: 2
 ---
 

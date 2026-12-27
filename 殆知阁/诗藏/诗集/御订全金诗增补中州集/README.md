@@ -3,8 +3,9 @@ title: "御订全金诗增补中州集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 470528
+chars: 470978
 source_path: "诗藏/诗集/御订全金诗增补中州集.txt"
+decoded: 450
 parts: 5
 ---
 

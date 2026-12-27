@@ -3,8 +3,9 @@ title: "萧氏续后汉书"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/别史"
 script: "简体"
-chars: 192937
+chars: 193298
 source_path: "史藏/别史/萧氏续后汉书.txt"
+decoded: 361
 parts: 2
 ---
 

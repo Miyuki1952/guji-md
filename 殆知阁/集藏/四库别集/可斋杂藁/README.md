@@ -3,8 +3,9 @@ title: "可斋杂藁"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 387871
+chars: 388495
 source_path: "集藏/四库别集/可斋杂藁.txt"
+decoded: 624
 parts: 5
 ---
 

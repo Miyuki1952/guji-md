@@ -3,8 +3,9 @@ title: "御选历代诗余"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/词集"
 script: "简体"
-chars: 852537
+chars: 853285
 source_path: "诗藏/词集/御选历代诗余.txt"
+decoded: 748
 parts: 9
 ---
 

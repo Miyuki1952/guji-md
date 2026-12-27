@@ -3,8 +3,9 @@ title: "白孔六帖"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 1550385
+chars: 1554291
 source_path: "子藏/类书/白孔六帖.txt"
+decoded: 3906
 parts: 15
 ---
 

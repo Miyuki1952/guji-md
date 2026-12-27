@@ -3,8 +3,9 @@ title: "御定韵府拾遗"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 1474761
+chars: 1486531
 source_path: "子藏/类书/御定韵府拾遗.txt"
+decoded: 11770
 parts: 15
 ---
 

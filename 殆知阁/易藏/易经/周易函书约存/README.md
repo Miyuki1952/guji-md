@@ -3,8 +3,9 @@ title: "周易函书约存"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 602004
+chars: 602695
 source_path: "易藏/易经/周易函书约存.txt"
+decoded: 691
 parts: 6
 ---
 

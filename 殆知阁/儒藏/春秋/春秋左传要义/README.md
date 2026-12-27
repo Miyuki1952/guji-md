@@ -3,8 +3,9 @@ title: "春秋左传要义"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 160456
+chars: 161017
 source_path: "儒藏/春秋/春秋左传要义.txt"
+decoded: 561
 parts: 2
 ---
 

@@ -3,8 +3,9 @@ title: "附释文互注礼部韵略"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/小学"
 script: "简体"
-chars: 173576
+chars: 174183
 source_path: "儒藏/小学/附释文互注礼部韵略.txt"
+decoded: 607
 parts: 2
 ---
 

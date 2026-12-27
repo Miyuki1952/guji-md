@@ -3,8 +3,9 @@ title: "墙东类稿"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 157623
+chars: 157793
 source_path: "集藏/四库别集/墙东类稿.txt"
+decoded: 170
 parts: 2
 ---
 

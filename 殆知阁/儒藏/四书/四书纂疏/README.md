@@ -3,8 +3,9 @@ title: "四书纂疏"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/四书"
 script: "简体"
-chars: 613663
+chars: 614578
 source_path: "儒藏/四书/四书纂疏.txt"
+decoded: 915
 parts: 6
 ---
 

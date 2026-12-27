@@ -3,8 +3,9 @@ title: "诚斋易传"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 143079
+chars: 143142
 source_path: "易藏/易经/诚斋易传.txt"
+decoded: 63
 parts: 2
 ---
 

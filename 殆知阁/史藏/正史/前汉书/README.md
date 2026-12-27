@@ -3,8 +3,9 @@ title: "前汉书"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/正史"
 script: "简体"
-chars: 1345361
+chars: 1348139
 source_path: "史藏/正史/前汉书.txt"
+decoded: 2778
 parts: 12
 ---
 

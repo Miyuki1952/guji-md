@@ -3,8 +3,9 @@ title: "龙云集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 159055
+chars: 159279
 source_path: "集藏/四库别集/龙云集.txt"
+decoded: 224
 parts: 2
 ---
 

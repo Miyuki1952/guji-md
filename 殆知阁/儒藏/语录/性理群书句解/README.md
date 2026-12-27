@@ -3,8 +3,9 @@ title: "性理群书句解"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/语录"
 script: "简体"
-chars: 166103
+chars: 166276
 source_path: "儒藏/语录/性理群书句解.txt"
+decoded: 173
 parts: 2
 ---
 

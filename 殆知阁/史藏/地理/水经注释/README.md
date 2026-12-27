@@ -3,8 +3,9 @@ title: "水经注释"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 656201
+chars: 657890
 source_path: "史藏/地理/水经注释.txt"
+decoded: 1689
 parts: 6
 ---
 

@@ -3,8 +3,9 @@ title: "黄氏日抄"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/语录"
 script: "简体"
-chars: 1062315
+chars: 1063958
 source_path: "儒藏/语录/黄氏日抄.txt"
+decoded: 1643
 parts: 9
 ---
 

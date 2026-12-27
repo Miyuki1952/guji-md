@@ -3,8 +3,9 @@ title: "青谿漫稿"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 207821
+chars: 208148
 source_path: "集藏/四库别集/青谿漫稿.txt"
+decoded: 327
 parts: 2
 ---
 

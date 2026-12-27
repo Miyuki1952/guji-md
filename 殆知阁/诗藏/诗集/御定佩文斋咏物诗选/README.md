@@ -3,8 +3,9 @@ title: "御定佩文斋咏物诗选"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 807838
+chars: 808777
 source_path: "诗藏/诗集/御定佩文斋咏物诗选.txt"
+decoded: 939
 parts: 9
 ---
 

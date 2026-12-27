@@ -3,8 +3,9 @@ title: "诚意伯文集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 274866
+chars: 275305
 source_path: "集藏/四库别集/诚意伯文集.txt"
+decoded: 439
 parts: 3
 ---
 

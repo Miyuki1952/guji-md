@@ -3,8 +3,9 @@ title: "乡党图考"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/四书"
 script: "简体"
-chars: 125370
+chars: 125616
 source_path: "儒藏/四书/乡党图考.txt"
+decoded: 246
 parts: 2
 ---
 

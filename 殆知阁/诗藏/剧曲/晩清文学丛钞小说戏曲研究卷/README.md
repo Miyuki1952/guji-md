@@ -3,8 +3,9 @@ title: "晩清文学丛钞小说戏曲研究卷"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/剧曲"
 script: "简体"
-chars: 319138
+chars: 319195
 source_path: "诗藏/剧曲/晩清文学丛钞小说戏曲研究卷.txt"
+decoded: 57
 parts: 4
 ---
 

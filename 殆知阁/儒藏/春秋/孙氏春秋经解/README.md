@@ -3,8 +3,9 @@ title: "孙氏春秋经解"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 125447
+chars: 125822
 source_path: "儒藏/春秋/孙氏春秋经解.txt"
+decoded: 375
 parts: 2
 ---
 

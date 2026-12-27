@@ -3,8 +3,9 @@ title: "粤西诗载粤西文载粤西丛载"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 1389199
+chars: 1391287
 source_path: "诗藏/诗集/粤西诗载粤西文载粤西丛载.txt"
+decoded: 2088
 parts: 12
 ---
 

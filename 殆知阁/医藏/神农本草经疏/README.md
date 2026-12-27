@@ -3,8 +3,9 @@ title: "神农本草经疏"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "医藏"
 script: "简体"
-chars: 289962
+chars: 290539
 source_path: "医藏/神农本草经疏.txt"
+decoded: 577
 parts: 3
 ---
 

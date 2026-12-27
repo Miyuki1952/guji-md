@@ -3,8 +3,9 @@ title: "钦定石峰堡纪略"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/纪事本末"
 script: "简体"
-chars: 176006
+chars: 176655
 source_path: "史藏/纪事本末/钦定石峰堡纪略.txt"
+decoded: 649
 parts: 2
 ---
 

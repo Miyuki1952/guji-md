@@ -3,8 +3,9 @@ title: "御选唐诗"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 981452
+chars: 982829
 source_path: "诗藏/诗集/御选唐诗.txt"
+decoded: 1377
 parts: 11
 ---
 

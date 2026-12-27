@@ -3,8 +3,9 @@ title: "经济类编"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 2136940
+chars: 2141125
 source_path: "子藏/类书/经济类编.txt"
+decoded: 4185
 parts: 19
 ---
 

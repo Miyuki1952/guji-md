@@ -3,8 +3,9 @@ title: "周易传义合订"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 148578
+chars: 148709
 source_path: "易藏/易经/周易传义合订.txt"
+decoded: 131
 parts: 2
 ---
 

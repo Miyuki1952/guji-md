@@ -3,8 +3,9 @@ title: "尧峰文钞"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 301021
+chars: 301559
 source_path: "集藏/四库别集/尧峰文钞.txt"
+decoded: 538
 parts: 3
 ---
 

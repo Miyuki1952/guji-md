@@ -3,8 +3,9 @@ title: "皇朝通志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/政书"
 script: "简体"
-chars: 747290
+chars: 748320
 source_path: "史藏/政书/皇朝通志.txt"
+decoded: 1030
 parts: 7
 ---
 

@@ -3,8 +3,9 @@ title: "义门读书记"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 446616
+chars: 447292
 source_path: "子藏/笔记/义门读书记.txt"
+decoded: 676
 parts: 4
 ---
 

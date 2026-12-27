@@ -3,8 +3,9 @@ title: "唐诗品汇唐诗拾遗"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 512843
+chars: 513729
 source_path: "诗藏/诗集/唐诗品汇唐诗拾遗.txt"
+decoded: 886
 parts: 5
 ---
 

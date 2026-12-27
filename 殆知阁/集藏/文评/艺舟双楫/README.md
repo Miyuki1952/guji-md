@@ -3,8 +3,9 @@ title: "艺舟双楫"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文评"
 script: "简体"
-chars: 178809
+chars: 178828
 source_path: "集藏/文评/艺舟双楫.txt"
+decoded: 19
 parts: 2
 ---
 

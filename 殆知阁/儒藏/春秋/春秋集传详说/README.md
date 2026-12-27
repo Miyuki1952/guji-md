@@ -3,8 +3,9 @@ title: "春秋集传详说"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 278535
+chars: 278701
 source_path: "儒藏/春秋/春秋集传详说.txt"
+decoded: 166
 parts: 3
 ---
 

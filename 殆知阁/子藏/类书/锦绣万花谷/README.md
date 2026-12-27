@@ -3,8 +3,9 @@ title: "锦绣万花谷"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 552706
+chars: 555528
 source_path: "子藏/类书/锦绣万花谷.txt"
+decoded: 2822
 parts: 5
 ---
 

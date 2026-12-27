@@ -3,8 +3,9 @@ title: "姑苏志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 672443
+chars: 673991
 source_path: "史藏/地理/姑苏志.txt"
+decoded: 1548
 parts: 6
 ---
 

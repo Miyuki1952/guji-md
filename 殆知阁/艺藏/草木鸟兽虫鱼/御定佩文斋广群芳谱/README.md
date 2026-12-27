@@ -3,8 +3,9 @@ title: "御定佩文斋广群芳谱"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "艺藏/草木鸟兽虫鱼"
 script: "简体"
-chars: 1197352
+chars: 1200558
 source_path: "艺藏/草木鸟兽虫鱼/御定佩文斋广群芳谱.txt"
+decoded: 3206
 parts: 11
 ---
 

@@ -3,8 +3,9 @@ title: "御选宋金元明四朝诗"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 2871237
+chars: 2874906
 source_path: "诗藏/诗集/御选宋金元明四朝诗.txt"
+decoded: 3669
 parts: 30
 ---
 

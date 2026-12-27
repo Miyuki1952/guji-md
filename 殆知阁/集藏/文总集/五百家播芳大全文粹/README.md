@@ -3,8 +3,9 @@ title: "五百家播芳大全文粹"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 930330
+chars: 931596
 source_path: "集藏/文总集/五百家播芳大全文粹.txt"
+decoded: 1266
 parts: 10
 ---
 

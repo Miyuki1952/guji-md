@@ -3,8 +3,9 @@ title: "易象义"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 171177
+chars: 171519
 source_path: "易藏/易经/易象义.txt"
+decoded: 342
 parts: 2
 ---
 

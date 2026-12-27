@@ -3,8 +3,9 @@ title: "孟子传"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/四书"
 script: "简体"
-chars: 170972
+chars: 171187
 source_path: "儒藏/四书/孟子传.txt"
+decoded: 215
 parts: 2
 ---
 

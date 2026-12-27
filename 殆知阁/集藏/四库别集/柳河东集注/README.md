@@ -3,8 +3,9 @@ title: "柳河东集注"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 283441
+chars: 284141
 source_path: "集藏/四库别集/柳河东集注.txt"
+decoded: 700
 parts: 3
 ---
 

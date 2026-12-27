@@ -3,8 +3,9 @@ title: "鸿庆居士集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 261734
+chars: 262062
 source_path: "集藏/四库别集/鸿庆居士集.txt"
+decoded: 328
 parts: 3
 ---
 

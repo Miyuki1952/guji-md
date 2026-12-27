@@ -3,8 +3,9 @@ title: "道园学古录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 409729
+chars: 410287
 source_path: "集藏/四库别集/道园学古录.txt"
+decoded: 558
 parts: 4
 ---
 

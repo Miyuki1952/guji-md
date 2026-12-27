@@ -3,8 +3,9 @@ title: "钦定八旗通志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/政书"
 script: "简体"
-chars: 2457591
+chars: 2466310
 source_path: "史藏/政书/钦定八旗通志.txt"
+decoded: 8719
 parts: 21
 ---
 

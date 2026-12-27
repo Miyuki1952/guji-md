@@ -3,8 +3,9 @@ title: "隐居通议"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 144875
+chars: 145235
 source_path: "子藏/笔记/隐居通议.txt"
+decoded: 360
 parts: 2
 ---
 

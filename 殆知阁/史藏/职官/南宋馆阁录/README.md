@@ -3,8 +3,9 @@ title: "南宋馆阁录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/职官"
 script: "简体"
-chars: 122124
+chars: 122228
 source_path: "史藏/职官/南宋馆阁录.txt"
+decoded: 104
 parts: 2
 ---
 

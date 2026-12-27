@@ -3,8 +3,9 @@ title: "夏氏尚书详解"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/尚书"
 script: "简体"
-chars: 344673
+chars: 345704
 source_path: "儒藏/尚书/夏氏尚书详解.txt"
+decoded: 1031
 parts: 3
 ---
 

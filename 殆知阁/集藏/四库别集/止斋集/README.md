@@ -3,8 +3,9 @@ title: "止斋集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 245442
+chars: 245717
 source_path: "集藏/四库别集/止斋集.txt"
+decoded: 275
 parts: 3
 ---
 

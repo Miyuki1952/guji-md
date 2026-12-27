@@ -3,8 +3,9 @@ title: "吕氏春秋集解"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/春秋"
 script: "简体"
-chars: 287622
+chars: 287909
 source_path: "儒藏/春秋/吕氏春秋集解.txt"
+decoded: 287
 parts: 3
 ---
 

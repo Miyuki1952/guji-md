@@ -3,8 +3,9 @@ title: "长短经"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/诸子"
 script: "简体"
-chars: 184916
+chars: 185287
 source_path: "子藏/诸子/长短经.txt"
+decoded: 371
 parts: 2
 ---
 

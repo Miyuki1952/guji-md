@@ -3,8 +3,9 @@ title: "医垒元戎"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "医藏"
 script: "简体"
-chars: 126898
+chars: 127303
 source_path: "医藏/医垒元戎.txt"
+decoded: 405
 parts: 2
 ---
 

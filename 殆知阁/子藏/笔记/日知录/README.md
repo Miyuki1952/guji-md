@@ -3,8 +3,9 @@ title: "日知录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 455205
+chars: 456531
 source_path: "子藏/笔记/日知录.txt"
+decoded: 1326
 parts: 4
 ---
 

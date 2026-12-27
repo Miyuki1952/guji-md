@@ -3,8 +3,9 @@ title: "贞观政要"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/志存记录"
 script: "简体"
-chars: 178581
+chars: 179166
 source_path: "史藏/志存记录/贞观政要.txt"
+decoded: 585
 parts: 2
 ---
 

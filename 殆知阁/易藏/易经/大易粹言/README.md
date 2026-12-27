@@ -3,8 +3,9 @@ title: "大易粹言"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 426601
+chars: 427168
 source_path: "易藏/易经/大易粹言.txt"
+decoded: 567
 parts: 4
 ---
 

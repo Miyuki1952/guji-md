@@ -3,8 +3,9 @@ title: "周易口义"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "易藏/易经"
 script: "简体"
-chars: 221000
+chars: 221003
 source_path: "易藏/易经/周易口义.txt"
+decoded: 3
 parts: 2
 ---
 

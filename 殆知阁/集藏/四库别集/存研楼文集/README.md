@@ -3,8 +3,9 @@ title: "存研楼文集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 233294
+chars: 233710
 source_path: "集藏/四库别集/存研楼文集.txt"
+decoded: 416
 parts: 3
 ---
 

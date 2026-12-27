@@ -3,8 +3,9 @@ title: "中州名贤文表"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/文总集"
 script: "简体"
-chars: 285110
+chars: 285490
 source_path: "集藏/文总集/中州名贤文表.txt"
+decoded: 380
 parts: 3
 ---
 

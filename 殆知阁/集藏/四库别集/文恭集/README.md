@@ -3,8 +3,9 @@ title: "文恭集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 193853
+chars: 193976
 source_path: "集藏/四库别集/文恭集.txt"
+decoded: 123
 parts: 2
 ---
 

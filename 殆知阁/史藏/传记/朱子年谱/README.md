@@ -3,8 +3,9 @@ title: "朱子年谱"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/传记"
 script: "简体"
-chars: 198918
+chars: 199434
 source_path: "史藏/传记/朱子年谱.txt"
+decoded: 516
 parts: 2
 ---
 

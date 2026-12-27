@@ -3,8 +3,9 @@ title: "钦定叶韵汇辑"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "儒藏/小学"
 script: "简体"
-chars: 453255
+chars: 455362
 source_path: "儒藏/小学/钦定叶韵汇辑.txt"
+decoded: 2107
 parts: 4
 ---
 

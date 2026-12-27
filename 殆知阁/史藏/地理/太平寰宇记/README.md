@@ -3,8 +3,9 @@ title: "太平寰宇记"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "史藏/地理"
 script: "简体"
-chars: 819968
+chars: 821995
 source_path: "史藏/地理/太平寰宇记.txt"
+decoded: 2027
 parts: 7
 ---
 

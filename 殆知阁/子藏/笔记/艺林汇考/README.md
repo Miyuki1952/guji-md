@@ -3,8 +3,9 @@ title: "艺林汇考"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/笔记"
 script: "简体"
-chars: 220475
+chars: 221192
 source_path: "子藏/笔记/艺林汇考.txt"
+decoded: 717
 parts: 2
 ---
 

@@ -3,8 +3,9 @@ title: "新安文献志"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "诗藏/诗集"
 script: "简体"
-chars: 927015
+chars: 928107
 source_path: "诗藏/诗集/新安文献志.txt"
+decoded: 1092
 parts: 10
 ---
 

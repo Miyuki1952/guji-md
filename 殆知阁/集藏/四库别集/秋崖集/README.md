@@ -3,8 +3,9 @@ title: "秋崖集"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "集藏/四库别集"
 script: "简体"
-chars: 249619
+chars: 250111
 source_path: "集藏/四库别集/秋崖集.txt"
+decoded: 492
 parts: 3
 ---
 

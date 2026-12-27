@@ -3,8 +3,9 @@ title: "同姓名录"
 source: "殆知阁古代文献 (garychowcmu/daizhigev20)"
 category: "子藏/类书"
 script: "简体"
-chars: 148979
+chars: 149452
 source_path: "子藏/类书/同姓名录.txt"
+decoded: 473
 parts: 2
 ---
 
