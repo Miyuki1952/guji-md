@@ -25,9 +25,14 @@ def dec(b):
         try: g=b.decode('gb18030')
         except UnicodeDecodeError: return u
         return g if u.count('\ufffd')>len(u)*.02 else u
+_j=json.load(open(S+'/work/pua_tab.json'));PB=_j['books'];PM={ord(k):v[0] for k,v in _j['map'].items()};PR=re.compile('['+''.join(map(chr,PM))+']')
+def undo(rel,t):
+    '主编码表私用区代码 -> 通行字'
+    return (t.translate(PM),len(PR.findall(t))) if rel in PB else (t,0)
 def one(rel):
     b=open(f'{R}/{rel}','rb').read(); t=dec(b)
     if '&' in t: t=html.unescape(t)
+    t,nd=undo(rel,t)
     t=t.replace('\r\n','\n').replace('\r','\n').replace('\x00','')
     L=[l.strip(' \t　\ufeff\xa0') for l in t.split('\n')]; L=[l for l in L if l]
     lv=[level(l) for l in L]
@@ -50,10 +55,10 @@ def one(rel):
         else: bl.append((0,esc(l)))
     parts=rel[:-4].split('/')
     cjk=sum('\u3400'<=c<='\u9fff' or c>='\U00020000' for c in t)
-    meta=dict(title=title,source='殆知阁古代文献 (garychowcmu/daizhigev20)',category='/'.join(parts[:-1]),script='简体',chars=cjk,source_path=rel)
+    meta=dict(title=title,source='殆知阁古代文献 (garychowcmu/daizhigev20)',category='/'.join(parts[:-1]),script='简体',chars=cjk,source_path=rel,decoded=nd or '')
     base='殆知阁/'+'/'.join(safe(p) for p in parts)
     fs=write(base,title,meta,bl)
-    return dict(id=rel,title=title,cat='/'.join(parts[:-1]),chars=cjk,bad=t.count('\ufffd'),files=len(fs),path=fs[0] if len(fs)==1 else base+'/README.md',heads=sum(1 for v,c in zip(lv,toc) if v and not c))
+    return dict(id=rel,title=title,cat='/'.join(parts[:-1]),chars=cjk,dec=nd,bad=t.count('\ufffd'),files=len(fs),path=fs[0] if len(fs)==1 else base+'/README.md',heads=sum(1 for v,c in zip(lv,toc) if v and not c))
 if __name__=='__main__':
     fs=sorted(os.path.relpath(os.path.join(a,f),R) for a,_,x in os.walk(R) if '/.git' not in a for f in x if f.endswith('.txt'))
     if len(sys.argv)>1: fs=fs[::int(sys.argv[1])]

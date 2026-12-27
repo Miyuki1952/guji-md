@@ -2,7 +2,7 @@
 title: "姑妄言 第三方校勘"
 base: "殆知阁/集藏/小说/姑妄言/README.md"
 witnesses: "维基文库新版·姑妄言"
-counts: "单证异 9937"
+counts: "单证异 9913；殆阙字 3；代码字 19"
 parts: 3
 ---
 

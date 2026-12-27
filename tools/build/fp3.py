@@ -7,7 +7,7 @@ def ww(m): h=hashes(cps('\n'.join(load(m)[0]))[1]); return np.unique(h[h%np.uint
 if __name__=='__main__':
     t=time.time();D=json.load(open('dzg.json'));K=json.load(open('kr.json'));has={r['k'] for r in json.load(open('rel.json')) if r['rel'] in('同书','文同题异')}
     B=[dict(b='D',i=i,title=x['title'],path=x['path'],files=x['files']) for i,x in enumerate(D)]+[dict(b='K',i=x['id'],title=x['title'],path=x['path'],files=x['files']) for x in K if x['chars'] and x['id'] not in has]
-    M=[m for k in('cbeta','wiki','tcm','poem','ws') for m in json.load(open(f'{S}/wit/{k}.json')) if m['n']>=250]
+    M=[m for k in('cbeta','wiki','tcm','poem','ws','sbp') for m in json.load(open(f'{S}/wit/{k}.json')) if m['n']>=250]
     import threading
     with Pool(4) as p: rb=p.map_async(w,B,chunksize=16);HM=p.map(ww,M,chunksize=16);HB=rb.get()
     print('hash',round(time.time()-t),len(B),len(M))
@@ -27,6 +27,12 @@ if __name__=='__main__':
             for z in ('wiki',): L.pop(z,None)
         for kd,v in L.items():
             for x in sorted(v,reverse=True)[:2 if kd in('wiki','poem','ws') else 1]: res.append((bi,x[1],*x[2:]));c[b['b'],kd]+=1
+    BR=collections.defaultdict(list);KC={q['i']:q['k'] for q in json.load(open('coll.json'))}
+    for m in json.load(open(S+'/wit/br.json')): BR[m['id']].append(len(M));M.append(m)
+    LS=collections.defaultdict(list)
+    for m in json.load(open(S+'/wit/ls.json')): LS[m['bi']].append(len(M));M.append(m)
+    for bi,b in enumerate(B):
+        for k in BR[KC.get(b['i']) if b['b']=='D' else b['i']]+(LS[b['i']] if b['b']=='D' else []): res.append((bi,k,0,0,1));c[b['b'],M[k]['kind']]+=1
     json.dump(dict(B=B,M=M,R=res),open('wit.json','w'),ensure_ascii=False)
     print(c,round(time.time()-t)); C={q['i'] for q in json.load(open('coll.json'))}
     n0={r[0] for r in res if B[r[0]]['b']=='D'}; print('殆知阁有第三方证本',len(n0),'其中原无京大对应',len([i for i in n0 if i not in C]))

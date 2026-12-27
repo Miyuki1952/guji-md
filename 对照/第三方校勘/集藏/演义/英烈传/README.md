@@ -2,7 +2,7 @@
 title: "英烈传 第三方校勘"
 base: "殆知阁/集藏/演义/英烈传/README.md"
 witnesses: "维基文库新版·英烈傳"
-counts: "单证异 5495"
+counts: "单证异 5494；代码字 1"
 parts: 2
 ---
 

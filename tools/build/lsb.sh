@@ -1,0 +1,1 @@
+for n in 1 2 3; do r=$(GIT_TERMINAL_PROMPT=0 timeout 30 git ls-remote --heads https://github.com/kanripo/$1 2>/dev/null) && { echo "$1 $(echo "$r" | sed 's#\t*refs/heads/#:#' | tr '\n' ' ')"; exit; }; sleep $((n*3)); done; echo "FAIL $1"

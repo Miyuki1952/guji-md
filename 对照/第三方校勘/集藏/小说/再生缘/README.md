@@ -2,7 +2,7 @@
 title: "再生缘 第三方校勘"
 base: "殆知阁/集藏/小说/再生缘/README.md"
 witnesses: "维基文库新版·再生緣"
-counts: "单证异 7492"
+counts: "单证异 7416；代码字 71；殆阙字 3"
 parts: 2
 ---
 

@@ -58,7 +58,7 @@ def learn(r):
             for x,y in zip(fa[a0:a1].tolist(),fb[b0:b1].tolist()): C[x,y]+=1
     return C,np.unique(fa,return_counts=True),len(R),eq,len(fa),len(fb)
 
-F[0x3013]=0x3013;F[0x25a1]=0x25a1
+F[0x3013]=0x3013;F[0xe000:0xf900]=0x3013;F[0x25a1]=0x25a1
 FANG=ord('防')
 AX=set(F[0x3400:0x4dc0].tolist())|set(F[0x20000:0x323b0].tolist())
 XT=set(map(ord,'綵憍'))
@@ -86,17 +86,19 @@ def ipos(pos,fa,a0,c):
 def addm(h,k,n):
     if not n: return h
     m=re.search(rf'\n{k}: (\d+)\n',h); return h.replace(m[0],f'\n{k}: {int(m[1])+n}\n') if m else h.replace('\n---\n',f'\n{k}: {n}\n---\n',1)
-def save(x,hs,bs,a,ins,nf):
+PU=re.compile('[\ue000-\uf8ff]')
+def ispu(c): return 0xe000<=int(c)<0xf900
+def save(x,hs,bs,a,ins,nf,nd=0):
     t=a.tobytes().decode('utf-32-le');ins.sort(key=lambda z:z[0]);q=0;j=0
     for f,h,b in zip(filesof(x),hs,bs):
         e=q+len(b);o=[];c=q
         while j<len(ins) and (ins[j][0]<e or f==filesof(x)[-1]): p,z=ins[j];p=max(p,c);o.append(t[c:p]);o.append(z);c=p;j+=1
-        o.append(t[c:e]); open(f,'w',encoding='utf8',newline='').write(addm(addm(h,'repaired',nf),'restored',len(ins))+''.join(o)); q=e
+        o.append(t[c:e]); open(f,'w',encoding='utf8',newline='').write(addm(addm(addm(h,'repaired',nf),'restored',len(ins)),'decoded',nd)+''.join(o)); q=e
 def heads(t,pos):
     r=[(m.start(),m[1]) for m in re.finditer(r'^#{2,6} (.*)$',t,re.M)]
     return [(int(np.searchsorted(pos,a)),b) for a,b in r]
 def sh(a,lim=60):
-    s=a.tobytes().decode('utf-32-le')
+    s=PU.sub('〓',a.tobytes().decode('utf-32-le'))
     return '∅' if not s else s if len(s)<=lim else f'{s[:12]}……{s[-12:]}（{len(s)}字）'
 def work(r):
     x=D[r['i']];y=KR[r['k']]
@@ -104,22 +106,26 @@ def work(r):
     tb=re.sub(r'&KR\d+;','〓',body(y)); cb,fb=cps(tb)
     R,eq=diff(fa,fb)
     if R is None: return None
-    st=dict(eq=eq,la=len(fa),lb=len(fb),sub=0,dz_miss=0,kr_miss=0,big=0,fang=0,fill=0,ins=0);ins=[]
+    st=dict(eq=eq,la=len(fa),lb=len(fb),sub=0,dz_miss=0,kr_miss=0,big=0,fang=0,fill=0,ins=0,pua=0);ins=[]
     H=heads(t,pos); hi=0; out=[]; last=None; fix=0
+    sA={r_[0] for r_ in R};sE={r_[1] for r_ in R}
     for a0,a1,b0,b1 in R:
         n,m=a1-a0,b1-b0
+        ap=n and all(map(ispu,ca[a0:a1]))
+        if ap and m==0: continue
         if m and all(c==0x3013 for c in fb[b0:b1].tolist()) and n<=m+1: continue
         while hi<len(H) and H[hi][0]<=a0: last=H[hi][1]; out.append((0,'')) if 0 else None; hi+=1
         if n==1 and m==1 and fa[a0]==FANG and (int(fb[b0]) in AX or int(cb[b0]) in XT) and int(fb[b0]) not in NOF:
             k='乱码';st['fang']+=1;fix=1; a[pos[a0]]=fb[b0]
+        elif ap and n==1 and m==1 and a0 not in sE and a1 not in sA and fb[b0] not in(0x3013,0x25a1): k='代码字';st['pua']+=1;fix=1;a[pos[a0]]=fb[b0]
         elif n==0 and m==1 and cb[b0]>0xffff: k='已补';st['ins']+=1;ins.append((ipos(pos,fa,a0,fb[b0]),chr(fb[b0])))
         elif max(n,m)>60: k='大段';st['big']+=1
         elif n==0: k='殆缺';st['dz_miss']+=1
         elif m==0: k='京缺';st['kr_miss']+=1
-        elif all(c==0x25a1 for c in fa[a0:a1].tolist()): k='殆阙字';st['fill']+=1
+        elif ap or all(c==0x25a1 for c in fa[a0:a1].tolist()): k='殆阙字';st['fill']+=1
         else: k='异文';st['sub']+=1
         out.append((last,k,f'{sh(ca[max(0,a0-6):a0])if a0 else ""}〔{sh(ca[a0:a1])}｜{sh(cb[b0:b1])}〕{sh(ca[a1:a1+6]) if a1<len(ca) else ""}'))
-    if fix or ins: save(x,hs,bs,a,ins,st['fang'])
+    if fix or ins: save(x,hs,bs,a,ins,st['fang'],st['pua'])
     st['cov_dz']=round(eq/max(1,len(fa)),4);st['cov_kr']=round(eq/max(1,len(fb)),4)
     rel='对照/校勘记/'+x['path'][len('殆知阁/'):].replace('/README.md','.md')
     meta=dict(title=x['title']+' 校勘记',relation=r['rel'],daizhige=x['path'],kanripo=y['path'],kanripo_id=y['id'],kanripo_title=y['title'],base_edition=y['base'],coverage_daizhige=st['cov_dz'],coverage_kanripo=st['cov_kr'],variants=st['sub'],missing_in_daizhige=st['dz_miss'],missing_in_kanripo=st['kr_miss'],long_blocks=st['big'],repaired=st['fang'],restored=st['ins'])
@@ -145,4 +151,4 @@ if __name__=='__main__':
         for z in p.imap_unordered(work,B,chunksize=1):
             if z: Q.append(z)
     json.dump(Q,open(S+'/work/coll.json','w'))
-    print(len(Q),{k:sum(q[k] for q in Q) for k in('eq','la','lb','sub','dz_miss','kr_miss','big','fang','ins','fill')},round(time.time()-t))
+    print(len(Q),{k:sum(q[k] for q in Q) for k in('eq','la','lb','sub','dz_miss','kr_miss','big','fang','ins','fill','pua')},round(time.time()-t))
