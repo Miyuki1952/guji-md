@@ -2,7 +2,7 @@
 title: "五美缘 第三方校勘"
 base: "殆知阁/集藏/小说/五美缘/README.md"
 witnesses: "维基文库新版·五美緣"
-counts: "单证异 7206"
+counts: "单证异 7206；他书证异 8；他书证殆 1"
 parts: 3
 ---
 

@@ -18,6 +18,7 @@ def v(x):
 if __name__=='__main__':
     with Pool(4) as p: r=p.map(v,D,chunksize=16)
     A=json.load(open(S+'/work/coll.json'));M=json.load(open(S+'/work/multi.json')) if len(sys.argv)<2 else []
+    WL=json.load(open(S+'/work/wild.json')).values() if len(sys.argv)<2 else []
     g=lambda k:sum(q['c'].get(k,0) for q in M);z=[sum(y[k] for y in r) for k in range(5)]
-    print('实测 防',z[0],'补',z[1],'表解码',z[2],'逐处解码',z[3],'仍剩代码',z[4]);print('记录 防',sum(q['fang'] for q in A)+g('乱码'),'补',sum(q['ins'] for q in A)+g('已补'),'表解码',sum(x['dec'] for x in D),'逐处解码',sum(q['pua'] for q in A)+g('代码字'))
+    print('实测 防',z[0],'补',z[1],'表解码',z[2],'逐处解码',z[3],'仍剩代码',z[4]);print('记录 防',sum(q['fang'] for q in A)+g('乱码')+sum(w[0] for w in WL),'补',sum(q['ins'] for q in A)+g('已补'),'表解码',sum(x['dec'] for x in D),'逐处解码',sum(q['pua'] for q in A)+g('代码字')+sum(w[1] for w in WL))
     print('原文字序被破坏的书',[y[5] for y in r if y[5]][:8]);json.dump(z,open(S+'/work/vf.json','w'))

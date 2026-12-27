@@ -3,9 +3,10 @@ from common import *
 import csv,collections,urllib.parse as U,shutil,kr as KM
 D=json.load(open(S+'/work/dzg.json'));K=json.load(open(S+'/work/kr.json'));KD={x['id']:x for x in K}
 C={q['i']:q for q in json.load(open(S+'/work/coll.json'))};R=json.load(open(S+'/work/rel.json'));MU=json.load(open(S+'/work/multi.json'));MD={m['i']:m for m in MU if m['b']=='D'}
-fx=lambda i:(C[i]['fang'] if i in C else 0)+(MD[i]['c'].get('乱码',0) if i in MD else 0)
+WL={int(k):v for k,v in json.load(open(S+'/work/wild.json')).items()}
+fx=lambda i:WL.get(i,(0,0))[0]+(C[i]['fang'] if i in C else 0)+(MD[i]['c'].get('乱码',0) if i in MD else 0)
 in_=lambda i:(C[i]['ins'] if i in C else 0)+(MD[i]['c'].get('已补',0) if i in MD else 0)
-dc=lambda i:D[i].get('dec',0)+(C[i]['pua'] if i in C else 0)+(MD[i]['c'].get('代码字',0) if i in MD else 0)
+dc=lambda i:WL.get(i,(0,0))[1]+D[i].get('dec',0)+(C[i]['pua'] if i in C else 0)+(MD[i]['c'].get('代码字',0) if i in MD else 0)
 PT=json.load(open(S+'/work/pua_tab.json'));VF=json.load(open(S+'/work/vf.json'))
 os.makedirs(OUT+'/目录',exist_ok=True)
 # 修复后重建分卷目录
@@ -41,7 +42,18 @@ W('对勘总表.csv',['殆知阁书名','Kanripo编号','Kanripo书名','关系'
  [[D[i]['title'],q['k'],KD[q['k']]['title'],q['rel'],q['cov_dz'],q['cov_kr'],q['sub'],q['dz_miss'],q['kr_miss'],q['big'],q['fill'],q['fang'],D[i]['path'],KD[q['k']]['path'],q['path']] for i,q in sorted(C.items())])
 W('全部关系.csv',['殆知阁书名','Kanripo编号','Kanripo书名','关系','指纹重合_占殆知阁','指纹重合_占Kanripo','题名相似','殆知阁路径','Kanripo路径'],
  [[D[r['i']]['title'],r['k'],KD[r['k']]['title'],r['rel'],r['ca'],r['cb'],r['ts'],D[r['i']]['path'],KD[r['k']]['path']] for r in sorted(R,key=lambda r:(r['i'],key(r)))])
-KS=['多证异','同版互证','有古本','CBETA已订','京本独异','第三方独异','别本独异','分歧','单证异','乱码','已补']
+ORTH=set('馀余 迳径 锺钟 谘咨 借藉 钜巨 韂卫 仇雠 它他 阁合 迭叠 闲间 销消 链炼 燕宴 复覆 浓厚 瞠嗔 沪沪 他它 于於 辩辨 辨辩 耶邪 邪耶 坐座 座坐 才材 材才 已以 以已 涂途 途涂 奈柰 群羣 鉴监 向嚮 弦絃 弦弦 余馀 径迳 傍旁 旁傍 弟第 第弟 太大 大太 唯惟 惟唯 维惟 惟维 却卻 著着 着著 藉借 间闲 磐盘 盘磐 寮僚 沉沈 沈沉'.split())
+import glob as _g
+SR=os.path.join(OUT,'目录','疑误清单');os.makedirs(SR,exist_ok=True);HT=collections.defaultdict(list);HN=collections.Counter()
+for m in MU:
+    if m['b']!='D': continue
+    for k,h,a,x,y,b,ind,n,bk in m.get('hot',[]):
+        t='用字' if x+y in ORTH else '异文';HN[k,t]+=1;HT[m['base'].split('/')[1]].append([m['title'],h,a,x,y,b,t,k,ind,n,bk,m['path']])
+for z,v in HT.items():
+    v.sort(key=lambda r:(r[6]!='异文',-(r[8]*3+min(r[9],9))))
+    with open(f'{SR}/{z}.csv','w',encoding='utf-8-sig',newline='') as f: w=csv.writer(f);w.writerow(['书名','篇章','前文','殆知阁','证本','后文','类型','对勘结论','独立证本数','他书数','他书(节)','校勘文件']);w.writerows(v)
+shutil.copy(S+'/work/wild.csv',OUT+'/目录/他书补字.csv')
+KS=['多证异','同版互证','有古本','CBETA已订','京本独异','第三方独异','别本独异','分歧','单证异','乱码','已补','他书证异','他书证殆']
 W('第三方校勘总表.csv',['库','书名','证本','多证异每万字']+KS+['正文路径','校勘路径'],[['殆知阁' if m['b']=='D' else 'Kanripo',m['title'],'；'.join(f"{w['name']}（{w['group']}，覆盖{w['cov']:.0%}）" for w in m['w']),round(1e4*m['c'].get('多证异',0)/max(1,m['n']),1)]+[m['c'].get(k,0) for k in KS]+[m['base'],m['path']] for m in sorted(MU,key=lambda m:-m['c'].get('多证异',0))])
 mis=sorted(l.split()[1] for l in open(S+'/work/get.log') if l.startswith('MISSING'))
 W('Kanripo_未取得.csv',['编号','书名','原因'],[[m,KM.cat.get(m,{}).get('title',''),'目录有著录，GitHub 无公开仓库'] for m in mis]+[[x['id'],x['title'],'仓库存在但无正文文本'] for x in K if not x['chars']])
@@ -138,6 +150,7 @@ open(OUT+'/README.md','w',encoding='utf8').write(f'''# 古籍全文 Markdown 库
 | 京大 Kanripo 其他版本 | `github.com/kanripo/<编号>` 的非主分支，commit 见各校勘文件 | 高麗藏影印本 {EN['高麗藏影印本']:,} 部次、文淵閣四庫本 {EN['文淵閣四庫全書本']:,} 部次、正統道藏三家本 {EN['正統道藏三家本']:,} 部次、道藏輯要各本 {EN['原版道藏輯要']+EN['重刊道藏輯要']+EN['重刊道藏輯要(jye)']:,} 部次、四部叢刊本 {EN['四部叢刊本']:,} 部次；与主本全同的分支不列 |
 | 四部叢刊逐页本 | 维基文库 `Page:` 名字空间，同上转储 | 初编、续编、三编共 454 种，用上 {KD_['sbp']:,} 部次。同京大四部丛刊本基本是同一份录入（只差阙字占位），同书只算一票；价值在京大未收的书 |
 | 《古今圖書集成》《永樂大典》逐页本 | 同上 | 只用来校殆知阁所收的同名录文，{KD_['ls']:,} 部；没有拿它们的引文去校其他书 |
+| 有扫描底本的录文 | 维基文库 `Page:` 名字空间，同上转储 | {KD_['pg2']:,} 部次：中華書局影印本《文苑英華》、嘉靖本《三國志通俗演義》、《晉書斠注》《後漢書集解》《唐文粹》等，底本册名见各校勘文件。多数未经人工校对 |
 | 全唐诗、宋词等 | `chinese-poetry` @ `b8594f8`、`langkong/corpus` @ `c954654` | |
 | 中医古籍 700 | `xiaopangxia/TCM-Ancient-Books` @ `db0155d` | 未注明来源，且多与殆知阁一字不差，**只列参考，不作证据**；维基文库中的简体转贴条目同样处理 |
 
@@ -154,16 +167,26 @@ open(OUT+'/README.md','w',encoding='utf8').write(f'''# 古籍全文 Markdown 库
 | 别本独异 | 只有京大的另一版本不同，京大主本和其他本都支持殆知阁；只计数 | {MT('别本独异'):,} |
 | 分歧 / 单证异 | 各本互异 / 只有一个（或一系）证本不同 | {MT('分歧'):,} / {MT('单证异'):,} |
 
+### 他校：用其他书的引文作证
+
+每条异文取前后各 4 字，到京大全库、《古今圖書集成》《永樂大典》里找相同的上下文，看别的书在这个位置写什么（已排除同一部书及其别本）。校勘条目末尾的「他书：殆 1、异 5」表示 1 部书同殆知阁、5 部书同证本。
+
+- 他书证异（至少两部他书同证本，没有同殆知阁的）：{MT('他书证异'):,} 处
+- 他书证殆（至少两部他书同殆知阁，没有同证本的）：{MT('他书证殆'):,} 处；这类不宜改动
+
+**最值得先看的是 `目录/疑误清单/`**：证本与他书都不支持殆知阁的 {sum(HN.values()):,} 处，按部类分文件，可能性大的排在前面；其中「用字」类（馀余、迳径等）{sum(v for (k,t),v in HN.items() if t=='用字'):,} 处一般不算错。他书引文常有节略改写，且辗转相抄，书数不等于独立证据数。
+
 这些标记只说明各本支持情况，不是最后的是非判断；除下述几类编码损坏外，正文一律未改。
 
 ## 对原文做过的处理
 
-**殆知阁「防」字乱码**：源文件把大量 GBK 以外的字（㑹、㫖、䝉、䇿、㸃……）都错成了「防」。凡与 Kanripo 或第三方证本逐字对齐、可确定原字的，已改为对应通行字，共 **{sum(map(fx,range(len(D)))):,}** 处（据 Kanripo {T('fang'):,}，据第三方 {MT('乱码'):,}），每处在校勘记中标「乱码」，文件头 `repaired` 为处数。
+**殆知阁「防」字乱码**：源文件把大量 GBK 以外的字（㑹、㫖、䝉、䇿、㸃……）都错成了「防」。凡与 Kanripo 或第三方证本逐字对齐、可确定原字的，已改为对应通行字，共 **{sum(map(fx,range(len(D)))):,}** 处（据 Kanripo {T('fang'):,}，据第三方 {MT('乱码'):,}，其余据他书引文），每处在校勘记中标「乱码」，文件头 `repaired` 为处数。
 
 **殆知阁私用区代码**：四库系电子本里，GBK 外的字被存成 Unicode 私用区代码（如 `U+EA20`＝玄、`U+EA1F`＝弘、`U+EF33`＝類），一般显示为空白或方框。已还原 **{sum(map(dc,range(len(D)))):,}** 处，文件头 `decoded` 为处数：
 
 - 按字表解码 {sum(x.get('dec',0) for x in D):,} 处：代码与字的对应由对勘反推，共 {len(PT['map']):,} 个，见 `目录/私用区字表.csv`；只用于确认采用这套编码的 {len(PT['books']):,} 部书（`目录/私用区_适用书目.csv`）。留出检验（用一半书学表，拿另一半书检验）约 75 万处中 99.8% 与 Kanripo 一致，余下多为弘／洪、候／侯之类异文。
 - 其余书的编码不同或一码多字，只在对应本恰好一字对一字、前后都吻合时逐处还原 {T('pua')+MT('代码字'):,} 处，校勘记中标「代码字」。这部分依据的是校本读法，不能再当作殆知阁支持该读法的证据。
+- 没有对应本或对不上的，再用他书引文求字：前后文相同的他书在此处用字一致才补，共代码 {sum(v[1] for v in WL.values()):,} 处、「防」{sum(v[0] for v in WL.values()):,} 处，逐条列在 `目录/他书补字.csv`。用已知答案的字检验，准确率约 98.2%～99.3%，因此这部分估计有百分之一左右补错或补成异文。
 - 尚有 {VF[4]:,} 处无法确定，代码原样保留，校勘记中显示为 〓。
 
 **殆知阁丢字**：另有扩展 B 区以后的字整字缺失。凡前后文都对齐、恰缺一字、证本该字正属此类的，已补回 **{sum(map(in_,range(len(D)))):,}** 处，标「已补」，文件头 `restored` 为处数。（本库早期版本把上述私用区代码误当作丢字，在代码旁补字共 61 万余处，现已全部从源文件重新生成。）

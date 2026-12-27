@@ -2,7 +2,7 @@
 title: "明珠缘 第三方校勘"
 base: "殆知阁/集藏/小说/明珠缘/README.md"
 witnesses: "维基文库新版·檮杌閒評"
-counts: "单证异 5822"
+counts: "单证异 5822；他书证异 12；他书证殆 1"
 parts: 2
 ---
 

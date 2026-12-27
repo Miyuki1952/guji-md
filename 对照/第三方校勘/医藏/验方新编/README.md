@@ -2,7 +2,7 @@
 title: "验方新编 第三方校勘"
 base: "殆知阁/医藏/验方新编/README.md"
 witnesses: "中医700；维基文库新版·驗方新編"
-counts: "单证异 5176"
+counts: "单证异 5176；他书证异 9；他书证殆 1"
 parts: 2
 ---
 

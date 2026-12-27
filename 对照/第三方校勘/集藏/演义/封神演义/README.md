@@ -2,7 +2,7 @@
 title: "封神演义 第三方校勘"
 base: "殆知阁/集藏/演义/封神演义/README.md"
 witnesses: "维基文库新版·封神演義"
-counts: "单证异 21286"
+counts: "单证异 21286；他书证异 25；他书证殆 7"
 parts: 5
 ---
 

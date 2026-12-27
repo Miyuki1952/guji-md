@@ -1,11 +1,13 @@
 import sys;sys.path.insert(0,'/tmp/claude-0/s/904275036739/scratchpad/work')
 from coll import *
-import pickle,bisect
+import pickle,bisect,cite
+DRY='dry' in sys.argv;CT=None
+if not DRY and __name__=='__main__' and os.path.exists(S+'/work/cite.npz'): _c=np.load(S+'/work/cite.npz');CT=cite.Tab(_c['H'],_c['M'],_c['W'])
 J=json.load(open(S+'/work/wit.json'));KC={q['i']:q['k'] for q in json.load(open(S+'/work/coll.json'))}
 BY=collections.defaultdict(list)
 for r in J['R']: BY[r[0]].append(r)
 ORIG=set('大 卍續 嘉興 卍正 【CB】 CB'.split())|{'志叢', '金藏', '佛拓', '選集', '嘉興', '佛教', '北藏', '志彙', '呂澂', '中華', '藏外', '卍續', '房山', '正史', '洪武', '卍正', '印順', '宋遺', '大', '太虛', '龍', '演培', '麗', '國圖', '南傳', '補編'}
-NM={'cbeta':'CBETA','wiki':'维基文库','tcm':'中医700','poem':'诗库','ws':'维基文库新版','br':'京大别本','sbp':'维基文库逐页本','ls':'维基文库逐页本'}
+NM={'cbeta':'CBETA','wiki':'维基文库','tcm':'中医700','poem':'诗库','ws':'维基文库新版','br':'京大别本','sbp':'维基文库逐页本','ls':'维基文库逐页本','pg2':'维基文库底本录文'}
 KED={'T':'麗','HFL':'正統','WYG':'WYG','SBCK':'SBCK'}
 def arr(t): return cps(re.sub(r'&KR\d+;','〓',t))
 def order(ch,fa):
@@ -55,7 +57,7 @@ def work(bi):
         if m['kind']=='cbeta':
             o=np.frombuffer(s.encode('utf-32-le'),np.uint32);cum=np.concatenate([[0],np.cumsum(F[o]>0)])
             L=sorted(((int(cum[p]),int(cum[q]),cps(rd)[1].tobytes(),wt) for p,q,rd,wt in ap if wt and p<=q),key=lambda z:z[0]);A=([l[0] for l in L],None,L)
-        w=Wt(NM[m['kind']]+(f'·{m["src"]}' if m['kind'] in('cbeta','poem') else f'·{m["title"]}' if m['kind'] in('wiki','ws','br','sbp','ls') else ''),cb,fb,fa,A);w.kind=m['kind'];w.m=m
+        w=Wt(NM[m['kind']]+(f'·{m["src"]}' if m['kind'] in('cbeta','poem') else f'·{m["title"]}' if m['kind'] in('wiki','ws','br','sbp','ls','pg2') else ''),cb,fb,fa,A);w.kind=m['kind'];w.m=m
         if w.eq>=100 and w.eq>=.4*len(fa): W.append(w)
     T=[w for w in W if w.name!='京']
     if not T: return None
@@ -67,8 +69,8 @@ def work(bi):
             w.g=1;continue
         if kr and w.kind=='cbeta' and kr.id[2]=='6': w.g=1;continue
         if w.kind=='tcm' or w.m.get('simp'): w.g=0;continue
-        if w.kind=='tcm' and isD and w.rate<8 or (w.rate<.5 and w.eq>3000 and isD and w.kind not in('br','sbp')): w.g=0;continue
-        nm=w.m['title'];ed='WYG' if re.search('四庫|四库',nm) else 'SBCK' if '四部叢刊' in nm else None; ed=w.m.get('ed') or ed; w.ed=ed
+        if w.kind=='tcm' and isD and w.rate<8 or (w.rate<.5 and w.eq>3000 and isD and w.kind not in('br','sbp','pg2')): w.g=0;continue
+        nm=w.m['title'];ed='WYG' if re.search('四庫|四库',nm) else 'SBCK' if re.search('四部[叢丛]刊',nm) else None; ed=w.m.get('ed') or ed; w.ed=ed
         if kr and w.kind=='br':
             R_,e_=diff(kr.fb,w.fb);n_=sum(max(q[1]-q[0],q[3]-q[2])<=8 and not (w.fb[q[2]:q[3]]==0x3013).any() and not (kr.fb[q[0]:q[1]]==0x3013).any() for q in R_ or [])
             if e_ and 1000*n_/e_<.5: w.g=1;continue
@@ -84,7 +86,7 @@ def work(bi):
     code={};cc=iter('甲乙丙丁戊己庚辛壬癸子丑寅卯辰')
     for w in W: code[w.name]='京' if w is kr else code.get(w.name) or next(cc)
     keys=sorted({k for w in T for k in w.d if k[1]-k[0]<=60 and w.d[k][1]-w.d[k][0]<=60})
-    H=heads(t,pos if isD else np.nonzero(F[np.frombuffer(t.encode('utf-32-le'),np.uint32)])[0]);hi=0;last=None;out=[];ins=[];c=collections.Counter();fix=0
+    H=heads(t,pos if isD else np.nonzero(F[np.frombuffer(t.encode('utf-32-le'),np.uint32)])[0]);hi=0;last=None;out=[];ins=[];c=collections.Counter();fix=0;SQ=[];EX=CT.excl(b['i']) if CT and isD else None;HOT=[];H4_=hashes(fa,4).tolist() if CT and isD else None
     sA={k[0] for k in keys};sE={k[1] for k in keys}
     for a0,a1 in keys:
         while hi<len(H) and H[hi][0]<=a0: last=H[hi][1];hi+=1
@@ -122,15 +124,35 @@ def work(bi):
         c[k]+=1
         if k=='单证异' and kr and rd[top]=={1}: k='同组异'; c['单证异']-=1;c[k]+=1; continue
         if k in('第三方独异','别本独异'): continue
+        cs=''
+        if isD and k in('多证异','同版互证','单证异','分歧','京本独异','有古本') and a1-a0<=3 and len(tv)<=3 and not (o1==0x3013).any() and not (tv==0x3013).any():
+            if DRY: SQ.append((a0,a1-a0,len(tv)))
+            elif CT and a0>=4 and a1+4<=len(fa):
+                u1,u2=[CT.get(cite.mix1(H4_[a0-4],H4_[a1],len(v_)),EX).get(cite.pk(v_),{}) for v_ in (o1,tv)]
+                if u1 or u2:
+                    n1,n2=len(u1),len(u2);cs=f'｜他书：殆 {n1}、异 {n2}（'+('异：'+'、'.join(list(u2.values())[:3]) if u2 else '殆：'+'、'.join(list(u1.values())[:3]))+'）'
+                    c['他书证异' if n2>=2 and not n1 else '他书证殆' if n1>=2 and not n2 else '他书两存' if n1 and n2 else '他书孤证']+=1
+                    if n2>=2 and not n1 and k in('多证异','同版互证','单证异'): HOT.append((k,last or '',sh(ca[max(0,a0-6):a0]),sh(ca[a0:a1]),sh(tv),sh(ca[a1:a1+6]),ind,n2,'、'.join(list(u2.values())[:4])))
         rs='；'.join(f'{"/".join(dict.fromkeys(code[u] for u in z))}＝{"同本" if y=="=" else y}' for y,z in show.items())
-        out.append((last,f'- {k} {sh(ca[max(0,a0-6):a0]) if a0 else ""}〔{sh(ca[a0:a1])}〕{sh(ca[a1:a1+6]) if a1<len(ca) else ""} ｜{rs}'+(f'｜古本同此：{"/".join(sorted("大正校本"+z if z in "甲乙丙丁戊己庚辛" else z for z in hw))}' if hw else '')))
+        out.append((last,f'- {k} {sh(ca[max(0,a0-6):a0]) if a0 else ""}〔{sh(ca[a0:a1])}〕{sh(ca[a1:a1+6]) if a1<len(ca) else ""} ｜{rs}'+(f'｜古本同此：{"/".join(sorted("大正校本"+z if z in "甲乙丙丁戊己庚辛" else z for z in hw))}' if hw else '')+cs))
+    if DRY:
+        if SQ:
+            z=np.array(SQ);z=z[(z[:,0]>=4)&(z[:,0]+z[:,1]+4<=len(fa))]
+            if len(z):
+                H4=hashes(fa,4);a_=H4[z[:,0]-4];b_=H4[z[:,0]+z[:,1]];o_=[np.zeros(len(z),np.uint64) for _ in(1,2)]
+                for g_ in range(4):
+                    for cc_ in(1,2):
+                        m_=z[:,cc_]==g_
+                        if m_.any(): o_[cc_-1][m_]=cite.mix(a_[m_],b_[m_],g_,0)
+                np.savez(f'{S}/work/sites/{bi}.npz',h1=o_[0],h2=o_[1])
+        return None
     if fix or ins: save(x,hs,bs,arr0,ins,c['乱码'],c['代码字'])
     lab=lambda w:('来源未注明，仅列参考' if w.g==0 and (w.kind=='tcm' or w.m.get('simp')) else '与殆知阁同源，不计票' if w.g==0 else ('与京本同系或同版，合计一票' if kr and w.g==1 and w is not kr else '独立证本'))
     ws=[dict(code=code[w.name],name=w.name+(f'·{w.id}' if w is kr else ''),group=lab(w),cov=round(w.eq/max(1,len(fa)),4),rate=round(w.rate,2),kind=getattr(w,'kind','kr'),src=w.m['src'] if hasattr(w,'m') else KC.get(b['i']),date=w.m.get('date','') if hasattr(w,'m') else '',q=w.m.get('q') if hasattr(w,'m') else None) for w in W]
-    st=dict(b=b['b'],i=b['i'],title=b['title'],base=b['path'],n=len(fa),c=dict(c),w=ws,path='')
+    st=dict(b=b['b'],i=b['i'],title=b['title'],base=b['path'],n=len(fa),c=dict(c),w=ws,path='',hot=HOT)
     if out:
         rel='对照/第三方校勘/'+(b['path'] if not isD else b['path'][len('殆知阁/'):]).replace('/README.md','').removesuffix('.md')
-        meta=dict(title=b['title']+' 第三方校勘',base=b['path'],**{'witnesses':'；'.join(w['name'] for w in ws)},counts='；'.join(f'{k} {v}' for k,v in c.items() if v and k in('乱码','代码字','殆阙字','CBETA已订','有古本','多证异','同版互证','京本独异','第三方独异','分歧','单证异')))
+        meta=dict(title=b['title']+' 第三方校勘',base=b['path'],**{'witnesses':'；'.join(w['name'] for w in ws)},counts='；'.join(f'{k} {v}' for k,v in c.items() if v and k in('乱码','代码字','殆阙字','CBETA已订','有古本','多证异','同版互证','京本独异','第三方独异','分歧','单证异','他书证异','他书证殆')))
         bl=[(0,'| 代号 | 证本 | 谱系判定 | 覆盖率 | 每千字异文 |\n|---|---|---|---|---|\n'+'\n'.join(f"| {w['code']} | {esc(w['name'])} {w['date'] or (w['src'] if w['kind']=='br' else '')}{'（校对等级 %d%%）'%w['q'] if w['q'] is not None else ''} | {w['group']} | {w['cov']:.1%} | {w['rate']} |" for w in ws))]
         cur=object();buf=[]
         def fl():
@@ -144,6 +166,8 @@ def work(bi):
     return st
 if __name__=='__main__':
     ids=sorted(BY,key=lambda i:-(D[J['B'][i]['i']] if J['B'][i]['b']=='D' else KR[J['B'][i]['i']])['chars']);t=time.time()
+    if DRY:
+        with Pool(4) as p: print('dry',sum(1 for _ in p.imap_unordered(work,ids,chunksize=1)),round(time.time()-t));sys.exit()
     if len(sys.argv)>1: ids=ids[5::int(sys.argv[1])]
     with Pool(4) as p: Q=[z for z in p.imap_unordered(work,ids,chunksize=1) if z]
     json.dump(Q,open(S+'/work/multi.json','w'),ensure_ascii=False);c=collections.Counter()
