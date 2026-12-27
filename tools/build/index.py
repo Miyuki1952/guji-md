@@ -1,0 +1,172 @@
+import sys;sys.path.insert(0,'/tmp/claude-0/s/904275036739/scratchpad/work')
+from common import *
+import csv,collections,urllib.parse as U,shutil,kr as KM
+D=json.load(open(S+'/work/dzg.json'));K=json.load(open(S+'/work/kr.json'));KD={x['id']:x for x in K}
+C={q['i']:q for q in json.load(open(S+'/work/coll.json'))};R=json.load(open(S+'/work/rel.json'));MU=json.load(open(S+'/work/multi.json'));MD={m['i']:m for m in MU if m['b']=='D'}
+fx=lambda i:(C[i]['fang'] if i in C else 0)+(MD[i]['c'].get('乱码',0) if i in MD else 0)
+in_=lambda i:(C[i]['ins'] if i in C else 0)+(MD[i]['c'].get('已补',0) if i in MD else 0)
+os.makedirs(OUT+'/目录',exist_ok=True)
+# 修复后重建分卷目录
+for i,x in enumerate(D):
+    if (fx(i) or in_(i)) and x['files']>1:
+        p=OUT+'/'+x['path'];d=os.path.dirname(p);s=open(p,encoding='utf8').read();toc=[]
+        for f in sorted(os.listdir(d)):
+            if f=='README.md': continue
+            b=open(d+'/'+f,encoding='utf8').read().split('\n---\n\n',1)[1].split('\n\n')[1:]
+            hs=[y.lstrip('# ').strip() for y in b if y.startswith('#')]
+            lab=(hs[0] if len(hs)==1 else f'{hs[0]} … {hs[-1]}') if hs else b[0][:24].split('\n')[0]
+            toc.append(f'- [{f[:-3]}]({f}) {lab}')
+        i0=s.index('\n---\n\n')+6; open(p,'w',encoding='utf8').write(s[:i0]+f"# {x['title']}\n\n"+'\n'.join(toc)+'\n')
+byi=collections.defaultdict(list);byk=collections.defaultdict(list)
+order={'同书':0,'文同题异':1,'同题异本':2,'大段互见':3,'殆知阁本为部分':4,'Kanripo本为部分':5}
+for r in R: byi[r['i']].append(r);byk[r['k']].append(r)
+st=lambda v:min((r['rel'] for r in v),key=order.get) if v else '仅此库'
+def W(n,h,rows):
+    with open(f'{OUT}/目录/{n}','w',encoding='utf-8-sig',newline='') as f: w=csv.writer(f);w.writerow(h);w.writerows(rows)
+key=lambda r:(order[r['rel']],-min(r['ca'],r['cb']))
+sd=collections.Counter();sk=collections.Counter();rows=[]
+for i,x in enumerate(D):
+    s=st(byi[i]);sd[s]+=1;x['st']=s;q=C.get(i)
+    rows.append([x['title'],x['cat'],x['chars'],x['files'],s,q['k'] if q else '',fx(i),in_(i),x['path']])
+W('殆知阁.csv',['书名','分类','字数','文件数','对照状态','Kanripo主对应','修复防字数','补回丢字数','路径'],rows);rows=[]
+for x in K:
+    if not x['chars']: continue
+    s=st(byk[x['id']]);sk[s]+=1;x['st']=s
+    b=sorted(byk[x['id']],key=key)[:1]
+    rows.append([x['id'],x['title'],x['dyn'],x['author'],x['cat'],x['base'],x['chars'],x['files'],s,D[b[0]['i']]['path'] if b and order[b[0]['rel']]<2 else '',x['un'],x['path'],x['sha']])
+W('Kanripo.csv',['编号','书名','朝代','作者','分类','底本','字数','文件数','对照状态','殆知阁主对应','未还原外字数','路径','源commit'],rows)
+W('对勘总表.csv',['殆知阁书名','Kanripo编号','Kanripo书名','关系','覆盖率_殆知阁','覆盖率_Kanripo','异文','殆缺','京缺','大段差异','殆阙字可补','修复防字','殆知阁路径','Kanripo路径','校勘记'],
+ [[D[i]['title'],q['k'],KD[q['k']]['title'],q['rel'],q['cov_dz'],q['cov_kr'],q['sub'],q['dz_miss'],q['kr_miss'],q['big'],q['fill'],q['fang'],D[i]['path'],KD[q['k']]['path'],q['path']] for i,q in sorted(C.items())])
+W('全部关系.csv',['殆知阁书名','Kanripo编号','Kanripo书名','关系','指纹重合_占殆知阁','指纹重合_占Kanripo','题名相似','殆知阁路径','Kanripo路径'],
+ [[D[r['i']]['title'],r['k'],KD[r['k']]['title'],r['rel'],r['ca'],r['cb'],r['ts'],D[r['i']]['path'],KD[r['k']]['path']] for r in sorted(R,key=lambda r:(r['i'],key(r)))])
+KS=['多证异','同版互证','有古本','CBETA已订','京本独异','第三方独异','分歧','单证异','乱码','已补']
+W('第三方校勘总表.csv',['库','书名','证本','多证异每万字']+KS+['正文路径','校勘路径'],[['殆知阁' if m['b']=='D' else 'Kanripo',m['title'],'；'.join(f"{w['name']}（{w['group']}，覆盖{w['cov']:.0%}）" for w in m['w']),round(1e4*m['c'].get('多证异',0)/max(1,m['n']),1)]+[m['c'].get(k,0) for k in KS]+[m['base'],m['path']] for m in sorted(MU,key=lambda m:-m['c'].get('多证异',0))])
+mis=sorted(l.split()[1] for l in open(S+'/work/get.log') if l.startswith('MISSING'))
+W('Kanripo_未取得.csv',['编号','书名','原因'],[[m,KM.cat.get(m,{}).get('title',''),'目录有著录，GitHub 无公开仓库'] for m in mis]+[[x['id'],x['title'],'仓库存在但无正文文本'] for x in K if not x['chars']])
+W('异体归一表.csv',['字','归一为'],sorted(json.load(open(S+'/work/extra.json')).items()))
+lk=lambda p:U.quote('../'+p,safe='/')
+g=collections.defaultdict(lambda:collections.defaultdict(list))
+for i,x in enumerate(D):
+    a,_,b=x['cat'].partition('/'); q=C.get(i)
+    g['殆知阁_'+a][b or '（未分类）'].append(f"- [{esc(x['title'])}]({lk(x['path'])})"+(f" ⇄ [{q['k']}]({lk(KD[q['k']]['path'])}) · [校勘记]({lk(q['path'])})" if q else '')+(f" · [第三方]({lk(MD[i]['path'])})" if i in MD and MD[i]['path'] else ''))
+for x in K:
+    if x['chars']: a,b=x['cat'].split('/',1); g['Kanripo_'+a.replace(' ','_')][b].append(f"- [{x['id']} {esc(x['title'])}]({lk(x['path'])}) {x['dyn']} {x['author']}".rstrip())
+nav=[]
+for n in g:
+    c=sum(map(len,g[n].values())); nav.append(f'- [{n}](目录/{U.quote(n)}.md) — {c} 部')
+    open(f'{OUT}/目录/{n}.md','w',encoding='utf8').write(f'# {n}（{c} 部）\n\n'+'\n\n'.join(f'## {b}（{len(v)}）\n\n'+'\n'.join(v) for b,v in g[n].items())+'\n')
+os.makedirs(OUT+'/tools',exist_ok=True)
+open(OUT+'/tools/guji.py','w').write('''#!/usr/bin/env python3
+"""古籍库检索（仅标准库）。
+  guji.py find 论语            按书名/作者/编号查书（简繁均可尝试），列出路径与对应本
+  guji.py grep 学而时习之 [-p 殆知阁/儒藏] [-n 20]   全文检索
+  guji.py show <路径>          打印一部书全文（自动拼接分卷）
+"""
+import argparse,csv,pathlib,subprocess,sys
+R=pathlib.Path(__file__).resolve().parent.parent
+def rows(n): return csv.DictReader(open(R/'目录'/n,encoding='utf-8-sig',newline=''))
+def find(a):
+    fold={r['字']:r['归一为'] for r in rows('异体归一表.csv')}
+    z=lambda s:''.join(fold.get(c,c) for c in s)
+    q=z(a.q);ids=set()
+    for r in rows('殆知阁.csv'):
+        if q in z(r['书名']): ids.add(r['Kanripo主对应']);print('殆知阁',r['书名'],r['字数']+'字',r['对照状态'],r['Kanripo主对应'],r['路径'],sep='\\t')
+    for r in rows('Kanripo.csv'):
+        if r['编号'] in ids or any(q in z(r[k]) for k in('书名','作者','编号')): print('Kanripo',r['编号'],r['书名'],r['朝代'],r['作者'],r['底本'],r['字数']+'字',r['路径'],sep='\\t')
+def grep(a):
+    p=subprocess.Popen(['grep','-rnoP','--include=*.md','.{0,30}'+__import__('re').escape(a.q)+'.{0,40}',a.p],cwd=R,stdout=subprocess.PIPE,text=True,encoding='utf8')
+    for i,l in enumerate(p.stdout):
+        if i>=a.n: p.kill();print(f'…只显示前 {a.n} 条（-n 调整）');break
+        print(l,end='')
+def show(a):
+    p=R/a.path
+    for f in (sorted(x for x in p.parent.iterdir() if x.name!='README.md') if p.name=='README.md' else [p]): print(f.read_text(encoding='utf8').split('\\n---\\n',1)[-1])
+P=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter);s=P.add_subparsers(required=True)
+x=s.add_parser('find');x.add_argument('q');x.set_defaults(f=find)
+x=s.add_parser('grep');x.add_argument('q');x.add_argument('-p',default='殆知阁');x.add_argument('-n',type=int,default=30);x.set_defaults(f=grep)
+x=s.add_parser('show');x.add_argument('path');x.set_defaults(f=show)
+a=P.parse_args()
+try: a.f(a)
+except BrokenPipeError: sys.stderr.close()
+''')
+T=lambda k:sum(q[k] for q in C.values())
+MT=lambda k:sum(m['c'].get(k,0) for m in MU)
+tb=lambda c:'；'.join(f'{k} {v}' for k,v in c.most_common())
+kn=sum(1 for x in K if x['chars'])
+open(OUT+'/README.md','w',encoding='utf8').write(f'''# 古籍全文 Markdown 库：殆知阁 × 京大 Kanripo
+
+| 库 | 部数 | 汉字数 | 文字 | 来源 |
+|---|---|---|---|---|
+| [殆知阁](殆知阁) | {len(D):,} | {sum(x['chars'] for x in D):,} | 简体 | `garychowcmu/daizhigev20` @ `4a6d6f2` |
+| [Kanripo](Kanripo) | {kn:,} | {sum(x['chars'] for x in K):,} | 繁體 | 京都大学 Kanseki Repository，`github.com/kanripo/<编号>`，各书 commit 见目录 |
+| [对照/校勘记](对照/校勘记) | {len(C):,} 对 | | | 本库逐字对勘生成 |
+
+## 怎么用
+
+- 查书：`python3 tools/guji.py find 论语`；全文检索：`python3 tools/guji.py grep 学而时习之 -p 殆知阁/儒藏`；读整部：`python3 tools/guji.py show <路径>`
+- 机器索引（CSV，UTF-8 BOM）：`目录/殆知阁.csv`、`目录/Kanripo.csv`、`目录/对勘总表.csv`、`目录/全部关系.csv`
+- 只取部分内容，不必整库下载：`git clone --depth 1 --filter=blob:none --sparse <仓库地址>`，再 `git sparse-checkout set 目录 tools 殆知阁/儒藏`
+- 约 380 KB 以下的书是单个 `.md`；更大的书是一个文件夹，`README.md` 为分卷目录，正文为 `001.md`、`002.md`……
+
+## 分类目录
+
+{chr(10).join(nav)}
+
+## 两库对照结果
+
+- 殆知阁：{tb(sd)}
+- Kanripo：{tb(sk)}
+- 对勘 {len(C):,} 对：异文 {T('sub'):,} 处，殆知阁缺 {T('dz_miss'):,} 处，Kanripo 缺 {T('kr_miss'):,} 处，大段差异 {T('big'):,} 处
+
+配对靠正文指纹（八字组抽样）加书名相似度自动判定，未经人工逐部审核。「仅此库」只表示没有达到匹配阈值。同一书的不同版本、注本可能被判为「同书」，覆盖率低的条目请自行核对。
+校勘记格式：`前文〔殆知阁｜Kanripo〕后文`，∅ 表示没有。简繁、常见异体、己已巳已归一，不列为异文。异文不等于讹误，未判断孰是。
+
+## 第三方校勘
+
+另取独立来源再校一遍，共 {len(MU):,} 部（其中 {sum(1 for m in MU if m['b']=='D' and m['i'] not in C):,} 部是没有 Kanripo 对应本的殆知阁书），结果在 `对照/第三方校勘/`，汇总在 `目录/第三方校勘总表.csv`。
+
+| 证本 | 版本 | 说明 |
+|---|---|---|
+| CBETA 官方 XML | `cbeta-org/xml-p5` @ `7a838f6`（2026-12-02） | 含宋、元、明、宫等历代藏经异读 |
+| 维基文库新版 | 官方转储 `zhwikisource-20261201`（CC BY-SA 4.0，见维基文库条款） | 按书名取 10,073 部；校勘文件列出条目日期和站内「校对等级」（多数条目未评级） |
+| 维基文库旧抓取 | `michiboo/Classical_Chinese_Wikisource` @ `5acdca0`（2019-04） | 仅在新版没有匹配时使用 |
+| 全唐诗、宋词等 | `chinese-poetry` @ `b8594f8`、`langkong/corpus` @ `c954654` | |
+| 中医古籍 700 | `xiaopangxia/TCM-Ancient-Books` @ `db0155d` | 未注明来源，且多与殆知阁一字不差，**只列参考，不作证据**；维基文库中的简体转贴条目同样处理 |
+
+同一系统的本子只算一票：Kanripo 佛部源自 CBETA，合算一票；同一版本的两次录入（如京大文渊阁本与维基四库本）合算一票；与 Kanripo 或殆知阁同读极高的本子也归并。谱系由程序按异文重合度判定。
+
+| 标记 | 含义 | 处数 |
+|---|---|---|
+| 多证异 | 两个以上独立证本读法相同，且都与殆知阁不同；最值得先查 | {MT('多证异'):,} |
+| 同版互证 | 京大与维基各自录入同一版本，读法一致而与殆知阁不同；可确定该版本如此，但只算一个版本的证据 | {MT('同版互证'):,} |
+| 有古本 | 殆知阁与今本不同，但宋、元、明等某部古藏经正作此读，不宜轻改 | {MT('有古本'):,} |
+| CBETA已订 | 殆知阁沿用大正藏等底本原字，CBETA 已校改 | {MT('CBETA已订'):,} |
+| 京本独异 | 第三方支持殆知阁，只有 Kanripo 不同 | {MT('京本独异'):,} |
+| 第三方独异 | Kanripo 支持殆知阁，只有第三方不同；只计数，不逐条列出 | {MT('第三方独异'):,} |
+| 分歧 / 单证异 | 各本互异 / 只有一个（或一系）证本不同 | {MT('分歧'):,} / {MT('单证异'):,} |
+
+这些标记只说明各本支持情况，不是最后的是非判断；除下述两类编码损坏外，正文一律未改。
+
+## 对原文做过的处理
+
+**殆知阁「防」字乱码**：源文件把大量 GBK 以外的字（㑹、㫖、䝉、䇿、㸃……）都错成了「防」。凡与 Kanripo 或第三方证本逐字对齐、可确定原字的，已改为对应通行字，共 **{sum(map(fx,range(len(D)))):,}** 处（据 Kanripo {T('fang'):,}，据第三方 {MT('乱码'):,}），每处在校勘记中标「乱码」，文件头 `repaired` 为处数。
+
+**殆知阁丢字**：写作 Unicode 扩展 B 区以后字形的字（𤣥玄、𩔖類、𢎞弘、𫝊傳……）在源文件中整字丢失，如「玄宗」只剩「宗」。凡前后文都对齐、恰缺一字、证本该字正属此类的，已补回，共 **{sum(map(in_,range(len(D)))):,}** 处，标「已补」，文件头 `restored` 为处数。
+
+没有对应本的书仍可能残留这两种损坏，读到不通的「防」或缺字请留意。除此之外未改动殆知阁的汉字；其余缺字、异文只列入校勘记，不回填。
+
+**Kanripo**：去掉版面断行并合并段落（按行满与否推断，个别分段可能不准）；页码保留为 `<!-- p.底本_卷-页 -->`，表示其后段落起始于该页；双行夹注转为（ ），少数底本左右行颠倒的按语感统计调正；外字 `&KRnnnn;` 按 KR-Gaiji 表还原为本字或通行异体，表中无对应的 {sum(x['un'] for x in K):,} 处原样保留。
+
+标题层级由规则识别，可能有漏判、误判。
+
+## 未收全的部分
+
+Kanripo 总目著录 10,148 部，其中 {len(mis)} 部在 GitHub 上没有公开仓库，{len(K)-kn} 部有仓库但没有正文，清单见 `目录/Kanripo_未取得.csv`。
+
+## 授权
+
+CBETA 注明限非商业使用，本库未收其全文，只在校勘记中引用短异文。维基文库内容按其 CC BY-SA 条款使用，须署名并以相同方式共享。
+
+两处来源的授权条款均**未能核实**：殆知阁仓库没有许可证文件；Kanripo 请以其官网声明为准，其佛典部分标注来自 CBETA 编号体系，可能另有限制。公开发布或商用前请先确认。
+''')
+print(sd,sk,len(mis),len(C))
