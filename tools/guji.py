@@ -16,10 +16,15 @@ def find(a):
     for r in rows('Kanripo.csv'):
         if r['编号'] in ids or any(q in z(r[k]) for k in('书名','作者','编号')): print('Kanripo',r['编号'],r['书名'],r['朝代'],r['作者'],r['底本'],r['字数']+'字',r['路径'],sep='\t')
 def grep(a):
-    p=subprocess.Popen(['grep','-rnoP','--include=*.md','.{0,30}'+__import__('re').escape(a.q)+'.{0,40}',a.p],cwd=R,stdout=subprocess.PIPE,text=True,encoding='utf8')
-    for i,l in enumerate(p.stdout):
-        if i>=a.n: p.kill();print(f'…只显示前 {a.n} 条（-n 调整）');break
-        print(l,end='')
+    # 字间可夹注号 [n]; 先由 grep 定位整行, 再截取前后文
+    import re
+    c=r'(?:\[\d{1,3}\])?'.join(map(re.escape,a.q));rx=re.compile('.{0,30}'+c+'.{0,40}');k=0
+    p=subprocess.Popen(['grep','-rnP','--include=*.md',c,a.p],cwd=R,stdout=subprocess.PIPE,text=True,encoding='utf8')
+    for l in p.stdout:
+        f,n,t=l.rstrip('\n').split(':',2)
+        for m in rx.finditer(t):
+            if k>=a.n: p.kill();print(f'…只显示前 {a.n} 条（-n 调整）');return
+            k+=1;print(f'{f}:{n}:{m[0]}')
 def show(a):
     p=R/a.path
     for f in (sorted(x for x in p.parent.iterdir() if x.name!='README.md') if p.name=='README.md' else [p]): print(f.read_text(encoding='utf8').split('\n---\n',1)[-1])

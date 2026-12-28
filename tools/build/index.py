@@ -45,6 +45,10 @@ W('全部关系.csv',['殆知阁书名','Kanripo编号','Kanripo书名','关系'
 ORTH=set('馀余 迳径 锺钟 谘咨 借藉 钜巨 韂卫 仇雠 它他 阁合 迭叠 闲间 销消 链炼 燕宴 复覆 浓厚 瞠嗔 沪沪 他它 于於 辩辨 辨辩 耶邪 邪耶 坐座 座坐 才材 材才 已以 以已 涂途 途涂 奈柰 群羣 鉴监 向嚮 弦絃 弦弦 余馀 径迳 傍旁 旁傍 弟第 第弟 太大 大太 唯惟 惟唯 维惟 惟维 却卻 著着 着著 藉借 间闲 磐盘 盘磐 寮僚 沉沈 沈沉'.split())
 import glob as _g
 SR=os.path.join(OUT,'目录','疑误清单');os.makedirs(SR,exist_ok=True);HT=collections.defaultdict(list);HN=collections.Counter()
+ZR=pickle.load(open(S+'/work/zhrows.pkl','rb'));ZD=os.path.join(OUT,'目录','注号整理');os.makedirs(ZD,exist_ok=True);ZB=collections.defaultdict(list)
+for r in ZR: ZB[r[1]].append(r)
+for z,v in ZB.items():
+    with open(f'{ZD}/{z}.csv','w',encoding='utf-8-sig',newline='') as f: w=csv.writer(f);w.writerow(['路径','书名','位置','前文','原注号','改为','后文']);w.writerows(v)
 DR=pickle.load(open(S+'/work/ding.pkl','rb'));DK=set();DC=collections.defaultdict(collections.Counter)
 _MP={m['i']:m['path'] for m in MU if m['b']=='D'};DZ=os.path.join(OUT,'目录','订正记录');os.makedirs(DZ,exist_ok=True);DB=collections.defaultdict(list)
 for r in DR: DK.add((r[12],*r[13]))
@@ -97,10 +101,15 @@ def find(a):
     for r in rows('Kanripo.csv'):
         if r['编号'] in ids or any(q in z(r[k]) for k in('书名','作者','编号')): print('Kanripo',r['编号'],r['书名'],r['朝代'],r['作者'],r['底本'],r['字数']+'字',r['路径'],sep='\\t')
 def grep(a):
-    p=subprocess.Popen(['grep','-rnoP','--include=*.md','.{0,30}'+__import__('re').escape(a.q)+'.{0,40}',a.p],cwd=R,stdout=subprocess.PIPE,text=True,encoding='utf8')
-    for i,l in enumerate(p.stdout):
-        if i>=a.n: p.kill();print(f'…只显示前 {a.n} 条（-n 调整）');break
-        print(l,end='')
+    # 字间可夹注号 [n]; 先由 grep 定位整行, 再截取前后文
+    import re
+    c=r'(?:\\[\\d{1,3}\\])?'.join(map(re.escape,a.q));rx=re.compile('.{0,30}'+c+'.{0,40}');k=0
+    p=subprocess.Popen(['grep','-rnP','--include=*.md',c,a.p],cwd=R,stdout=subprocess.PIPE,text=True,encoding='utf8')
+    for l in p.stdout:
+        f,n,t=l.rstrip('\\n').split(':',2)
+        for m in rx.finditer(t):
+            if k>=a.n: p.kill();print(f'…只显示前 {a.n} 条（-n 调整）');return
+            k+=1;print(f'{f}:{n}:{m[0]}')
 def show(a):
     p=R/a.path
     for f in (sorted(x for x in p.parent.iterdir() if x.name!='README.md') if p.name=='README.md' else [p]): print(f.read_text(encoding='utf8').split('\\n---\\n',1)[-1])
@@ -203,9 +212,18 @@ open(OUT+'/README.md','w',encoding='utf8').write(f'''# 古籍全文 Markdown 库
 
 - 通假、异体、避讳与两可的字：馀余、迳径、郄（姓）、仇雠、才材、圆圜、论议等。
 - 族名、敌我称谓的改写（虏、敌、辽人、契丹等），多半是清人或后人改字，不是手误。
-- 夹在正文里的注号数字，如史记三家注的「一」「二」「三」。这是点校本的注码掉进了正文，不是衍字；数量大、又不能一律删去，仍留在疑误清单。
+- 里数、年数、卷数等数字的多一少一，如「一十五里」与「十五里」。这类是真正的数字异文，不是注号，留在疑误清单。
 - 说文、字典、释文、考异一类讨论字形的书，只补阙字、复原乱码和拆开的字。
 - 点校本可能已据别本改过，今本与旧本不同未必是错；证据不到上述条件的，一律留在疑误清单。
+
+## 史书注号
+
+点校本的注号原来用中文数字写在括号里（〔一〕、【三二】、[四]、\\<五>），检索、对勘时会混进正文。史藏 {len(ZB)} 部书的注号已改成阿拉伯数字 `[1]`，共 **{len(ZR):,}** 处；正文里的注号和后面注文开头的注号一起改，仍然一一对应，**注文没有删**。例：史记「贪戾无厌，〔四〕虐杀不已」→「贪戾无厌，[4]虐杀不已」。辽史的注文原以「一一：」起头，正文另有写坏成「」一一：」的注号，也一并统一。
+
+- 每处记在 `目录/注号整理/<书名>.csv`，文件头 `notes` 为处数。
+- 只改能与注文配对、或前后连号、或体例上确是注号的。校改字（如「（七）〔十〕」）、公元年、页码、卷次、条目序号不动；另有 51 处形似注号而两可的（多在校改字旁）也留原样。
+- 原来就用圈码或阿拉伯数字的（①、[7]），如顺宗实录、宋史全文、入蜀记，不会混进汉字，未改。
+- `tools/guji.py grep` 会自动跳过夹在字间的 `[n]`。
 
 ## 对原文做过的处理
 
@@ -220,7 +238,7 @@ open(OUT+'/README.md','w',encoding='utf8').write(f'''# 古籍全文 Markdown 库
 
 **殆知阁丢字**：另有扩展 B 区以后的字整字缺失。凡前后文都对齐、恰缺一字、证本该字正属此类的，已补回 **{sum(map(in_,range(len(D)))):,}** 处，标「已补」，文件头 `restored` 为处数。（本库早期版本把上述私用区代码误当作丢字，在代码旁补字共 61 万余处，现已全部从源文件重新生成。）
 
-没有对应本的书仍可能残留这些损坏，读到不通的「防」、方框或缺字请留意。除此处与「审定订正」一节所列之外，未改动殆知阁的汉字；其余缺字、异文只列入校勘记。
+没有对应本的书仍可能残留这些损坏，读到不通的「防」、方框或缺字请留意。除此处与「史书注号」「审定订正」两节所列之外，未改动殆知阁的汉字；其余缺字、异文只列入校勘记。
 
 **Kanripo**：去掉版面断行并合并段落（按行满与否推断，个别分段可能不准）；页码保留为 `<!-- p.底本_卷-页 -->`，表示其后段落起始于该页；双行夹注转为（ ），少数底本左右行颠倒的按语感统计调正；外字 `&KRnnnn;` 按 KR-Gaiji 表还原为本字或通行异体，表中无对应的 {sum(x['un'] for x in K):,} 处原样保留。
 
