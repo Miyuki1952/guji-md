@@ -1,6 +1,9 @@
 import sys;sys.path.insert(0,'/tmp/claude-0/s/904275036739/scratchpad/work')
 from common import *
 import pickle,csv,collections,urllib.parse as U,shutil,kr as KM
+for r_,_,f_ in os.walk(OUT+'/对照'):   # 清掉早于本次流程的旧分卷
+    for x_ in f_:
+        if x_.endswith('.md') and os.path.getmtime(f'{r_}/{x_}')<os.path.getmtime(S+'/work/zh.pkl'): os.remove(f'{r_}/{x_}')
 D=json.load(open(S+'/work/dzg.json'));K=json.load(open(S+'/work/kr.json'));KD={x['id']:x for x in K}
 C={q['i']:q for q in json.load(open(S+'/work/coll.json'))};R=json.load(open(S+'/work/rel.json'));MU=json.load(open(S+'/work/multi.json'));MD={m['i']:m for m in MU if m['b']=='D'}
 WL={int(k):v for k,v in json.load(open(S+'/work/wild.json')).items()}
@@ -47,6 +50,7 @@ import glob as _g
 SR=os.path.join(OUT,'目录','疑误清单');os.makedirs(SR,exist_ok=True);HT=collections.defaultdict(list);HN=collections.Counter()
 ZR=pickle.load(open(S+'/work/zhrows.pkl','rb'));ZD=os.path.join(OUT,'目录','注号整理');os.makedirs(ZD,exist_ok=True);ZB=collections.defaultdict(list)
 for r in ZR: ZB[r[1]].append(r)
+ZL=int(__import__('re').search(r'未动 (\d+)',open(S+'/work/chain.log').read())[1]);ZN=collections.Counter(v[0][0].split('/')[1] for v in ZB.values())
 for z,v in ZB.items():
     with open(f'{ZD}/{z}.csv','w',encoding='utf-8-sig',newline='') as f: w=csv.writer(f);w.writerow(['路径','书名','位置','前文','原注号','改为','后文']);w.writerows(v)
 DR=pickle.load(open(S+'/work/ding.pkl','rb'));DK=set();DC=collections.defaultdict(collections.Counter)
@@ -103,7 +107,7 @@ def find(a):
 def grep(a):
     # 字间可夹注号 [n]; 先由 grep 定位整行, 再截取前后文
     import re
-    c=r'(?:\\[\\d{1,3}\\])?'.join(map(re.escape,a.q));rx=re.compile('.{0,30}'+c+'.{0,40}');k=0
+    c=r'(?:\\[\\d{1,3}\\]|（\\d{1,3}）)?'.join(map(re.escape,a.q));rx=re.compile('.{0,30}'+c+'.{0,40}');k=0
     p=subprocess.Popen(['grep','-rnP','--include=*.md',c,a.p],cwd=R,stdout=subprocess.PIPE,text=True,encoding='utf8')
     for l in p.stdout:
         f,n,t=l.rstrip('\\n').split(':',2)
@@ -216,14 +220,17 @@ open(OUT+'/README.md','w',encoding='utf8').write(f'''# 古籍全文 Markdown 库
 - 说文、字典、释文、考异一类讨论字形的书，只补阙字、复原乱码和拆开的字。
 - 点校本可能已据别本改过，今本与旧本不同未必是错；证据不到上述条件的，一律留在疑误清单。
 
-## 史书注号
+## 史书、子书注号
 
-点校本的注号原来用中文数字写在括号里（〔一〕、【三二】、[四]、\\<五>），检索、对勘时会混进正文。史藏 {len(ZB)} 部书的注号已改成阿拉伯数字 `[1]`，共 **{len(ZR):,}** 处；正文里的注号和后面注文开头的注号一起改，仍然一一对应，**注文没有删**。例：史记「贪戾无厌，〔四〕虐杀不已」→「贪戾无厌，[4]虐杀不已」。辽史的注文原以「一一：」起头，正文另有写坏成「」一一：」的注号，也一并统一。
+点校本的注号原来用中文数字写在括号里（〔一〕、【三二】、[四]、\\<五>），检索、对勘时会混进正文。史部 {ZN['史藏']} 部（史藏）、子部 {ZN['子藏']+ZN['儒藏']+ZN['道藏']} 部（子藏 {ZN['子藏']}，儒藏中的儒家类等 {ZN['儒藏']}，道藏中的庄、老 {ZN['道藏']}）书的注号已改成阿拉伯数字 `[1]`，共 **{len(ZR):,}** 处；正文里的注号和后面注文开头的注号一起改，仍然一一对应，**注文没有删**。例：史记「贪戾无厌，〔四〕虐杀不已」→「贪戾无厌，[4]虐杀不已」。辽史的注文原以「一一：」起头，正文另有写坏成「」一一：」的注号，也一并统一。
 
 - 每处记在 `目录/注号整理/<书名>.csv`，文件头 `notes` 为处数。
-- 只改能与注文配对、或前后连号、或体例上确是注号的。校改字（如「（七）〔十〕」）、公元年、页码、卷次、条目序号不动；另有 51 处形似注号而两可的（多在校改字旁）也留原样。
+- 只改能与注文配对、或前后连号、或体例上确是注号的。校改字（如「（七）〔十〕」）、公元年、页码、卷次、条目序号、算书的数目、类书的子目序号不动；另有 {ZL} 处形似注号而两可的（多在校改字旁）也留原样。
+- 庄子集释、庄子注一书有两套号：注疏用【一】，校记用（一），分别改为 `[1]` 与 `（1）`，不会相混。
+- 庄子注、河南程氏遗书的源文件只有注号、没有注文，注号照改保留，注文无从补。
+- 子午流注说难（医藏）的注号与条目序号用同一写法，分不清，未改。经部、集部等其余部类尚未处理。
 - 原来就用圈码或阿拉伯数字的（①、[7]），如顺宗实录、宋史全文、入蜀记，不会混进汉字，未改。
-- `tools/guji.py grep` 会自动跳过夹在字间的 `[n]`。
+- `tools/guji.py grep` 会自动跳过夹在字间的 `[n]`、`（n）`。
 
 ## 对原文做过的处理
 
@@ -238,7 +245,7 @@ open(OUT+'/README.md','w',encoding='utf8').write(f'''# 古籍全文 Markdown 库
 
 **殆知阁丢字**：另有扩展 B 区以后的字整字缺失。凡前后文都对齐、恰缺一字、证本该字正属此类的，已补回 **{sum(map(in_,range(len(D)))):,}** 处，标「已补」，文件头 `restored` 为处数。（本库早期版本把上述私用区代码误当作丢字，在代码旁补字共 61 万余处，现已全部从源文件重新生成。）
 
-没有对应本的书仍可能残留这些损坏，读到不通的「防」、方框或缺字请留意。除此处与「史书注号」「审定订正」两节所列之外，未改动殆知阁的汉字；其余缺字、异文只列入校勘记。
+没有对应本的书仍可能残留这些损坏，读到不通的「防」、方框或缺字请留意。除此处与「史书、子书注号」「审定订正」两节所列之外，未改动殆知阁的汉字；其余缺字、异文只列入校勘记。
 
 **Kanripo**：去掉版面断行并合并段落（按行满与否推断，个别分段可能不准）；页码保留为 `<!-- p.底本_卷-页 -->`，表示其后段落起始于该页；双行夹注转为（ ），少数底本左右行颠倒的按语感统计调正；外字 `&KRnnnn;` 按 KR-Gaiji 表还原为本字或通行异体，表中无对应的 {sum(x['un'] for x in K):,} 处原样保留。
 

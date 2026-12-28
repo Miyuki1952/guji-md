@@ -42,5 +42,5 @@ if __name__=='__main__':
     print('原文字序被破坏的书',[y[5] for y in r if y[5]][:8]);print('订正处(原子操作)已全部按记录还原后再核对:',sum(map(len,UN.values())));json.dump(z,open(S+'/work/vf.json','w'))
     nz=0
     for i in ZH:
-        n=sum(len(re.findall(r'\[\d{1,3}\]',b)) for b in loadD(D[i])[1]);src=html.unescape(dzg.dec(open(f"{dzg.R}/{D[i]['id']}",'rb').read()));n0=len(re.findall(r'\[\d{1,3}\]',src));nz+=n-n0
+        n=sum(len(re.findall(r'\[\d{1,3}\]|（\d{1,3}）',b)) for b in loadD(D[i])[1]);src=html.unescape(dzg.dec(open(f"{dzg.R}/{D[i]['id']}",'rb').read()));n0=len(re.findall(r'\[\d{1,3}\]|（\d{1,3}）',src));nz+=n-n0
     print('注号: 成品新增 [n]',nz,'记录',sum(map(len,ZH.values())),'去掉的数字',sum(len(z) for v_ in ZH.values() for _,z in v_))

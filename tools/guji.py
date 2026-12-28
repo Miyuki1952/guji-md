@@ -18,7 +18,7 @@ def find(a):
 def grep(a):
     # 字间可夹注号 [n]; 先由 grep 定位整行, 再截取前后文
     import re
-    c=r'(?:\[\d{1,3}\])?'.join(map(re.escape,a.q));rx=re.compile('.{0,30}'+c+'.{0,40}');k=0
+    c=r'(?:\[\d{1,3}\]|（\d{1,3}）)?'.join(map(re.escape,a.q));rx=re.compile('.{0,30}'+c+'.{0,40}');k=0
     p=subprocess.Popen(['grep','-rnP','--include=*.md',c,a.p],cwd=R,stdout=subprocess.PIPE,text=True,encoding='utf8')
     for l in p.stdout:
         f,n,t=l.rstrip('\n').split(':',2)
