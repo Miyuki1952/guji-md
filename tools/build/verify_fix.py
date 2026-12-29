@@ -32,6 +32,7 @@ def v(x):
         elif z and 0xe000<=ord(z)<0xf900 and not(use and ord(z) in dzg.PM): u+=1;i+=1
         elif z=='防' and not (b[j+1:j+2]=='防' and a[i+1:i+2]!='防'): f+=1;i+=1
         else: n+=1
+    u=len(PU.findall(a))-d-len(PU.findall(b))   # 逐处解码 = 原有代码 - 表解 - 剩余(补字落在未解代码前时逐字比会多计)
     return f,n,d,u,len(PU.findall(b)),(x['id'] if i!=len(a) else None)
 if __name__=='__main__':
     with Pool(4) as p: r=p.map(v,D,chunksize=16)

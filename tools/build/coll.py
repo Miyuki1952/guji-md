@@ -2,6 +2,7 @@ import sys,time,collections,bisect
 sys.path.insert(0,'/tmp/claude-0/s/904275036739/scratchpad/work')
 from fp import *
 from rapidfuzz.distance import Levenshtein as Lv
+from wrt import wr
 D=json.load(open(S+'/work/dzg.json'));KR={x['id']:x for x in json.load(open(S+'/work/kr.json'))}
 def uniq(h):
     u,i,c=np.unique(h,return_index=True,return_counts=True); m=c==1; return u[m],i[m]
@@ -116,9 +117,9 @@ def work(r):
         if m and all(c==0x3013 for c in fb[b0:b1].tolist()) and n<=m+1: continue
         while hi<len(H) and H[hi][0]<=a0: last=H[hi][1]; out.append((0,'')) if 0 else None; hi+=1
         if n==1 and m==1 and fa[a0]==FANG and (int(fb[b0]) in AX or int(cb[b0]) in XT) and int(fb[b0]) not in NOF:
-            k='乱码';st['fang']+=1;fix=1; a[pos[a0]]=fb[b0]
-        elif ap and n==1 and m==1 and a0 not in sE and a1 not in sA and fb[b0] not in(0x3013,0x25a1): k='代码字';st['pua']+=1;fix=1;a[pos[a0]]=fb[b0]
-        elif n==0 and m==1 and cb[b0]>0xffff: k='已补';st['ins']+=1;ins.append((ipos(pos,fa,a0,fb[b0]),chr(fb[b0])))
+            k='乱码';st['fang']+=1;fix=1; a[pos[a0]]=ord(wr(chr(cb[b0])))
+        elif ap and n==1 and m==1 and a0 not in sE and a1 not in sA and fb[b0] not in(0x3013,0x25a1,0x3007): k='代码字';st['pua']+=1;fix=1;a[pos[a0]]=ord(wr(chr(cb[b0])))
+        elif n==0 and m==1 and cb[b0]>0xffff: k='已补';st['ins']+=1;ins.append((ipos(pos,fa,a0,fb[b0]),wr(chr(cb[b0]))))
         elif max(n,m)>60: k='大段';st['big']+=1
         elif n==0: k='殆缺';st['dz_miss']+=1
         elif m==0: k='京缺';st['kr_miss']+=1

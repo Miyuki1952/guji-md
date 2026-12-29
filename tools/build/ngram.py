@@ -3,7 +3,7 @@ from cite import *
 import cite,glob
 def sc(wi):
     R=[]
-    for f in text(cite.WORKS[wi]):
+    for _r,f in text(cite.WORKS[wi]):
         for L in LS:
             if len(f)<L: continue
             for s in range(0,len(f)-L+1,4000000):
@@ -19,7 +19,7 @@ def key(b):
 def count(P):
     "短语(bytes utf-32 折叠) 列表 -> 书数"
     global QH_,BM_,LS
-    U=list(set(P));K=np.array([key(b) for b in U],np.uint64);QH_=np.unique(K);LS=sorted({len(b)//4 for b in U});BM_=np.zeros(1<<26,np.uint8);j=(QH_>>np.uint64(35)).astype(np.int64);np.bitwise_or.at(BM_,j>>3,(1<<(j&7)).astype(np.uint8));cite.WORKS=works();n=np.zeros(len(QH_),np.int32)
+    U=list(set(P));K=np.array([key(b) for b in U],np.uint64);QH_=np.unique(K);LS=sorted({len(b)//4 for b in U});BM_=np.zeros(1<<26,np.uint8);j=(QH_>>np.uint64(35)).astype(np.int64);np.bitwise_or.at(BM_,j>>3,(1<<(j&7)).astype(np.uint8));cite.WORKS=works(False);n=np.zeros(len(QH_),np.int32)
     o=sorted(range(len(cite.WORKS)),key=lambda i:-(KR[cite.WORKS[i][0]]['chars'] if cite.WORKS[i][3][0]=='kr' else 1e9))
     with Pool(4) as p:
         for a in p.imap_unordered(sc,o,chunksize=2):

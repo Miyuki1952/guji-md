@@ -1,7 +1,7 @@
 # 残余私用区代码/乱码「防」: 以他书相同上下文求中间字
 from cite import *
 import cite,random,csv,dzg
-KN=np.array(sorted({ord(v[0]) for v in dzg._j['map'].values()}),np.uint32)
+KN=np.array(sorted({int(F[ord(v[0])]) for v in dzg._j['map'].values()}),np.uint32)
 def pos_of(i):
     x=D[i];hs,bs=loadD(x);a=np.frombuffer(''.join(bs).encode('utf-32-le'),np.uint32).copy();fa=F[a];p=np.nonzero(fa)[0];return x,hs,bs,a,fa[p],p,a[p]
 def qh(f,p):
@@ -17,12 +17,14 @@ def gather(i):
     rng=np.random.default_rng(i);t=np.nonzero(np.isin(f,KN))[0] if x['id'] in dzg.PB else np.zeros(0,int)
     if len(t)>60: t=np.sort(rng.choice(t,60,replace=False))
     return i,(u,qh(f,u)),(g,qh(f,g)),(t,qh(f,t),f[t])
+RW=collections.Counter()   # 归一字 -> 证本原字计数
 def judge(T,hs,ex):
-    d=collections.defaultdict(dict);nc=0
+    d=collections.defaultdict(dict);nc=0;RW.clear()
     for h in hs.tolist():
         r=T.get(h,ex);nc+=bool(r)
         for m,w in r.items():
-            if m not in(0x3013,0x25a1): d[m].update(w)
+            f_=int(F[m]) if m<len(F) else 0
+            if f_ and f_ not in(0x3013,0x25a1): d[f_].update(w);RW[f_,m]+=len(w)
     return d,nc
 def cls(d,nc):
     if len(d)!=1: return None
@@ -36,7 +38,7 @@ def apply(z):
             if not k or k not in OKC: continue
             m=next(iter(d))
             if kind=='防' and (m not in AX or m in NOF): continue
-            fix.append((q,m,kind,k,d[m]))
+            z_=wr(chr(max((n_,r_) for (f_,r_),n_ in RW.items() if f_==m)[1]));fix.append((q,ord(z_),kind,k,d[m]))
     if not fix: return i,0,0,[]
     x,hs,bs,a,f,p,c=pos_of(i);H=heads(''.join(bs),p);hp=[h[0] for h in H];rows=[];nf=nd=0;a0=c.copy()
     for q,m,kind,k,w in fix:
@@ -45,7 +47,7 @@ def apply(z):
     save(x,hs,bs,a,[],nf,nd);return i,nf,nd,rows
 OKC=set('2+多式 2+单式 1多式'.split())
 if __name__=='__main__':
-    t=time.time()
+    t=time.time();cite.RAWMID=True
     with Pool(4) as p: Z=p.map(gather,range(len(D)),chunksize=16)
     print('代码',sum(len(z[1][0]) for z in Z),'防',sum(len(z[2][0]) for z in Z),'检验样本',sum(len(z[3][0]) for z in Z),round(time.time()-t))
     Q=np.concatenate([q.ravel() for z in Z for q in(z[1][1],z[2][1],z[3][1])]);H,M,W=run(Q,[(0,1),(1,1),(2,1)]);print('命中',len(H),round(time.time()-t))
