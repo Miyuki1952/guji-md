@@ -117,7 +117,7 @@ def work(bi):
         elif isD and a1>a0 and all(map(ispu,ca[a0:a1])):
             if all(not v for v in rd): continue
             k='殆阙字'
-            if a1-a0==1 and len(tv)==1 and len(rd)==1 and ind and not sup and tv[0] not in(0x3013,0x25a1,0x3007) and a0 not in sE and a1 not in sA: k='代码字';fix=1;arr0[pos[a0]]=ord(rw1())
+            if a1-a0==1 and len(tv)==1 and len(rd)==1 and ind and not sup and tv[0] not in(0x3013,0x25a1,0x3007,0x4e28) and a0 not in sE and a1 not in sA: k='代码字';fix=1;arr0[pos[a0]]=ord(rw1())
         elif isD and a0==a1 and len(tv)==1 and not sup and len(rd)==1 and any(len(z)==1 and ord(z)>0xffff for z in show): k='已补';ins.append((ipos(pos,fa,a0,tv[0]),rw1()));INA.append(a0)
         elif hw-ORIG: hw-=ORIG;k='有古本'
         elif hw: hw=set();k='CBETA已订'

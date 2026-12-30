@@ -1,6 +1,6 @@
 import os,re,json
-S='/tmp/claude-0/s/904275036739/scratchpad'
-OUT='/home/user/guji-md'
+S=os.environ.get('GUJI_SCRATCH','/tmp/claude-0/s/904275036739/scratchpad')
+OUT=os.environ.get('GUJI_OUT','/home/user/guji-md')
 MAXB=380_000      # 超过则拆分
 def yq(s): return '"'+str(s).replace('\\','\\\\').replace('"','\\"')+'"'
 def front(d):

@@ -25,14 +25,35 @@ def dec(b):
         try: g=b.decode('gb18030')
         except UnicodeDecodeError: return u
         return g if u.count('\ufffd')>len(u)*.02 else u
-_j=json.load(open(S+'/work/pua_tab.json'));PB=_j['books'];PM={ord(k):v[0] for k,v in _j['map'].items()};PR=re.compile('['+''.join(map(chr,PM))+']')
-def undo(rel,t):
-    '主编码表私用区代码 -> 通行字'
-    return (t.translate(PM),len(PR.findall(t))) if rel in PB else (t,0)
+_j=json.load(open(S+'/work/pua_tab.json'));PB=set(_j['books']);PM={ord(k):v[0] for k,v in _j['map'].items()};PR=re.compile('['+''.join(map(chr,PM))+']')
+_PM_SUB=[];_PM_LOC={};_PM_WILD=set()
+if os.path.exists(S+'/work/pua_multi.json'):
+    _jm=json.load(open(S+'/work/pua_multi.json',encoding='utf8'))
+    _PM_WILD={int(c[2:],16) for c in _jm.get('wildcards',[])}
+    for _tb in _jm.get('tables',[])[1:]:
+        _mp={int(k[2:],16):v[0] for k,v in _tb['map'].items() if int(k[2:],16) not in _PM_WILD}
+        if _mp: _PM_SUB.append((set(_tb['books']),_mp,re.compile('['+''.join(map(chr,_mp))+']')))
+    for _k,_v in _jm.get('book_local',{}).items():
+        _bk,_cd=_k.rsplit('|',1);_cp=int(_cd[2:],16)
+        _bk=_bk.replace('/README.md','').removesuffix('.md')
+        if _cp not in _PM_WILD: _PM_LOC.setdefault(_bk,{})[_cp]=_v[0]
+def undo(rel,t,idx=None,path=None):
+    '主编码表 + 可选多码表/书内传播 私用区代码 -> 通行字'
+    nd=0
+    if rel in PB: nd+=len(PR.findall(t));t=t.translate(PM)
+    if idx is not None:
+        for _bs,_mp,_pr in _PM_SUB:
+            if idx in _bs: nd+=len(_pr.findall(t));t=t.translate(_mp);break
+    if path and path in _PM_LOC:
+        _lm=_PM_LOC[path];_lr=re.compile('['+''.join(map(chr,_lm))+']')
+        nd+=len(_lr.findall(t));t=t.translate(_lm)
+    return t,nd
 def one(rel):
     b=open(f'{R}/{rel}','rb').read(); t=dec(b)
     if '&' in t: t=html.unescape(t)
-    t,nd=undo(rel,t)
+    parts=rel[:-4].split('/')
+    base='殆知阁/'+'/'.join(safe(p) for p in parts)
+    t,nd=undo(rel,t,path=base)
     t=t.replace('\r\n','\n').replace('\r','\n').replace('\x00','')
     L=[l.strip(' \t　\ufeff\xa0') for l in t.split('\n')]; L=[l for l in L if l]
     lv=[level(l) for l in L]
@@ -53,10 +74,8 @@ def one(rel):
             else: bl.append((0,'- '+esc(l)))
         elif v: bl.append((v,'#'*v+' '+esc(l)))
         else: bl.append((0,esc(l)))
-    parts=rel[:-4].split('/')
     cjk=sum('\u3400'<=c<='\u9fff' or c>='\U00020000' for c in t)
     meta=dict(title=title,source='殆知阁古代文献 (garychowcmu/daizhigev20)',category='/'.join(parts[:-1]),script='简体',chars=cjk,source_path=rel,decoded=nd or '')
-    base='殆知阁/'+'/'.join(safe(p) for p in parts)
     fs=write(base,title,meta,bl)
     return dict(id=rel,title=title,cat='/'.join(parts[:-1]),chars=cjk,dec=nd,bad=t.count('\ufffd'),files=len(fs),path=fs[0] if len(fs)==1 else base+'/README.md',heads=sum(1 for v,c in zip(lv,toc) if v and not c))
 if __name__=='__main__':

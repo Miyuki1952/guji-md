@@ -1,6 +1,6 @@
 # 证本原字 -> 写入正文的字: 繁转简; 生僻异体换通行字; 但归一表里意义不同的字(nofold.json)照录
-import json,opencc,numpy as np
-_S='/tmp/claude-0/s/904275036739/scratchpad'
+import os,json,opencc,numpy as np
+_S=os.environ.get('GUJI_SCRATCH','/tmp/claude-0/s/904275036739/scratchpad')
 NOFOLD=set(json.load(open(_S+'/work/nofold.json')));KEEP={'閤','郤','乾'}
 _T=opencc.OpenCC('t2s');_F=np.load(_S+'/work/fold.npy')
 gb=lambda c:c.encode('gb2312','ignore')!=b''
