@@ -11,6 +11,9 @@ for l in open(S+'/KR-Gaiji/r/charlist.org.txt',encoding='utf8'):
         a,b=p[2].strip(),p[3].strip()
         if a: G[p[0]]=a
         elif b: G[p[0]]=b;GV[p[0]]=1
+if os.path.exists(S+'/work/kr_gaiji_extra.json'):
+    for _k,_v in json.load(open(S+'/work/kr_gaiji_extra.json',encoding='utf8')).items():
+        G.setdefault(_k,_v)
 CLS={};DBG=os.environ.get('DBG')
 import re
 cat={}   # id -> title,dyn,author,extent

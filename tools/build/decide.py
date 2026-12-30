@@ -47,6 +47,10 @@ CIX=collections.defaultdict(set);PN={'訁':'讠','言':'讠','糸':'纟','糹':'
 for ch,s in IDS.items():
     if len(s)==3 and s[0] in '⿰⿱⿺⿸' and len(ch)==1:
         a,b=PN.get(s[1],s[1]),PN.get(s[2],s[2]);CIX[a,T2S.convert(s[2])].add(ch);CIX[T2S.convert(s[1]),b].add(ch)
+SPLIT2=set()   # 罕见字拆字防护: (a,b) 可拼成非 GB2312 单字时, 不按衍重删去其一
+for ch,s in IDS.items():
+    if len(s)==3 and s[0] in '⿰⿱⿺⿸' and len(ch)==1 and not gb(ch):
+        SPLIT2.add((s[1],s[2]));SPLIT2.add((T2S.convert(s[1]),T2S.convert(s[2])))
 def compose(part,pre,post):
     'part 与相邻字拼回原字: 返回 (方向, 字)'
     for d,k in ((0,(pre,part)),(1,(part,post))):
@@ -134,8 +138,9 @@ def main():
                 elif y in E[x] or pr in NO: pass
                 else:
                     m=bm[i,x];dom=m[y]>=3 and m[y]>=.9*sum(m.values());s=sim(x,y)
+                    tx=T2S.convert(x);norm_bk=(0x4e00<=ord(x)<0xa000) and ((tx!=x and gb(tx)) or plaus(x,pre,post))
                     if dom and not(s>=.34 and len(pb[pr])>=3) and cy>=1 and (n2>=1 or ind>=2): r='乱码字'
-                    elif s<.34 and n2>=2 and cy>=2 and gb(y): r='乱码字'
+                    elif s<.34 and n2>=2 and cy>=2 and gb(y) and (not norm_bk or (kd=='多证异' and ind>=2 and n2>=5 and cy>=5)): r='乱码字'
             elif LEX.search(t) or pr in NO or {x,y}<=FN or {x,y}&(NUM|ETH) and not({x,y}&{'千','十','百','五','四','八','一','二','三','万'} and pr in AT and pr not in('八六',)): pass
             elif NUM>={x,y}: pass
             elif pr=='郄却' and (raw not in '却卻' or post[:1] in '克縠锜犨至芮缺诜鉴愔超正昙俭氏献家雍谷縠犫称隆虑曼州' or pre[-1:] in '晋胥栾姓刘'): pass
@@ -149,6 +154,7 @@ def main():
         elif k=='多字':
             if set(x)=={'防'} and len(y)==len(x) and n2>=2 and cy>=2: r='「防」乱码'
             elif WORD.get(x)==y and n2>=1 and cy>=1: r='繁简转换'
+            elif len(x)==len(y)>=2 and all(a==b or a+b in CONV for a,b in zip(x,y)) and n2>=2 and cy>=2: r='繁简转换'
         elif k=='补脱':
             if DG.match(y) or LEX.search(t) or '□' in y: pass
             elif any((a0+d_,ch) in DEL[i] for d_ in range(-6,7) for ch in y): INV.append((t,pre+'〔+'+y+'〕'+post))
@@ -158,7 +164,7 @@ def main():
         elif k=='删衍':
             if x=='岛' and pre.endswith('州') and n2>=1: r='繁简转换'
             elif x=='交' and pre.endswith('公') and post.startswith('车') and n2>=1: r='繁简转换'
-            elif kd=='多证异' and ind>=2 and n2>=3 and cy>=3 and (pre.endswith(x) or post.startswith(x)) and not LEX.search(t) and x not in '一二三' and (pre[-1:],post[:1]) not in NOX: r='衍重'
+            elif kd=='多证异' and ind>=2 and n2>=3 and cy>=3 and (pre.endswith(x) or post.startswith(x)) and not LEX.search(t) and x not in '一二三' and (pre[-1:],post[:1]) not in NOX and not (len(x)==1 and ((x,post[:1]) in SPLIT2 or (pre[-1:],x) in SPLIT2)): r='衍重'
         if r in('脱字','编码丢字') and len(y)==1 and raw and len(raw)==1:   # 叠字: 与邻字同一字者取邻字字形
             fo=lambda q:int(F[ord(q)]) if q else -1
             for q in(pre[-1:],post[:1]):
