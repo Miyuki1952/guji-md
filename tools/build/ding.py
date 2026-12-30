@@ -13,6 +13,12 @@ def one(i):
         k=bisect.bisect_right(na,z[0]);p0=z[0]+k;n=z[1]-z[0]
         o=np.frombuffer(z[2],np.uint32);w='' if z[9]=='∅' else z[9]
         if not (fa[p0:p0+n]==o).all() or len(fa[p0:p0+n])!=n: bad+=1;continue
+        if z[5]=='衍重' and n>=1:
+            # 句界/换行防护: 仅当相邻同文紧邻且中间不含标点、换行或标题符时才删衍重(防「主明目，目中寒风」类误删)
+            _sep=re.compile(r'[，。；：？！、,.!?;:\n\r#「」『』（）()【】《》—…]')
+            _adjL=(p0>=n and (fa[p0-n:p0]==o).all() and not _sep.search(t[int(pos[p0-1])+1:int(pos[p0])]))
+            _adjR=(p0+2*n<=len(fa) and (fa[p0+n:p0+2*n]==o).all() and not _sep.search(t[int(pos[p0+n-1])+1:int(pos[p0+n])]))
+            if not (_adjL or _adjR): bad+=1;continue
         rg=set(range(p0,p0+n)) if n else {p0-.5}
         if rg&used or (n and any(p0+j-.5 in used for j in range(1,n))) or (not n and p0-1 in used and p0 in used): bad+=1;continue
         if n and any(ispu(a[pos[q]]) for q in range(p0,p0+n)): bad+=1;continue

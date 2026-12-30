@@ -24,13 +24,13 @@ def judge(T,hs,ex):
         r=T.get(h,ex);nc+=bool(r)
         for m,w in r.items():
             f_=int(F[m]) if m<len(F) else 0
-            if f_ and f_ not in(0x3013,0x25a1): d[f_].update(w);RW[f_,m]+=len(w)
+            if f_ and f_ not in(0x3013,0x25a1,0x4e28): d[f_].update(w);RW[f_,m]+=len(w)
     return d,nc
 def cls(d,nc):
     if len(d)!=1: return None
     n=len(next(iter(d.values())));return ('2+' if n>=2 else '1')+('多式' if nc>=2 else '单式')
 def apply(z):
-    i,U,G=z;ex=set();fix=[];
+    i,U,G=z;ex=set();cand=[];fix=[];hi=collections.defaultdict(set)
     for (p,h),kind in((U,'码'),(G,'防')):
         for q,hh in zip(p.tolist(),h):
             if not hh.any(): continue
@@ -38,9 +38,17 @@ def apply(z):
             if not k or k not in OKC: continue
             m=next(iter(d))
             if kind=='防' and (m not in AX or m in NOF): continue
-            z_=wr(chr(max((n_,r_) for (f_,r_),n_ in RW.items() if f_==m)[1]));fix.append((q,ord(z_),kind,k,d[m]))
+            z_=wr(chr(max((n_,r_) for (f_,r_),n_ in RW.items() if f_==m)[1]));cand.append((q,ord(z_),kind,k,d[m]))
+    if not cand: return i,0,0,[]
+    x,hs,bs,a,f,p,c=pos_of(i)
+    for q,m,kind,k,w in cand:
+        if kind=='码' and k.startswith('2+'): hi[int(c[q])].add(m)
+    for q,m,kind,k,w in cand:
+        # 书内一致性防护: 若同书同 PUA 码已由多证稳定指向唯一字, 拦截冲突的单证孤补(1多式)
+        if kind=='码' and k=='1多式' and len(hi[int(c[q])])==1 and m not in hi[int(c[q])]: continue
+        fix.append((q,m,kind,k,w))
     if not fix: return i,0,0,[]
-    x,hs,bs,a,f,p,c=pos_of(i);H=heads(''.join(bs),p);hp=[h[0] for h in H];rows=[];nf=nd=0;a0=c.copy()
+    H=heads(''.join(bs),p);hp=[h[0] for h in H];rows=[];nf=nd=0;a0=c.copy()
     for q,m,kind,k,w in fix:
         a[p[q]]=m;nf+=kind=='防';nd+=kind=='码';j=bisect.bisect_right(hp,q)-1
         rows.append([x['path'],H[j][1] if j>=0 else '',sh(a0[max(0,q-6):q]),'防' if kind=='防' else f'U+{int(a0[q]):04X}',chr(m),sh(a0[q+1:q+7]),len(w),'、'.join(list(w.values())[:4])])
