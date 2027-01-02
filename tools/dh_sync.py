@@ -28,6 +28,7 @@ import sqlite3
 import sys
 import time
 import urllib.request
+import xml.etree.ElementTree as ET
 import zipfile
 
 R = pathlib.Path(__file__).resolve().parent.parent
@@ -43,9 +44,19 @@ URLS = {
     'cbdb_meta_fallback': 'https://huggingface.co/datasets/cbdb/cbdb-sqlite/resolve/main/latest.json',
     'cbdb_zip_fallback': 'https://huggingface.co/datasets/cbdb/cbdb-sqlite/resolve/main/latest.zip',
     'dila_time': 'https://raw.githubusercontent.com/DILA-edu/Authority-Databases/master/authority_time/SQL/authority_time_chinese.sql',
+    'dila_person': 'https://raw.githubusercontent.com/DILA-edu/Authority-Databases/master/authority_person/Buddhist_Studies_Person_Authority.xml',
+    'dila_place': 'https://raw.githubusercontent.com/DILA-edu/Authority-Databases/master/authority_place/Buddhist_Studies_Place_Authority.xml',
+    'dila_cat_base': 'https://raw.githubusercontent.com/DILA-edu/Authority-Databases/master/authority_catalog/json/',
+    'qieyun_gy': 'https://raw.githubusercontent.com/nk2028/tshet-uinh-data/main/%E9%9F%BB%E6%9B%B8/%E5%BB%A3%E9%9F%BB.csv',
+    'qieyun_pos': 'https://raw.githubusercontent.com/nk2028/tshet-uinh-data/main/%E5%8F%8D%E5%88%87%E9%9F%B3%E9%9F%BB%E5%9C%B0%E4%BD%8D/%E5%BB%A3%E9%9F%BB%E5%8F%8D%E5%88%87%E9%9F%B3%E9%9F%BB%E5%9C%B0%E4%BD%8D%E8%A1%A8.csv',
+    'tgaz_meta': 'https://huggingface.co/datasets/kltng/tgaz-sqlite/resolve/main/latest.json',
+    'tgaz_zip_fallback': 'https://huggingface.co/datasets/kltng/tgaz-sqlite/resolve/main/tgaz_20260325.zip',
+    'cedict': 'https://www.mdbg.net/chinese/export/cedict/cedict_1_0_ts_utf-8_mdbg.txt.gz',
     'ids': 'https://raw.githubusercontent.com/cjkvi/cjkvi-ids/master/ids.txt',
     'opencc_st': 'https://raw.githubusercontent.com/BYVoid/OpenCC/master/data/dictionary/STCharacters.txt',
 }
+
+DILA_CATALOG_CODES = ('T', 'X', 'J', 'B', 'ZW', 'A', 'K', 'L', 'P', 'U', 'C', 'D', 'F', 'G', 'I', 'M', 'N', 'S', 'Y')
 
 LOCAL_FALLBACKS = {
     'ids.txt': R / '精度提升专项' / 'aces' / 'ids.txt',
@@ -203,6 +214,67 @@ def fetch_sources(sources: set, force: bool = False):
         dest = RAW_DIR / 'authority_time_chinese.sql'
         download_file(URLS['dila_time'], dest, force=force, label='DILA authority_time_chinese.sql')
         manifest['dila_time'] = {'file': dest.name, 'size': dest.stat().st_size, 'fetched_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+
+    if 'dila_buddhist' in sources or 'dila' in sources:
+        dp_dest = RAW_DIR / 'Buddhist_Studies_Person_Authority.xml'
+        download_file(URLS['dila_person'], dp_dest, force=force, label='DILA Buddhist Person Authority XML')
+        dpl_dest = RAW_DIR / 'Buddhist_Studies_Place_Authority.xml'
+        download_file(URLS['dila_place'], dpl_dest, force=force, label='DILA Buddhist Place Authority XML')
+        cat_dir = RAW_DIR / 'dila_catalog'
+        cat_dir.mkdir(parents=True, exist_ok=True)
+        for code in DILA_CATALOG_CODES:
+            download_file(URLS['dila_cat_base'] + f'{code}.json', cat_dir / f'{code}.json', force=force, label=f'DILA Catalog {code}.json')
+        manifest['dila_buddhist'] = {
+            'person_size': dp_dest.stat().st_size,
+            'place_size': dpl_dest.stat().st_size,
+            'catalog_codes': list(DILA_CATALOG_CODES),
+            'fetched_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+        }
+
+    if 'qieyun' in sources:
+        gy_dest = RAW_DIR / 'guangyun.csv'
+        download_file(URLS['qieyun_gy'], gy_dest, force=force, label='nk2028 廣韻.csv (CC0)')
+        pos_dest = RAW_DIR / 'guangyun_pos.csv'
+        download_file(URLS['qieyun_pos'], pos_dest, force=force, label='nk2028 廣韻反切音韻地位表.csv (CC0)')
+        manifest['qieyun'] = {'size': gy_dest.stat().st_size, 'fetched_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+
+    if 'tgaz' in sources:
+        meta_path = RAW_DIR / 'tgaz_latest.json'
+        zip_url = URLS['tgaz_zip_fallback']
+        tgaz_rel = 'tgaz_20260325.zip'
+        expected_sha = ''
+        try:
+            download_file(URLS['tgaz_meta'], meta_path, force=force, label='CHGIS TGAZ latest.json')
+            tmeta = json.loads(meta_path.read_text(encoding='utf-8'))
+            zip_name = tmeta.get('zip_filename') or tmeta.get('filename') or ''
+            if tmeta.get('huggingface_url'):
+                zip_url = tmeta['huggingface_url']
+            elif zip_name:
+                zip_url = f'https://huggingface.co/datasets/kltng/tgaz-sqlite/resolve/main/{zip_name}'
+            tgaz_rel = tmeta.get('db_filename') or zip_name or tgaz_rel
+            expected_sha = tmeta.get('db_sha256') or tmeta.get('sha256') or ''
+        except Exception as e:
+            print(f'[WARN] TGAZ latest.json 获取失败 ({e})，回退默认链接')
+        zip_dest = RAW_DIR / 'tgaz_latest.zip'
+        download_file(zip_url, zip_dest, force=force, label=f'CHGIS TGAZ ({tgaz_rel})')
+        db_dest = RAW_DIR / 'tgaz.db'
+        if force or not db_dest.exists():
+            print(f'[EXTRACT] 正在解压 {zip_dest.name} -> {db_dest.name} ...', flush=True)
+            with zipfile.ZipFile(zip_dest, 'r') as zf:
+                db_members = [n for n in zf.namelist() if n.lower().endswith(('.db', '.sqlite', '.sqlite3'))]
+                if not db_members:
+                    raise RuntimeError(f'TGAZ 压缩包内未找到 SQLite 文件: {zf.namelist()}')
+                tmp_db = db_dest.with_suffix('.part')
+                with zf.open(db_members[0]) as src_f, open(tmp_db, 'wb') as dst_f:
+                    shutil.copyfileobj(src_f, dst_f, length=1024 * 1024)
+                tmp_db.replace(db_dest)
+            print(f'[OK] TGAZ SQLite 已就绪 ({db_dest.stat().st_size / (1024 * 1024):.1f} MB)')
+        manifest['tgaz'] = {'release': tgaz_rel, 'sha256': expected_sha, 'fetched_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+
+    if 'cedict' in sources:
+        ce_dest = RAW_DIR / 'cedict_ts.u8.gz'
+        download_file(URLS['cedict'], ce_dest, force=force, label='CC-CEDICT (CC BY-SA 4.0)')
+        manifest['cedict'] = {'size': ce_dest.stat().st_size, 'fetched_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
 
     if 'cbdb' in sources:
         meta_path = RAW_DIR / 'cbdb_latest.json'
@@ -1261,6 +1333,29 @@ def compile_cbdb_and_dh_db(t2s, reigns: list, build_dist: bool = False):
 
         print(f'[DIST OK] {link_csv.name}={link_csv.stat().st_size/1024:.0f} KB | {gaz_csv.name}={gaz_csv.stat().st_size/1024:.0f} KB')
 
+    # 写入 CBDB 官职代码表（含 Charles Hucker 权威英译）与科举入仕表 ENTRY_DATA
+    office_codes_rows = []
+    for oid, c_dy, o_chn, o_pin, o_alt, o_trans in src.execute(
+        'SELECT c_office_id, c_dy, c_office_chn, c_office_pinyin, c_office_chn_alt, c_office_trans FROM OFFICE_CODES WHERE c_office_id > 0'
+    ):
+        o_chn = (o_chn or '').strip()
+        if not o_chn or o_chn == '未詳':
+            continue
+        dy_chn = dy_map.get(c_dy, ('', None, None))[0]
+        office_codes_rows.append((oid, dy_chn, o_chn, t2s(o_chn), (o_pin or '').strip(), (o_alt or '').strip(), (o_trans or '').strip()))
+
+    entry_code_map = {r[0]: ((r[1] or '').strip(), (r[2] or '').strip()) for r in src.execute('SELECT c_entry_code, c_entry_desc_chn, c_entry_desc FROM ENTRY_CODES')}
+    entries_rows = []
+    for pid, ecode, eyr, rank_s in src.execute(
+        'SELECT c_personid, c_entry_code, c_year, c_exam_rank FROM ENTRY_DATA WHERE c_personid > 0 AND c_entry_code > 0'
+    ):
+        if pid not in persons:
+            continue
+        ec_chn, ec_eng = entry_code_map.get(ecode, ('', ''))
+        if not ec_chn or ec_chn in ('未知', '[Missing Data]'):
+            continue
+        entries_rows.append((pid, ec_chn, t2s(ec_chn), eyr if eyr and eyr != 0 else None, (str(rank_s) if rank_s else '').strip()))
+
     # ========================================================================
     # C. 编译本地高速综合 SQLite 数据库 (.guji_cache/dh.db)
     # ========================================================================
@@ -1308,6 +1403,22 @@ def compile_cbdb_and_dh_db(t2s, reigns: list, build_dist: bool = False):
             first_year INTEGER,
             last_year INTEGER,
             dynasty TEXT
+        );
+        CREATE TABLE office_codes (
+            office_id INTEGER PRIMARY KEY,
+            dynasty TEXT,
+            office_trad TEXT,
+            office_simp TEXT,
+            pinyin TEXT,
+            alt_names TEXT,
+            trans_eng TEXT
+        );
+        CREATE TABLE entries (
+            person_id INTEGER,
+            entry_chn TEXT,
+            entry_simp TEXT,
+            year INTEGER,
+            exam_rank TEXT
         );
         CREATE TABLE person_texts (
             person_id INTEGER,
@@ -1385,6 +1496,8 @@ def compile_cbdb_and_dh_db(t2s, reigns: list, build_dist: bool = False):
     )
     dst.executemany('INSERT INTO altnames VALUES (?,?,?,?)', altnames_rows)
     dst.executemany('INSERT INTO offices VALUES (?,?,?,?,?,?)', offices_rows)
+    dst.executemany('INSERT INTO office_codes VALUES (?,?,?,?,?,?,?)', office_codes_rows)
+    dst.executemany('INSERT INTO entries VALUES (?,?,?,?,?)', entries_rows)
     dst.executemany('INSERT INTO person_texts VALUES (?,?,?,?,?,?)', person_texts_rows)
 
     # 写入亲属与社会关系
@@ -1450,6 +1563,10 @@ def compile_cbdb_and_dh_db(t2s, reigns: list, build_dist: bool = False):
         CREATE INDEX idx_altnames_simp ON altnames(alt_simp);
         CREATE INDEX idx_altnames_trad ON altnames(alt_trad);
         CREATE INDEX idx_offices_pid ON offices(person_id);
+        CREATE INDEX idx_offices_simp ON offices(office_simp);
+        CREATE INDEX idx_office_codes_simp ON office_codes(office_simp);
+        CREATE INDEX idx_office_codes_trad ON office_codes(office_trad);
+        CREATE INDEX idx_entries_pid ON entries(person_id);
         CREATE INDEX idx_person_texts_pid ON person_texts(person_id);
         CREATE INDEX idx_kinship_pid ON kinship(person_id);
         CREATE INDEX idx_assoc_pid ON assoc(person_id);
@@ -1469,6 +1586,8 @@ def compile_cbdb_and_dh_db(t2s, reigns: list, build_dist: bool = False):
         'persons_count': str(len(persons)),
         'altnames_count': str(len(altnames_rows)),
         'offices_count': str(len(offices_rows)),
+        'office_codes_count': str(len(office_codes_rows)),
+        'entries_count': str(len(entries_rows)),
         'person_texts_count': str(len(person_texts_rows)),
         'kinship_count': str(kin_cnt),
         'assoc_count': str(assoc_cnt),
@@ -1493,26 +1612,753 @@ def compile_cbdb_and_dh_db(t2s, reigns: list, build_dist: bool = False):
 
     tmp_dh.replace(DH_DB)
     mb = DH_DB.stat().st_size / (1024 * 1024)
-    print(f'[DB OK] {DH_DB} ({mb:.1f} MB) | persons={len(persons):,} | altnames={len(altnames_rows):,} | places={len(addr_info):,} | kin={kin_cnt:,} | assoc={assoc_cnt:,} | {time.time()-t0:.1f}s')
+    print(f'[DB OK] {DH_DB} ({mb:.1f} MB) | persons={len(persons):,} | offices={len(office_codes_rows):,} | entries={len(entries_rows):,} | places={len(addr_info):,} | kin={kin_cnt:,} | assoc={assoc_cnt:,} | {time.time()-t0:.1f}s')
+
+
+# ============================================================================
+# 4. 本土公版典籍权威结构化解析（《说文解字》 + 《四库全书总目提要》）
+# ============================================================================
+
+def compile_shuowen_and_siku(t2s, build_dist: bool = False):
+    t0 = time.time()
+    # 4A. 《说文解字》（东汉·许慎，公版）
+    sw_dir = R / '殆知阁' / '儒藏' / '小学' / '说文解字'
+    sw_rows = []
+    if sw_dir.exists():
+        sw_re1 = re.compile(r'^编号:(\d+)\s+(\S+部)\s+(\S+)\s+(\S+)\s+(.+?)\s{2,}(\S+切.*)$')
+        sw_re2 = re.compile(r'^编号:(\d+)\s+(\S+部)\s+(\S+)\s+(\S+)\s+(.+)$')
+        for p in sorted(sw_dir.glob('*.md')):
+            if p.name.lower() == 'readme.md':
+                continue
+            for line in p.read_text(encoding='utf-8', errors='replace').splitlines():
+                if not line.startswith('编号:'):
+                    continue
+                m = sw_re1.match(line)
+                if m:
+                    sid, rad, ch, py, gloss, fq = m.groups()
+                else:
+                    m2 = sw_re2.match(line)
+                    if not m2:
+                        continue
+                    sid, rad, ch, py, gloss = m2.groups()
+                    fq = ''
+                if len(ch) == 1:
+                    sw_rows.append((ch, t2s(ch), sid, rad, py, fq.strip(), gloss.replace('\t', ' ').strip()))
+
+    if build_dist and sw_rows:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        out_sw = DATA_DIR / 'shuowen.tsv.gz'
+        with gzip.open(out_sw, 'wt', encoding='utf-8', compresslevel=9, newline='') as f:
+            f.write('char\tchar_simp\tid\tradical\tpinyin\tfanqie\tgloss\n')
+            for r in sw_rows:
+                f.write('\t'.join(r) + '\n')
+        print(f'[SHUOWEN OK] entries={len(sw_rows):,} -> {out_sw.name} ({out_sw.stat().st_size/1024:.0f} KB)')
+
+    # 4B. 《四库全书总目提要》（清·纪昀，公版）并交叉关联馆藏目录
+    sk_dir = R / '殆知阁' / '史藏' / '目录' / '四库全书总目提要'
+    sk_rows = []
+    if sk_dir.exists():
+        dzg_by_norm = {}
+        for r in csv.DictReader(open(CAT_DIR / '殆知阁.csv', encoding='utf-8-sig', newline='')):
+            tn = _norm_title(r['书名'], t2s)
+            if tn and tn not in dzg_by_norm:
+                dzg_by_norm[tn] = (r['路径'], r.get('Kanripo主对应', ''))
+        kr_by_norm = {}
+        for r in csv.DictReader(open(CAT_DIR / 'Kanripo.csv', encoding='utf-8-sig', newline='')):
+            tn = _norm_title(r['书名'], t2s)
+            if tn and tn not in kr_by_norm:
+                kr_by_norm[tn] = r['编号']
+
+        cur_cat = ''
+        cur_title = None
+        cur_vol = ''
+        cur_buf = []
+        cat_re = re.compile(r'^○([\u4e00-\u9fff]{2,12}?)(?:类[一二三四五六七八九十]+|总叙|存目)')
+        title_re = re.compile(r'^△《([^》]+)》([^\n]*)')
+
+        def flush_sk():
+            if not cur_title:
+                return
+            abstract = ' '.join(cur_buf).replace('\t', ' ').replace('\r', '').strip()
+            if not abstract:
+                return
+            tn = _norm_title(cur_title, t2s)
+            dp, kr = dzg_by_norm.get(tn, ('', ''))
+            if not kr:
+                kr = kr_by_norm.get(tn, '')
+            sk_rows.append((cur_cat, cur_title, tn, cur_vol.replace('\t', ' '), dp, kr, abstract))
+
+        for p in sorted(sk_dir.glob('*.md')):
+            if p.name.lower() == 'readme.md':
+                continue
+            for line in p.read_text(encoding='utf-8', errors='replace').splitlines():
+                s = line.strip()
+                if not s or s.startswith('---') or s.startswith('#'):
+                    continue
+                mc = cat_re.match(s)
+                if mc:
+                    flush_sk()
+                    cur_title = None
+                    cur_buf = []
+                    cur_cat = mc.group(1)
+                    continue
+                mt = title_re.match(s)
+                if mt:
+                    flush_sk()
+                    cur_title = mt.group(1).strip()
+                    cur_vol = mt.group(2).strip()
+                    cur_buf = []
+                    continue
+                if cur_title:
+                    cur_buf.append(s)
+        flush_sk()
+
+    linked_sk = sum(1 for r in sk_rows if r[4] or r[5])
+    if build_dist and sk_rows:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        out_sk = DATA_DIR / 'siku_tiyao.tsv.gz'
+        with gzip.open(out_sk, 'wt', encoding='utf-8', compresslevel=9, newline='') as f:
+            f.write('cat\ttitle\ttitle_norm\tvols\tdzg_path\tkr_id\tabstract\n')
+            for r in sk_rows:
+                f.write('\t'.join(r) + '\n')
+        print(f'[SIKU OK] entries={len(sk_rows):,} | linked_to_corpus={linked_sk:,} -> {out_sk.name} ({out_sk.stat().st_size/(1024*1024):.2f} MB) | {time.time()-t0:.1f}s')
+
+    return sw_rows, sk_rows
+
+
+# ============================================================================
+# 5. nk2028《大宋重修广韵》（CC0-1.0）编译
+# ============================================================================
+
+def compile_guangyun(t2s, build_dist: bool = False):
+    t0 = time.time()
+    gy_csv = RAW_DIR / 'guangyun.csv'
+    if not gy_csv.exists():
+        print('[SKIP] 未找到 guangyun.csv，跳过《广韵》编译')
+        return []
+    rows = []
+    # 清理字头校记括号如 ［嬹］ / 汦〈泜〉 -> 提取规范正字
+    with open(gy_csv, encoding='utf-8-sig', newline='') as f:
+        for r in csv.DictReader(f):
+            raw_ch = (r.get('字頭') or '').strip()
+            if not raw_ch:
+                continue
+            m_cor = re.search(r'〈(.)〉', raw_ch)
+            if m_cor:
+                ch = m_cor.group(1)
+            else:
+                ch = re.sub(r'[［］｛｝（）\(\)〈〉\s]', '', raw_ch)
+            if len(ch) != 1:
+                continue
+            xy = (r.get('小韻號') or '').strip()
+            ym = (r.get('韻目原貌') or '').strip()
+            pos = (r.get('音韻地位') or '').strip()
+            fq = re.sub(r'[［］｛｝｟｠〈〉〖〗〘〙]', '', (r.get('反切') or '').strip())
+            gloss = (r.get('釋義') or '').replace('\t', ' ').replace('\n', ' ').strip()
+            rows.append((ch, t2s(ch), xy, ym, pos, fq, gloss))
+
+    if build_dist and rows:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        out_gy = DATA_DIR / 'guangyun.tsv.gz'
+        with gzip.open(out_gy, 'wt', encoding='utf-8', compresslevel=9, newline='') as f:
+            f.write('char\tchar_simp\txiaoyun\tyunmu\tpos\tfanqie\tgloss\n')
+            for r in rows:
+                f.write('\t'.join(r) + '\n')
+        print(f'[GUANGYUN OK] entries={len(rows):,} -> {out_gy.name} ({out_gy.stat().st_size/1024:.0f} KB) | {time.time()-t0:.1f}s')
+    return rows
+
+
+# ============================================================================
+# 6. Phase 2 扩展集成写入 .guji_cache/dh.db
+#    (DILA 佛学人物/地名/经录 + CHGIS TGAZ 8.2万历史地名 + CC-CEDICT 12.4万词条)
+# ============================================================================
+
+def _extract_dila_year(text: str):
+    if not text:
+        return None
+    m = re.search(r'([+-])(\d{4})', text)
+    if not m:
+        return None
+    yr = int(m.group(2))
+    if yr == 0:
+        return None
+    return -yr if m.group(1) == '-' else yr
+
+
+def _strip_ns(tag: str) -> str:
+    return tag.rsplit('}', 1)[-1] if '}' in tag else tag
+
+
+def _parse_dila_persons(xml_path: pathlib.Path, t2s):
+    persons = []
+    alts = []
+    if not xml_path.exists():
+        return persons, alts
+    print(f'[DILA] 流式解析 {xml_path.name} ...', flush=True)
+    xml_id_key = '{http://www.w3.org/XML/1998/namespace}id'
+    xml_lang_key = '{http://www.w3.org/XML/1998/namespace}lang'
+
+    for event, elem in ET.iterparse(str(xml_path), events=('end',)):
+        if _strip_ns(elem.tag) != 'person':
+            continue
+        did = elem.attrib.get(xml_id_key, '').strip()
+        if not did:
+            elem.clear()
+            continue
+        primary_name = ''
+        alt_list = []
+        dynasty = ''
+        origin = ''
+        is_monk = 0
+        concise = ''
+        works = []
+        by_yr = None
+        dy_yr = None
+
+        for child in elem:
+            ctag = _strip_ns(child.tag)
+            if ctag == 'persName':
+                nm = ''.join(child.itertext()).strip()
+                if not nm:
+                    continue
+                lang = child.attrib.get(xml_lang_key, '')
+                ptype = child.attrib.get('type', '')
+                if not ptype and (not primary_name or lang.startswith('zho')):
+                    if primary_name and primary_name != nm:
+                        alt_list.append((primary_name, ''))
+                    primary_name = nm
+                else:
+                    alt_list.append((nm, lang))
+            elif ctag == 'birth':
+                by_yr = _extract_dila_year(''.join(child.itertext()))
+            elif ctag == 'death':
+                dy_yr = _extract_dila_year(''.join(child.itertext()))
+            elif ctag == 'note':
+                ntype = child.attrib.get('type', '')
+                txt = re.sub(r'\s+', ' ', ''.join(child.itertext())).strip()
+                if ntype == 'dynasty' and not dynasty:
+                    dynasty = txt[:40]
+                elif ntype == 'placeOfOrigin' and not origin:
+                    # 去掉末尾 PL0000... 引用码
+                    origin = re.sub(r'\s*PL\d+\s*', '', txt).strip()[:60]
+                elif ntype == 'monk' and txt == '是':
+                    is_monk = 1
+                elif ntype == 'concise' and not concise:
+                    concise = txt[:800]
+                elif ntype == 'worksInTripitaka' and txt:
+                    works.append(txt[:500])
+
+        if primary_name:
+            name_simp = t2s(primary_name)
+            seen_alt = set()
+            alt_str_items = []
+            for anm, alang in alt_list:
+                if anm == primary_name or anm in seen_alt:
+                    continue
+                seen_alt.add(anm)
+                alts.append((did, anm, t2s(anm), alang))
+                if len(alt_str_items) < 10:
+                    alt_str_items.append(anm)
+            persons.append((
+                did, primary_name, name_simp, dynasty, by_yr, dy_yr,
+                origin, is_monk, concise, '；'.join(works)[:600], '；'.join(alt_str_items)
+            ))
+        elem.clear()
+    return persons, alts
+
+
+def _parse_dila_places(xml_path: pathlib.Path, t2s):
+    places = []
+    alts = []
+    if not xml_path.exists():
+        return places, alts
+    print(f'[DILA] 流式解析 {xml_path.name} ...', flush=True)
+    xml_id_key = '{http://www.w3.org/XML/1998/namespace}id'
+    xml_lang_key = '{http://www.w3.org/XML/1998/namespace}lang'
+
+    for event, elem in ET.iterparse(str(xml_path), events=('end',)):
+        if _strip_ns(elem.tag) != 'place':
+            continue
+        plid = elem.attrib.get(xml_id_key, '').strip()
+        if not plid:
+            elem.clear()
+            continue
+        primary = ''
+        alt_list = []
+        district = ''
+        category = ''
+        note = ''
+        lon, lat = None, None
+
+        for child in elem:
+            ctag = _strip_ns(child.tag)
+            if ctag == 'placeName':
+                nm = ''.join(child.itertext()).strip()
+                if not nm:
+                    continue
+                lang = child.attrib.get(xml_lang_key, '')
+                ptype = child.attrib.get('type', '')
+                if not ptype and (not primary or lang.startswith('zho')):
+                    if primary and primary != nm:
+                        alt_list.append(primary)
+                    primary = nm
+                else:
+                    alt_list.append(nm)
+            elif ctag == 'location':
+                for sub in child:
+                    if _strip_ns(sub.tag) == 'geo' and sub.text:
+                        parts = sub.text.strip().split()
+                        if len(parts) >= 2:
+                            try:
+                                lon, lat = float(parts[0]), float(parts[1])
+                            except ValueError:
+                                pass
+            elif ctag == 'district':
+                district = re.sub(r'\s+', ' ', ''.join(child.itertext())).strip()[:120]
+            elif ctag == 'note':
+                ntype = child.attrib.get('type', '')
+                txt = re.sub(r'\s+', ' ', ''.join(child.itertext())).strip()
+                if ntype == 'category':
+                    category = txt[:60]
+                elif not ntype and not note:
+                    note = txt[:600]
+
+        if primary:
+            seen_a = set()
+            clean_alts = []
+            for anm in alt_list:
+                if anm == primary or anm in seen_a:
+                    continue
+                seen_a.add(anm)
+                alts.append((plid, anm, t2s(anm)))
+                if len(clean_alts) < 10:
+                    clean_alts.append(anm)
+            places.append((plid, primary, t2s(primary), category, district, lon, lat, '；'.join(clean_alts), note))
+        elem.clear()
+    return places, alts
+
+
+def compile_phase2_into_dh_db(t2s, sources: set, build_dist: bool = False):
+    if not DH_DB.exists():
+        print(f'[WARN] 未找到 {DH_DB}，跳过 dh.db Phase 2 扩展写入')
+        return
+    t0 = time.time()
+    conn = sqlite3.connect(str(DH_DB))
+    conn.execute('PRAGMA synchronous = OFF')
+    conn.execute('PRAGMA journal_mode = OFF')
+    conn.execute('PRAGMA temp_store = MEMORY')
+    meta_updates = {}
+
+    # ------------------------------------------------------------------
+    # 6A. DILA 佛学人物 + 佛学地名 + 19部佛藏经录 + 佛典书目关联.csv
+    # ------------------------------------------------------------------
+    if 'dila' in sources or 'dila_buddhist' in sources:
+        dp_xml = RAW_DIR / 'Buddhist_Studies_Person_Authority.xml'
+        dpl_xml = RAW_DIR / 'Buddhist_Studies_Place_Authority.xml'
+        dila_persons, dila_p_alts = _parse_dila_persons(dp_xml, t2s)
+        dila_places, dila_pl_alts = _parse_dila_places(dpl_xml, t2s)
+
+        conn.executescript('''
+            DROP TABLE IF EXISTS dila_persons;
+            DROP TABLE IF EXISTS dila_person_alts;
+            DROP TABLE IF EXISTS dila_places;
+            DROP TABLE IF EXISTS dila_place_alts;
+            DROP TABLE IF EXISTS dila_catalog;
+            DROP TABLE IF EXISTS buddhist_links;
+
+            CREATE TABLE dila_persons (
+                dila_id TEXT PRIMARY KEY,
+                name_trad TEXT,
+                name_simp TEXT,
+                dynasty TEXT,
+                birth_year INTEGER,
+                death_year INTEGER,
+                origin TEXT,
+                is_monk INTEGER,
+                concise TEXT,
+                works TEXT,
+                altnames TEXT
+            );
+            CREATE TABLE dila_person_alts (
+                dila_id TEXT,
+                alt_trad TEXT,
+                alt_simp TEXT,
+                lang TEXT
+            );
+            CREATE TABLE dila_places (
+                place_id TEXT PRIMARY KEY,
+                name_trad TEXT,
+                name_simp TEXT,
+                category TEXT,
+                district TEXT,
+                lon REAL,
+                lat REAL,
+                alt_names TEXT,
+                note TEXT
+            );
+            CREATE TABLE dila_place_alts (
+                place_id TEXT,
+                alt_trad TEXT,
+                alt_simp TEXT
+            );
+            CREATE TABLE dila_catalog (
+                canon_id TEXT PRIMARY KEY,
+                authority_id TEXT,
+                title_trad TEXT,
+                title_simp TEXT,
+                title_norm TEXT,
+                dynasty TEXT,
+                time_from INTEGER,
+                time_to INTEGER,
+                byline TEXT,
+                category TEXT,
+                contributor_names TEXT,
+                contributor_ids TEXT
+            );
+            CREATE TABLE buddhist_links (
+                dzg_path TEXT,
+                kr_id TEXT,
+                title TEXT,
+                canon_id TEXT,
+                dynasty TEXT,
+                byline TEXT,
+                dila_person_id TEXT,
+                dila_person_name TEXT,
+                match_reason TEXT,
+                tier TEXT
+            );
+        ''')
+
+        conn.executemany('INSERT OR REPLACE INTO dila_persons VALUES (?,?,?,?,?,?,?,?,?,?,?)', dila_persons)
+        conn.executemany('INSERT INTO dila_person_alts VALUES (?,?,?,?)', dila_p_alts)
+        conn.executemany('INSERT OR REPLACE INTO dila_places VALUES (?,?,?,?,?,?,?,?,?)', dila_places)
+        conn.executemany('INSERT INTO dila_place_alts VALUES (?,?,?)', dila_pl_alts)
+
+        # 解析 DILA 19 部佛藏经录 JSON
+        dila_p_by_id = {p[0]: p for p in dila_persons}
+        dila_p_by_simp = collections.defaultdict(list)
+        for p in dila_persons:
+            dila_p_by_simp[p[2]].append(p[0])
+        for did, _, asimp, _ in dila_p_alts:
+            if 2 <= len(asimp) <= 6:
+                dila_p_by_simp[asimp].append(did)
+
+        cat_dir = RAW_DIR / 'dila_catalog'
+        cat_rows = []
+        cat_by_norm = collections.defaultdict(list)
+        if cat_dir.exists():
+            for jf in sorted(cat_dir.glob('*.json')):
+                try:
+                    data = json.loads(jf.read_text(encoding='utf-8'))
+                except Exception:
+                    continue
+                for cid, rec in data.items():
+                    if not isinstance(rec, dict):
+                        continue
+                    title = (rec.get('title') or '').strip()
+                    if not title:
+                        continue
+                    tsimp = t2s(title)
+                    tnorm = _norm_title(title, t2s)
+                    dy = (rec.get('dynasty') or '').strip()
+                    tf = rec.get('time_from')
+                    tt = rec.get('time_to')
+                    byline = (rec.get('byline') or '').strip()
+                    cat_s = (rec.get('category') or '').strip()
+                    aid = (rec.get('authorityID') or '').strip()
+                    contribs = rec.get('contributors') or []
+                    c_names = [c.get('name', '').strip() for c in contribs if isinstance(c, dict) and c.get('name')]
+                    c_ids = [c.get('id', '').strip() for c in contribs if isinstance(c, dict) and c.get('id')]
+                    row = (cid, aid, title, tsimp, tnorm, dy, tf if isinstance(tf, int) else None,
+                           tt if isinstance(tt, int) else None, byline, cat_s, '；'.join(c_names), '；'.join(c_ids))
+                    cat_rows.append(row)
+                    if tnorm:
+                        cat_by_norm[tnorm].append(row)
+                        # 佛经常见“佛说XXX”与“XXX”互省，建立辅助键
+                        if tnorm.startswith('佛说') and len(tnorm) >= 5:
+                            cat_by_norm[tnorm[2:]].append(row)
+
+        conn.executemany('INSERT OR REPLACE INTO dila_catalog VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', cat_rows)
+
+        # 高精度关联 殆知阁/佛藏 + Kanripo KR6 -> DILA 经录 & 佛学人物规范库
+        tier_map = {r['路径']: r['等级'] for r in csv.DictReader(open(CAT_DIR / '质量分级清单.csv', encoding='utf-8-sig', newline=''))} if (CAT_DIR / '质量分级清单.csv').exists() else {}
+        kr_rows = list(csv.DictReader(open(CAT_DIR / 'Kanripo.csv', encoding='utf-8-sig', newline='')))
+        kr_by_id = {r['编号']: r for r in kr_rows}
+        dzg_rows = list(csv.DictReader(open(CAT_DIR / '殆知阁.csv', encoding='utf-8-sig', newline='')))
+
+        def pick_dila_match(title_str, dy_str, auth_str):
+            # 去掉末尾 -朝代-作者 后缀再匹配经名
+            clean_t = re.sub(r'-[^-]{1,4}-[^-]{2,8}$', '', title_str).strip()
+            tn = _norm_title(clean_t, t2s)
+            auth_cands = _clean_author_candidates(auth_str, t2s)
+            auth_simps = {t2s(a) for a in auth_cands}
+
+            # 1. 经名 + 译撰者双证命中 DILA Catalog（最高置信度）
+            cands = cat_by_norm.get(tn, [])
+            if not cands and tn.startswith('佛说') and len(tn) >= 5:
+                cands = cat_by_norm.get(tn[2:], [])
+            if cands:
+                # 优先 T(大正藏) > X(续藏) > J(嘉兴藏)
+                canon_rank = {'T': 0, 'X': 1, 'J': 2, 'B': 3, 'A': 4}
+                def c_sort_key(c):
+                    has_id = 1 if c[11] else 0
+                    auth_hit = 1 if (auth_simps and any(a in t2s(c[10]) or a in t2s(c[8]) for a in auth_simps)) else 0
+                    dy_hit = 1 if (dy_str and t2s(dy_str)[:1] in t2s(c[5])) else 0
+                    return (auth_hit, dy_hit, has_id, -canon_rank.get(c[0][:1], 9))
+                cands_sorted = sorted(cands, key=c_sort_key, reverse=True)
+                best = cands_sorted[0]
+                auth_hit = bool(auth_simps and any(a in t2s(best[10]) or a in t2s(best[8]) for a in auth_simps))
+                if auth_hit:
+                    pid = best[11].split('；')[0] if best[11] else ''
+                    pname = dila_p_by_id[pid][1] if pid in dila_p_by_id else (best[10].split('；')[0] if best[10] else '')
+                    return best[0], best[5] or dy_str, best[8], pid, pname, 'dila_cat_title_author'
+                # 若经名长度 >= 4 且 DILA 经录中贡献者一致，高置信直接关联
+                if len(tn) >= 4:
+                    unique_pids = {c[11].split('；')[0] for c in cands if c[11]}
+                    if len(unique_pids) == 1:
+                        pid = next(iter(unique_pids))
+                        pname = dila_p_by_id[pid][1] if pid in dila_p_by_id else (best[10].split('；')[0] if best[10] else '')
+                        return best[0], best[5] or dy_str, best[8], pid, pname, 'dila_cat_title_unique'
+                    elif not auth_simps and len(cands) == 1 and best[11]:
+                        pid = best[11].split('；')[0]
+                        pname = dila_p_by_id[pid][1] if pid in dila_p_by_id else best[10].split('；')[0]
+                        return best[0], best[5] or dy_str, best[8], pid, pname, 'dila_cat_title_unique'
+
+            # 2. 按作者名 + 朝代精准匹配 DILA Person Authority（仅限佛典）
+            for a in auth_cands:
+                asimp = t2s(a)
+                pids = list(dict.fromkeys(dila_p_by_simp.get(asimp, [])))
+                if not pids:
+                    continue
+                if len(pids) == 1:
+                    p = dila_p_by_id[pids[0]]
+                    if not dy_str or not p[3] or t2s(dy_str)[:1] in t2s(p[3]) or t2s(p[3])[:1] in t2s(dy_str):
+                        return '', p[3] or dy_str, auth_str, p[0], p[1], 'dila_person_unique'
+                elif dy_str:
+                    dy_hits = [pid for pid in pids if dila_p_by_id[pid][3] and (t2s(dy_str)[:1] in t2s(dila_p_by_id[pid][3]) or t2s(dila_p_by_id[pid][3])[:1] in t2s(dy_str))]
+                    if len(dy_hits) == 1:
+                        p = dila_p_by_id[dy_hits[0]]
+                        return '', p[3], auth_str, p[0], p[1], 'dila_person_dy_unique'
+            return None
+
+        bud_links = []
+        seen_kr_bud = set()
+        for r in dzg_rows:
+            if not r['分类'].startswith('佛藏'):
+                continue
+            dp = r['路径']
+            kr_id = r.get('Kanripo主对应', '').strip()
+            title = r['书名']
+            tier = tier_map.get(dp, '-')
+            dy, au = '', ''
+            if kr_id and kr_id in kr_by_id:
+                dy = kr_by_id[kr_id]['朝代'].strip()
+                au = kr_by_id[kr_id]['作者'].strip()
+                seen_kr_bud.add(kr_id)
+            else:
+                m = re.search(r'-([^-]{1,4})-([^-]{2,8})$', title)
+                if m:
+                    dy, au = m.group(1), m.group(2)
+            res = pick_dila_match(title, dy, au)
+            if res:
+                cid, mdy, byline, dpid, dpname, reason = res
+                bud_links.append((dp, kr_id, title, cid, mdy, byline, dpid, dpname, reason, tier))
+
+        for kr in kr_rows:
+            if not kr['编号'].startswith('KR6') or kr['编号'] in seen_kr_bud:
+                continue
+            res = pick_dila_match(kr['书名'], kr['朝代'].strip(), kr['作者'].strip())
+            if res:
+                cid, mdy, byline, dpid, dpname, reason = res
+                bud_links.append(('', kr['编号'], kr['书名'], cid, mdy, byline, dpid, dpname, reason, '-'))
+
+        conn.executemany('INSERT INTO buddhist_links VALUES (?,?,?,?,?,?,?,?,?,?)', bud_links)
+        conn.executescript('''
+            CREATE INDEX idx_dila_p_simp ON dila_persons(name_simp);
+            CREATE INDEX idx_dila_p_trad ON dila_persons(name_trad);
+            CREATE INDEX idx_dila_pa_did ON dila_person_alts(dila_id);
+            CREATE INDEX idx_dila_pa_simp ON dila_person_alts(alt_simp);
+            CREATE INDEX idx_dila_pl_simp ON dila_places(name_simp);
+            CREATE INDEX idx_dila_pl_trad ON dila_places(name_trad);
+            CREATE INDEX idx_dila_pla_pid ON dila_place_alts(place_id);
+            CREATE INDEX idx_dila_pla_simp ON dila_place_alts(alt_simp);
+            CREATE INDEX idx_dila_cat_norm ON dila_catalog(title_norm);
+            CREATE INDEX idx_bud_links_dpid ON buddhist_links(dila_person_id);
+            CREATE INDEX idx_bud_links_dzg ON buddhist_links(dzg_path);
+            CREATE INDEX idx_bud_links_kr ON buddhist_links(kr_id);
+        ''')
+
+        uniq_dila_p = len({b[6] for b in bud_links if b[6]})
+        meta_updates.update({
+            'dila_persons_count': str(len(dila_persons)),
+            'dila_places_count': str(len(dila_places)),
+            'dila_catalog_count': str(len(cat_rows)),
+            'buddhist_links_count': str(len(bud_links)),
+        })
+        print(f'[DILA OK] persons={len(dila_persons):,} | places={len(dila_places):,} | catalog={len(cat_rows):,} | 佛典关联={len(bud_links):,} 部 ↔ {uniq_dila_p:,} 位高僧/译师')
+
+        if build_dist and bud_links:
+            out_bud = CAT_DIR / '佛典书目关联.csv'
+            with open(out_bud, 'w', encoding='utf-8-sig', newline='') as f:
+                w = csv.writer(f)
+                w.writerow(['殆知阁路径', 'Kanripo编号', '书名', '大藏经编号', '朝代', '题署', 'DILA人物ID', 'DILA规范名', '生年', '卒年', '匹配依据', '质量等级', 'DILA链接'])
+                for dp, kr_id, title, cid, mdy, byline, dpid, dpname, reason, tier in bud_links:
+                    p = dila_p_by_id.get(dpid)
+                    by_s = '' if (not p or p[4] is None) else str(p[4])
+                    dy_s = '' if (not p or p[5] is None) else str(p[5])
+                    url = f'https://authority.dila.edu.tw/person/?fromInner={dpid}' if dpid else ''
+                    w.writerow([dp, kr_id, title, cid, mdy, byline, dpid, dpname, by_s, dy_s, reason, tier, url])
+            print(f'[DIST OK] {out_bud.name}={out_bud.stat().st_size/1024:.0f} KB')
+
+    # ------------------------------------------------------------------
+    # 6B. Harvard–Fudan CHGIS TGAZ 82,117 历史政区 + 245,042 多语别名
+    # ------------------------------------------------------------------
+    tgaz_db = RAW_DIR / 'tgaz.db'
+    if 'tgaz' in sources and tgaz_db.exists():
+        print('[TGAZ] 导入 Harvard–Fudan CHGIS TGAZ 8.2 万历史政区...', flush=True)
+        tconn = sqlite3.connect(str(tgaz_db))
+        conn.executescript('''
+            DROP TABLE IF EXISTS tgaz_places;
+            DROP TABLE IF EXISTS tgaz_spellings;
+            CREATE TABLE tgaz_places (
+                sys_id TEXT PRIMARY KEY,
+                name_trad TEXT,
+                name_simp TEXT,
+                transcription TEXT,
+                beg_yr INTEGER,
+                end_yr INTEGER,
+                ftype TEXT,
+                parent_name TEXT,
+                present_loc TEXT,
+                lon REAL,
+                lat REAL,
+                data_src TEXT,
+                note TEXT
+            );
+            CREATE TABLE tgaz_spellings (
+                sys_id TEXT,
+                written_form TEXT,
+                form_simp TEXT,
+                script TEXT
+            );
+        ''')
+        full_map = {}
+        for sid, note, ploc in tconn.execute('SELECT sys_id, note, present_location FROM v_full'):
+            full_map[sid] = ((ploc or '').strip(), (note or '').strip()[:500])
+
+        tp_batch = []
+        tp_cnt = 0
+        for r in tconn.execute(
+            'SELECT sys_id, name, transcription, beg_yr, end_yr, ftype_vn, parent_vn, x_coord, y_coord, data_src FROM mv_pn_srch'
+        ):
+            sid, nm, tr, by, ey, ft, par, x, y, dsrc = r
+            nm = (nm or '').strip()
+            if not nm:
+                continue
+            try:
+                lon = float(x) if x not in (None, '') else None
+                lat = float(y) if y not in (None, '') else None
+            except ValueError:
+                lon, lat = None, None
+            ploc, note = full_map.get(sid, ('', ''))
+            tp_batch.append((sid, nm, t2s(nm), (tr or '').strip(), by, ey, (ft or '').strip(), (par or '').strip(), ploc, lon, lat, (dsrc or '').strip(), note))
+            tp_cnt += 1
+            if len(tp_batch) >= 20000:
+                conn.executemany('INSERT OR REPLACE INTO tgaz_places VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)', tp_batch)
+                tp_batch.clear()
+        if tp_batch:
+            conn.executemany('INSERT OR REPLACE INTO tgaz_places VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)', tp_batch)
+
+        sp_batch = []
+        sp_cnt = 0
+        for sid, wf, sc in tconn.execute('SELECT sys_id, written_form, script_name FROM v_placename_names'):
+            wf = (wf or '').strip()
+            if not wf:
+                continue
+            sp_batch.append((sid, wf, t2s(wf), (sc or '').strip()))
+            sp_cnt += 1
+            if len(sp_batch) >= 50000:
+                conn.executemany('INSERT INTO tgaz_spellings VALUES (?,?,?,?)', sp_batch)
+                sp_batch.clear()
+        if sp_batch:
+            conn.executemany('INSERT INTO tgaz_spellings VALUES (?,?,?,?)', sp_batch)
+        tconn.close()
+
+        conn.executescript('''
+            CREATE INDEX idx_tgaz_simp ON tgaz_places(name_simp);
+            CREATE INDEX idx_tgaz_yr ON tgaz_places(beg_yr, end_yr);
+            CREATE INDEX idx_tgaz_sp_simp ON tgaz_spellings(form_simp);
+            CREATE INDEX idx_tgaz_sp_sid ON tgaz_spellings(sys_id);
+        ''')
+        meta_updates.update({'tgaz_places_count': str(tp_cnt), 'tgaz_spellings_count': str(sp_cnt)})
+        print(f'[TGAZ OK] places={tp_cnt:,} | spellings={sp_cnt:,}')
+
+    # ------------------------------------------------------------------
+    # 6C. CC-CEDICT 12.4 万汉英词条 (CC BY-SA 4.0)
+    # ------------------------------------------------------------------
+    ce_gz = RAW_DIR / 'cedict_ts.u8.gz'
+    if 'cedict' in sources and ce_gz.exists():
+        print('[CEDICT] 导入 CC-CEDICT 汉英双语词典...', flush=True)
+        conn.executescript('''
+            DROP TABLE IF EXISTS cedict;
+            CREATE TABLE cedict (
+                trad TEXT,
+                simp TEXT,
+                pinyin TEXT,
+                defs TEXT
+            );
+        ''')
+        ce_re = re.compile(r'^(\S+)\s+(\S+)\s+\[([^\]]+)\]\s+/(.+)/\s*$')
+        ce_batch = []
+        ce_cnt = 0
+        with gzip.open(ce_gz, 'rt', encoding='utf-8', errors='replace') as f:
+            for line in f:
+                if not line or line.startswith('#'):
+                    continue
+                m = ce_re.match(line.rstrip('\r\n'))
+                if not m:
+                    continue
+                tr, sm, py, df = m.groups()
+                ce_batch.append((tr, sm, py, df.replace('/', '；')))
+                ce_cnt += 1
+                if len(ce_batch) >= 30000:
+                    conn.executemany('INSERT INTO cedict VALUES (?,?,?,?)', ce_batch)
+                    ce_batch.clear()
+        if ce_batch:
+            conn.executemany('INSERT INTO cedict VALUES (?,?,?,?)', ce_batch)
+        conn.executescript('''
+            CREATE INDEX idx_cedict_simp ON cedict(simp);
+            CREATE INDEX idx_cedict_trad ON cedict(trad);
+        ''')
+        meta_updates['cedict_count'] = str(ce_cnt)
+        print(f'[CEDICT OK] entries={ce_cnt:,}')
+
+    if meta_updates:
+        conn.executemany('INSERT OR REPLACE INTO meta VALUES (?,?)', list(meta_updates.items()))
+    conn.commit()
+    conn.close()
+    mb = DH_DB.stat().st_size / (1024 * 1024)
+    print(f'[PHASE 2 DB OK] {DH_DB} ({mb:.1f} MB) | {time.time()-t0:.1f}s')
 
 
 def inspect_raw():
     print('=== RAW FILES ===')
     if RAW_DIR.exists():
         for p in sorted(RAW_DIR.iterdir()):
-            print(f'  {p.name:35s} {p.stat().st_size / (1024 * 1024):8.2f} MB')
+            if p.is_file():
+                print(f'  {p.name:40s} {p.stat().st_size / (1024 * 1024):8.2f} MB')
     if DH_DB.exists():
         conn = sqlite3.connect(str(DH_DB))
         print('\n=== COMPILED DH.DB META ===')
         for k, v in conn.execute('SELECT key, value FROM meta ORDER BY key'):
-            print(f'  {k:24s}: {v}')
+            print(f'  {k:26s}: {v}')
         conn.close()
 
 
 def main():
     setup_stdio()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--sources', default='unihan,ids,dila,cbdb', help='逗号分隔的数据源：unihan,ids,dila,cbdb')
+    parser.add_argument('--sources', default='unihan,ids,dila,cbdb,qieyun,tgaz,cedict', help='逗号分隔的数据源：unihan,ids,dila,dila_buddhist,cbdb,qieyun,tgaz,cedict')
     parser.add_argument('--fetch-only', action='store_true', help='仅下载原始数据包')
     parser.add_argument('--compile-only', action='store_true', help='仅离线编译本地数据库与表')
     parser.add_argument('--build-dist', action='store_true', help='同时生成提交到仓库的轻量权威表（tools/data/ 与 目录/）')
@@ -1536,6 +2382,12 @@ def main():
             reigns = compile_reigns(t2s, build_dist=args.build_dist)
         if 'cbdb' in sources:
             compile_cbdb_and_dh_db(t2s, reigns, build_dist=args.build_dist)
+        if args.build_dist:
+            compile_shuowen_and_siku(t2s, build_dist=True)
+        if 'qieyun' in sources:
+            compile_guangyun(t2s, build_dist=args.build_dist)
+        if any(s in sources for s in ('dila', 'dila_buddhist', 'tgaz', 'cedict')):
+            compile_phase2_into_dh_db(t2s, sources, build_dist=args.build_dist)
 
 
 if __name__ == '__main__':
