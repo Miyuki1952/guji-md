@@ -1,3 +1,23 @@
+# Local caches and downloaded external databases (rebuilt via `python tools/guji.py sync` / `index`)
 .guji_cache/
+*.sqlite
+*.db
+*.db-wal
+*.db-shm
+
+# Local precision campaign scratch workspace & sampling reports
+精度提升专项/
+订正抽查_第一批100条.xlsx
+
+# Python artifacts
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

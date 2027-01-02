@@ -8,8 +8,19 @@
 
 ## 怎么用
 
-- 查书：`python tools/guji.py find 论语`；跨平台全文检索：`python tools/guji.py grep 学而时习之 -p 殆知阁/儒藏`；读整部：`python tools/guji.py show <路径>`；构建毫秒级本地 FTS5 索引：`python tools/guji.py index`；导出 AI/RAG 语料：`python tools/guji.py export -o corpus.jsonl --tier S,A --mask-pua`
-- 机器索引（CSV，UTF-8 BOM）：`目录/殆知阁.csv`、`目录/Kanripo.csv`、`目录/对勘总表.csv`、`目录/全部关系.csv`、`目录/质量分级清单.csv`
+- 查书：`python tools/guji.py find 论语`；跨平台全文检索（支持 `--variants` Unihan 简繁/异体扩展）：`python tools/guji.py grep 疏称 --variants -p 殆知阁/史藏/正史`；读整部：`python tools/guji.py show <路径>`；构建毫秒级本地 FTS5 索引：`python tools/guji.py index`；导出 AI/RAG 富元数据语料：`python tools/guji.py export -o corpus.jsonl --tier S,A --enrich --mask-pua`
+- **数字人文数据中心（十大开源权威库融合）**（详见 [docs/DATA_CENTER.md](docs/DATA_CENTER.md)）：
+  - 全景统计看板：`python tools/guji.py stats`
+  - 五维古籍字书字典（Unihan 10.3 万字 + CHISE IDS 8.8 万字 + 《说文解字》9,825 字 + 《大宋重修广韵》2.5 万音项 + 语料用例）：`python tools/guji.py char 德 疏 襜 --corpus`
+  - 《大宋重修广韵》中古音韵/反切/小韵同音字检索：`python tools/guji.py rhyme 东 --same-rhyme` / `python tools/guji.py rhyme 東平`
+  - 典籍全景卡片（馆藏分级 + CBDB/DILA 著者 + 《钦定四库全书总目提要》9,838 部官修解题）：`python tools/guji.py book 资治通鉴`
+  - 历代帝王年号 ↔ 公元纪年/干支双向换算（965 条 DILA + CBDB 年号，支持 `--grep` 联动查史料）：`python tools/guji.py era 嘉祐三年 --grep` / `python tools/guji.py era 1058`
+  - 双库历史人物与社会网络（内置 4,379 部 CBDB + 5,095 部 DILA 佛典关联即用；运行 `python tools/guji.py sync` 一键解锁 64.9 万 CBDB 含科举入仕 + 5.2 万 DILA 佛学人物）：`python tools/guji.py person 苏轼 --network --grep` / `python tools/guji.py person 玄奘`
+  - 哈佛 CBDB 3.4 万历代职官辞典（含 Charles Hucker 英译与历任名臣）：`python tools/guji.py office 翰林学士 --dynasty 宋`
+  - 三库历史地理与圣地古寺（CHGIS TGAZ 8.2 万 763 BCE–1911 CE 政区 + DILA 5.9 万佛学圣地寺庙 + CBDB 3 万地名 + 151 部馆藏方志）：`python tools/guji.py place 长安 --year -200` / `python tools/guji.py place 五台山`
+  - 中国历代度量衡换算（先秦至清 12 朝 ↔ 现代公制）：`python tools/guji.py unit 10 汉尺` / `python tools/guji.py unit 尺`
+  - 多源古今词典检索（CC-CEDICT 12.5 万词条 + CBDB 职官 + 说文/广韵 + DILA）：`python tools/guji.py dict 格物致知`
+- 机器索引（CSV，UTF-8 BOM）：`目录/殆知阁.csv`、`目录/Kanripo.csv`、`目录/对勘总表.csv`、`目录/全部关系.csv`、`目录/质量分级清单.csv`、`目录/人物书目关联.csv`、`目录/佛典书目关联.csv`、`目录/地名方志索引.csv`
 - 只取部分内容，不必整库下载：`git clone --depth 1 --filter=blob:none --sparse <仓库地址>`，再 `git sparse-checkout set 目录 tools 殆知阁/儒藏`
 - 约 380 KB 以下的书是单个 `.md`；更大的书是一个文件夹，`README.md` 为分卷目录，正文为 `001.md`、`002.md`……
 
@@ -160,5 +171,7 @@ Kanripo 总目著录 10,148 部，其中 802 部在 GitHub 上没有公开仓库
 ## 授权
 
 CBETA 注明限非商业使用，本库未收其全文，只在校勘记中引用短异文。维基文库内容按其 CC BY-SA 条款使用，须署名并以相同方式共享。
+
+数字人文数据中心整合的外部开源权威实体表分别遵循上游开源协议（详见 [docs/DATA_CENTER.md](docs/DATA_CENTER.md)）：Unicode Unihan 遵循 Unicode License v3；哈佛大学 [CBDB](https://cbdb.hsites.harvard.edu/) 遵循 CC BY-NC-SA 4.0 International 及 CBDB 数据授权条款；法鼓文理学院 [DILA Authority Databases](https://github.com/DILA-edu/Authority-Databases)（时间/人物/地名/经录）遵循 CC BY-SA 3.0 Unported；哈佛–复旦 [CHGIS / TGAZ](https://chgis.fairbank.fas.harvard.edu/) 遵循 CC BY-NC 4.0 / 学术开放授权；`nk2028/tshet-uinh-data`《大宋重修广韵》遵循 CC0-1.0；CC-CEDICT 遵循 CC BY-SA 4.0；CHISE/CJKVI IDS 遵循 GPL / CC BY-SA；OpenCC 遵循 Apache 2.0；《说文解字》《四库全书总目提要》属公有领域。
 
 两处来源的授权条款均**未能核实**：殆知阁仓库没有许可证文件；Kanripo 请以其官网声明为准，其佛典部分标注来自 CBETA 编号体系，可能另有限制。公开发布或商用前请先确认。
