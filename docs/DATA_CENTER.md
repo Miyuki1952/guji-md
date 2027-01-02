@@ -102,6 +102,9 @@ python tools/guji.py index -p 殆知阁/史藏   # 也可仅索引指定部类
 
 # 15. 同步外部权威数据源
 python tools/guji.py sync
+
+# 16. 启动本地满血科研网页端（与 GitHub Pages 共享古典美学界面，浏览器直连 FTS5 与十大权威库）
+python tools/guji.py serve --port 8765
 ```
 
 ---

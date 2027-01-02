@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中文古籍数字人文数据中心 · guji-md</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="seal">古籍</div>
+        <div>
+          <h1>中文古籍数字人文数据中心</h1>
+          <div class="sub">15 亿字精校全文库（殆知阁 × 京大 Kanripo）· 十大开源权威汉学数据库融合</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span id="modePill" class="mode-pill">检测运行模式中…</span>
+        <a class="icon-btn" href="https://github.com/Miyuki1952/guji-md" target="_blank" rel="noopener">GitHub 仓库</a>
+        <button id="themeBtn" class="icon-btn" type="button">暗色护眼</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="statsStrip" class="stats-strip">
+    <div class="stat-card"><div class="k">精校古籍全库</div><div class="v">15,694 部</div><div class="d">殆知阁 14.97 亿字 · S+A+B 86.9%</div></div>
+    <div class="stat-card"><div class="k">审定订正总量</div><div class="v">526,103 处</div><div class="d">1,620 波实证精校 · 76.1% 零残码</div></div>
+    <div class="stat-card"><div class="k">五维字书与音韵</div><div class="v">103,004 字</div><div class="d">Unihan · IDS · 说文 · 广韵 CC0</div></div>
+    <div class="stat-card"><div class="k">历史人物与佛学</div><div class="v" id="statPersonVal">9,474 关联</div><div class="d" id="statPersonSub">CBDB 64.9万 + DILA 5.2万高僧</div></div>
+    <div class="stat-card"><div class="k">历史地理与年号</div><div class="v" id="statGeoVal">965 年号</div><div class="d" id="statGeoSub">CHGIS TGAZ 8.2万 + DILA 5.9万</div></div>
+    <div class="stat-card"><div class="k">毫秒全文索引</div><div class="v" id="statFtsVal">就绪检查</div><div class="d" id="statFtsSub">方案 C 16,526 部去重满血版</div></div>
+  </section>
+
+  <nav class="nav-tabs" id="navTabs">
+    <button class="tab-btn active" data-tab="grep">全文检索</button>
+    <button class="tab-btn" data-tab="books">书目与四库提要</button>
+    <button class="tab-btn" data-tab="person">人物与关系网</button>
+    <button class="tab-btn" data-tab="place">历史地理与圣地</button>
+    <button class="tab-btn" data-tab="char">五维字典与广韵</button>
+    <button class="tab-btn" data-tab="era">历代年号换算</button>
+    <button class="tab-btn" data-tab="office">历代职官辞典</button>
+    <button class="tab-btn" data-tab="unit">历代度量衡</button>
+    <button class="tab-btn" data-tab="dict">古今词典</button>
+  </nav>
+
+  <main class="main-wrap">
+    <div class="panel" id="panel"></div>
+  </main>
+
+  <!-- 内置古籍阅读器 -->
+  <div id="readerModal" class="reader-modal" role="dialog" aria-modal="true">
+    <div class="reader-shell">
+      <div class="reader-head">
+        <div>
+          <span id="readerTier" class="tier"></span>
+          <span id="readerTitle" class="reader-title">加载中…</span>
+          <div id="readerPath" class="card-meta"></div>
+        </div>
+        <div class="reader-controls">
+          <select id="readerPartSelect" class="search-select" style="display:none;padding:5px 8px;font-size:13px"></select>
+          <button id="readerVertBtn" class="btn-secondary" type="button">切换竖排</button>
+          <button id="readerFontMinus" class="btn-secondary" type="button">A-</button>
+          <button id="readerFontPlus" class="btn-secondary" type="button">A+</button>
+          <a id="readerGhLink" class="btn-secondary" target="_blank" rel="noopener">GitHub 原文</a>
+          <button id="readerClose" class="btn-primary" style="padding:6px 14px" type="button">关闭</button>
+        </div>
+      </div>
+      <div id="readerBody" class="reader-body"></div>
+    </div>
+  </div>
+
+  <footer>
+    数据中心遵循 100% 开源合规原则：Unicode Unihan (Unicode v3) · Harvard CBDB (CC BY-NC-SA 4.0) · 法鼓 DILA 权威库 (CC BY-SA 3.0) ·
+    Harvard–Fudan CHGIS TGAZ (CC BY-NC 4.0) · nk2028《广韵》(CC0-1.0) · CC-CEDICT (CC BY-SA 4.0) · CHISE IDS · OpenCC · 公版《说文解字》《四库全书总目提要》
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1901,6 +1901,18 @@ def main():
     p_stats = sub.add_parser('stats', help='查看数字人文数据中心全景统计看板')
     p_stats.set_defaults(f=cmd_stats)
 
+    p_srv = sub.add_parser('serve', help='启动本地满血科研网页端（浏览器直连 FTS5 毫秒全文索引与十大权威库）')
+    p_srv.add_argument('--host', default='127.0.0.1', help='监听地址（默认 127.0.0.1）')
+    p_srv.add_argument('--port', type=int, default=8765, help='监听端口（默认 8765）')
+    p_srv.add_argument('--no-browser', action='store_true', help='启动时不自动打开浏览器')
+    def _cmd_serve(sa):
+        tdir = str(pathlib.Path(__file__).resolve().parent)
+        if tdir not in sys.path:
+            sys.path.insert(0, tdir)
+        import web as _web
+        _web.run_server(host=sa.host, port=sa.port, open_browser=not sa.no_browser)
+    p_srv.set_defaults(f=_cmd_serve)
+
     args = parser.parse_args()
     try:
         args.f(args)
