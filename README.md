@@ -8,8 +8,14 @@
 
 ## 怎么用
 
-- 查书：`python tools/guji.py find 论语`；跨平台全文检索：`python tools/guji.py grep 学而时习之 -p 殆知阁/儒藏`；读整部：`python tools/guji.py show <路径>`；构建毫秒级本地 FTS5 索引：`python tools/guji.py index`；导出 AI/RAG 语料：`python tools/guji.py export -o corpus.jsonl --tier S,A --mask-pua`
-- 机器索引（CSV，UTF-8 BOM）：`目录/殆知阁.csv`、`目录/Kanripo.csv`、`目录/对勘总表.csv`、`目录/全部关系.csv`、`目录/质量分级清单.csv`
+- 查书：`python tools/guji.py find 论语`；跨平台全文检索（支持 `--variants` Unihan 简繁/异体扩展）：`python tools/guji.py grep 疏称 --variants -p 殆知阁/史藏/正史`；读整部：`python tools/guji.py show <路径>`；构建毫秒级本地 FTS5 索引：`python tools/guji.py index`；导出 AI/RAG 富元数据语料：`python tools/guji.py export -o corpus.jsonl --tier S,A --enrich --mask-pua`
+- **数字人文数据中心**（详见 [docs/DATA_CENTER.md](docs/DATA_CENTER.md)）：
+  - 全景统计看板：`python tools/guji.py stats`
+  - Unihan + CHISE 古籍字典（10.3 万汉字、部首笔画、广韵反切、中古唐音、康熙/汉语大字典/宋本广韵索引、IDS 拆解与语料用例）：`python tools/guji.py char 疏 襜 U+23A81 --corpus`
+  - 历代帝王年号 ↔ 公元纪年/干支双向换算（965 条 DILA + CBDB 年号，支持 `--grep` 联动查史料）：`python tools/guji.py era 嘉祐三年 --grep` / `python tools/guji.py era 1058`
+  - 哈佛 CBDB 历史人物传记、亲属/交游网络与全别名语料联检（仓库内置 4,374 部书目 ↔ 2,270 位著者即用，运行 `python tools/guji.py sync` 一键拉取 64.9 万全量 CBDB + 3 万 CHGIS 历史政区）：`python tools/guji.py person 苏轼 --network --grep`
+  - CHGIS/CBDB 历史政区、经纬度与馆藏方志检索：`python tools/guji.py place 临安 --year 1200 --grep`
+- 机器索引（CSV，UTF-8 BOM）：`目录/殆知阁.csv`、`目录/Kanripo.csv`、`目录/对勘总表.csv`、`目录/全部关系.csv`、`目录/质量分级清单.csv`、`目录/人物书目关联.csv`、`目录/地名方志索引.csv`
 - 只取部分内容，不必整库下载：`git clone --depth 1 --filter=blob:none --sparse <仓库地址>`，再 `git sparse-checkout set 目录 tools 殆知阁/儒藏`
 - 约 380 KB 以下的书是单个 `.md`；更大的书是一个文件夹，`README.md` 为分卷目录，正文为 `001.md`、`002.md`……
 
@@ -160,5 +166,7 @@ Kanripo 总目著录 10,148 部，其中 802 部在 GitHub 上没有公开仓库
 ## 授权
 
 CBETA 注明限非商业使用，本库未收其全文，只在校勘记中引用短异文。维基文库内容按其 CC BY-SA 条款使用，须署名并以相同方式共享。
+
+数字人文数据中心整合的外部开源权威实体表分别遵循上游开源协议（详见 [docs/DATA_CENTER.md](docs/DATA_CENTER.md)）：Unicode Unihan 遵循 Unicode License v3；哈佛大学中国历代人物传记资料库 [CBDB](https://cbdb.hsites.harvard.edu/) 遵循 CC BY-NC-SA 4.0 International 及 CBDB 数据授权条款；法鼓文理学院 [DILA Authority Databases](https://github.com/DILA-edu/Authority-Databases) 遵循 CC BY-SA 3.0 Unported；CHISE/CJKVI IDS 遵循 GPL / CC BY-SA；OpenCC 遵循 Apache 2.0。
 
 两处来源的授权条款均**未能核实**：殆知阁仓库没有许可证文件；Kanripo 请以其官网声明为准，其佛典部分标注来自 CBETA 编号体系，可能另有限制。公开发布或商用前请先确认。
