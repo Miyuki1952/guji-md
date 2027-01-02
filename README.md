@@ -8,7 +8,7 @@
 
 ## 怎么用
 
-- 查书：`python tools/guji.py find 论语`；跨平台全文检索（支持 `--variants` Unihan 简繁/异体扩展）：`python tools/guji.py grep 疏称 --variants -p 殆知阁/史藏/正史`；读整部：`python tools/guji.py show <路径>`；构建毫秒级本地 FTS5 索引：`python tools/guji.py index`；导出 AI/RAG 富元数据语料：`python tools/guji.py export -o corpus.jsonl --tier S,A --enrich --mask-pua`
+- 查书：`python tools/guji.py find 论语`；跨平台全文检索（支持 `--variants` Unihan 简繁/异体扩展）：`python tools/guji.py grep 疏称 --variants -p 殆知阁/史藏/正史`；读整部：`python tools/guji.py show <路径>`；构建毫秒级本地 FTS5 索引（推荐 `--dedup` 殆知阁全库 + Kanripo 832 部增量零重复模式）：`python tools/guji.py index --dedup`；导出 AI/RAG 富元数据语料：`python tools/guji.py export -o corpus.jsonl --tier S,A --enrich --mask-pua`
 - **数字人文数据中心（十大开源权威库融合）**（详见 [docs/DATA_CENTER.md](docs/DATA_CENTER.md)）：
   - 全景统计看板：`python tools/guji.py stats`
   - 五维古籍字书字典（Unihan 10.3 万字 + CHISE IDS 8.8 万字 + 《说文解字》9,825 字 + 《大宋重修广韵》2.5 万音项 + 语料用例）：`python tools/guji.py char 德 疏 襜 --corpus`

@@ -96,8 +96,9 @@ python tools/guji.py dict 格物致知 --grep -p 殆知阁/儒藏 -n 10
 # 13. 导出 AI 预训练 / RAG 富元数据 JSONL（自动注入 CBDB_ID / DILA_ID / 大藏经号 / 朝代 / 生卒年 / 籍贯 / 质量等级）
 python tools/guji.py export -o corpus_sa.jsonl --tier S,A --enrich --mask-pua --strip-notes --max-chars 2000
 
-# 14. 构建本地 SQLite FTS5 trigram 毫秒级全文索引
-python tools/guji.py index -p 殆知阁
+# 14. 构建本地 SQLite FTS5 trigram 毫秒级全文索引（推荐 --dedup 方案 C 零重复满血模式：殆知阁全库 + Kanripo 832 部独占/更全增量，17.45 亿字符查询 1.5–17 ms）
+python tools/guji.py index --dedup
+python tools/guji.py index -p 殆知阁/史藏   # 也可仅索引指定部类
 
 # 15. 同步外部权威数据源
 python tools/guji.py sync

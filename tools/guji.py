@@ -47,9 +47,11 @@ DATA_DIR = R / 'tools' / 'data'
 
 FM_RE = re.compile(r'\A---\r?\n.*?\r?\n---\r?\n', re.DOTALL)
 NOTE_RE = re.compile(r'\[\d{1,3}\]|（\d{1,3}）')
+PAGE_COMMENT_RE = re.compile(r'<!--.*?-->')
 PUA_RE = re.compile(r'[\uE000-\uF8FF]')
 DIGIT_MD_RE = re.compile(r'^\d+\.md$')
 PARENS_RE = re.compile(r'[\(（\[【][^\)）\]】]*[\)）\]】]')
+KANRIPO_INC_STATES = {'仅此库', '殆知阁本为部分', '同题异本'}
 
 STEMS = '甲乙丙丁戊己庚辛壬癸'
 BRANCHES = '子丑寅卯辰巳午未申酉戌亥'
@@ -426,7 +428,8 @@ def _grep_fts5(q_list, subpath, limit, db_path, rx):
 
         k = 0
         for path, line_no, raw_text in conn.execute(sql, params):
-            for m in rx.finditer(raw_text):
+            display_line = PAGE_COMMENT_RE.sub('', raw_text)
+            for m in rx.finditer(display_line):
                 if k >= limit:
                     print(f'…只显示前 {limit} 条（-n 调整，FTS5 索引命中）')
                     return True
@@ -487,7 +490,7 @@ def _grep_python(subpath, limit, rx):
                 print(f'{rel}:{idx}:{m.group(0)}')
 
 
-def run_corpus_grep(query, subpath='殆知阁', limit=30, db='', no_index=False, pure_python=False, regex=False, variants=''):
+def run_corpus_grep(query, subpath='', limit=30, db='', no_index=False, pure_python=False, regex=False, variants=''):
     db_path = pathlib.Path(db) if db else DEFAULT_DB
 
     if regex:
@@ -517,9 +520,10 @@ def run_corpus_grep(query, subpath='殆知阁', limit=30, db='', no_index=False,
         if _grep_fts5(fts_queries, subpath, limit, db_path, rx):
             return
 
-    if not pure_python and _grep_rg(subpath, limit, pat, rx):
+    scan_path = subpath if subpath else '殆知阁'
+    if not pure_python and _grep_rg(scan_path, limit, pat, rx):
         return
-    _grep_python(subpath, limit, rx)
+    _grep_python(scan_path, limit, rx)
 
 
 def cmd_grep(a):
@@ -1460,25 +1464,60 @@ def cmd_dict(a):
 # 13. index
 # ============================================================================
 
+def _iter_dedup_md_files():
+    """方案 C 零重复满血迭代：殆知阁全库 + Kanripo 仅此库/殆知阁本为部分/同题异本（精准避开 8,454 部重复书）。"""
+    dzg_files = list(iter_md_files('殆知阁'))
+    kr_files = []
+    kr_books_ok = 0
+    for r in read_csv_rows('Kanripo.csv'):
+        if r.get('对照状态') not in KANRIPO_INC_STATES:
+            continue
+        p = r.get('路径', '').strip()
+        if not p:
+            continue
+        target = R / (p[:-len('README.md')] if p.endswith('/README.md') else p)
+        if not target.exists():
+            continue
+        sub = list(iter_md_files(target))
+        if sub:
+            kr_books_ok += 1
+            kr_files.extend(sub)
+    return dzg_files + kr_files, len(dzg_files), len(kr_files), kr_books_ok
+
+
 def cmd_index(a):
     t0 = time.time()
     db_path = pathlib.Path(a.db) if a.db else DEFAULT_DB
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    if db_path.exists():
-        db_path.unlink()
+    tmp_db = db_path.with_suffix('.part')
+    if tmp_db.exists():
+        tmp_db.unlink()
 
-    conn = sqlite3.connect(str(db_path))
+    if a.dedup:
+        files, dzg_fcnt, kr_fcnt, kr_bcnt = _iter_dedup_md_files()
+        mode_desc = f'dedup (殆知阁全库 {dzg_fcnt:,} 文件 + Kanripo 增量 {kr_bcnt:,} 部/{kr_fcnt:,} 文件)'
+        print(f'[INDEX] 启动方案 C 去重全量索引：{mode_desc}', flush=True)
+    else:
+        files = list(iter_md_files(a.p))
+        dzg_fcnt, kr_fcnt, kr_bcnt = len(files), 0, 0
+        mode_desc = f'prefix:{a.p}'
+        print(f'[INDEX] 启动目录索引：{a.p}（{len(files):,} 文件）', flush=True)
+
+    conn = sqlite3.connect(str(tmp_db))
     conn.execute('PRAGMA synchronous = OFF')
     conn.execute('PRAGMA journal_mode = OFF')
     conn.execute('PRAGMA temp_store = MEMORY')
+    conn.execute('PRAGMA cache_size = -256000')
+    conn.execute('CREATE TABLE fts_meta (key TEXT PRIMARY KEY, value TEXT)')
     conn.execute('CREATE VIRTUAL TABLE docs USING fts5(path UNINDEXED, line_no UNINDEXED, raw_text UNINDEXED, body, tokenize=trigram)')
 
     batch = []
     file_cnt = 0
     row_cnt = 0
     char_cnt = 0
+    total_files = len(files)
 
-    for f in iter_md_files(a.p):
+    for f in files:
         rel = f.relative_to(R).as_posix()
         txt = f.read_text(encoding='utf-8', errors='replace')
         body, fm_lines = strip_frontmatter(txt)
@@ -1487,21 +1526,41 @@ def cmd_index(a):
             s = line.strip()
             if not s:
                 continue
-            clean = NOTE_RE.sub('', s)
+            clean = NOTE_RE.sub('', PAGE_COMMENT_RE.sub('', s))
+            if not clean:
+                continue
             batch.append((rel, idx, s, clean))
             row_cnt += 1
             char_cnt += len(clean)
-            if len(batch) >= 20000:
+            if len(batch) >= 50000:
                 conn.executemany('INSERT INTO docs(path, line_no, raw_text, body) VALUES (?,?,?,?)', batch)
                 batch.clear()
+        if file_cnt % 2000 == 0 or file_cnt == total_files:
+            dt = time.time() - t0
+            print(f'  ... {file_cnt:,}/{total_files:,} 文件 ({file_cnt*100.0/max(1,total_files):.1f}%) | 行数={row_cnt:,} | 字数={char_cnt:,} | {dt:.1f}s', flush=True)
 
     if batch:
         conn.executemany('INSERT INTO docs(path, line_no, raw_text, body) VALUES (?,?,?,?)', batch)
+
+    meta_rows = [
+        ('mode', 'dedup' if a.dedup else f'prefix:{a.p}'),
+        ('mode_desc', mode_desc),
+        ('files', str(file_cnt)),
+        ('dzg_files', str(dzg_fcnt)),
+        ('kr_inc_books', str(kr_bcnt)),
+        ('kr_inc_files', str(kr_fcnt)),
+        ('lines', str(row_cnt)),
+        ('chars', str(char_cnt)),
+        ('built_at', time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())),
+    ]
+    conn.executemany('INSERT OR REPLACE INTO fts_meta VALUES (?,?)', meta_rows)
     conn.commit()
     conn.close()
+
+    tmp_db.replace(db_path)
     dt = time.time() - t0
     mb = db_path.stat().st_size / (1024 * 1024)
-    print(f'[INDEX OK] files={file_cnt:,} | lines={row_cnt:,} | chars={char_cnt:,} | db={db_path} ({mb:.1f} MB) | {dt:.1f}s')
+    print(f'[INDEX OK] mode={mode_desc} | files={file_cnt:,} | lines={row_cnt:,} | chars={char_cnt:,} | db={db_path} ({mb:.1f} MB) | {dt:.1f}s')
 
 
 # ============================================================================
@@ -1700,9 +1759,18 @@ def cmd_stats(_a):
         print('    dh.db (全量融合库) : 未构建（运行 python tools/guji.py sync 一键拉取全套 10 大权威库）')
     if DEFAULT_DB.exists():
         mb = DEFAULT_DB.stat().st_size / (1024 * 1024)
-        print(f'    fts5.db (全文索引) : 已就绪 ({mb:.1f} MB)')
+        extra = ''
+        try:
+            fconn = sqlite3.connect(str(DEFAULT_DB))
+            if _has_table(fconn, 'fts_meta'):
+                fm = dict(fconn.execute('SELECT key, value FROM fts_meta').fetchall())
+                extra = f' | {fm.get("mode_desc", fm.get("mode", ""))} | {int(fm.get("chars", 0)):,} 字'
+            fconn.close()
+        except Exception:
+            pass
+        print(f'    fts5.db (全文索引) : 已就绪 ({mb / 1024:.2f} GB{extra})' if mb >= 1024 else f'    fts5.db (全文索引) : 已就绪 ({mb:.1f} MB{extra})')
     else:
-        print('    fts5.db (全文索引) : 未构建（运行 python tools/guji.py index 构建毫秒级全文索引）')
+        print('    fts5.db (全文索引) : 未构建（运行 python tools/guji.py index --dedup 构建去重满血毫秒索引）')
 
 
 def main():
@@ -1725,7 +1793,7 @@ def main():
 
     p_grep = sub.add_parser('grep', help='跨平台全文检索（支持 FTS5 与 --variants Unihan 简繁/异体扩展）')
     p_grep.add_argument('q')
-    p_grep.add_argument('-p', default='殆知阁', help='检索目录前缀（默认 殆知阁）')
+    p_grep.add_argument('-p', default='', help='检索目录前缀（留空=搜全量索引库；无索引时默认 殆知阁）')
     p_grep.add_argument('-n', type=int, default=30, help='最多返回条数')
     p_grep.add_argument('--db', default='', help='自定义 FTS5 索引数据库路径')
     p_grep.add_argument('--variants', nargs='?', const='strict', choices=('strict', 'broad'), default='',
@@ -1757,7 +1825,7 @@ def main():
     p_era.add_argument('q', help='年号（如 嘉祐三年、乾隆）或公元年（如 1058、公元前140年）')
     p_era.add_argument('--dynasty', default='', help='按朝代筛选（如 宋、唐、清）')
     p_era.add_argument('--grep', action='store_true', help='自动在古籍库中检索该纪年史料')
-    p_era.add_argument('-p', default='殆知阁', help='检索目录前缀（默认 殆知阁）')
+    p_era.add_argument('-p', default='', help='检索目录前缀（留空=全量索引；无索引默认 殆知阁）')
     p_era.add_argument('-n', type=int, default=20, help='检索最多显示条数')
     p_era.set_defaults(f=cmd_era)
 
@@ -1766,7 +1834,7 @@ def main():
     p_person.add_argument('--dynasty', default='', help='按朝代筛选')
     p_person.add_argument('--network', action='store_true', help='显示 CBDB 亲属关系与社会交游网络')
     p_person.add_argument('--grep', action='store_true', help='用规范名 + 字号别称联合检索全库语料')
-    p_person.add_argument('-p', default='殆知阁', help='语料联检目录前缀（默认 殆知阁）')
+    p_person.add_argument('-p', default='', help='语料联检目录前缀（留空=全量索引；无索引默认 殆知阁）')
     p_person.add_argument('-n', type=int, default=20, help='语料联检最多显示条数')
     p_person.add_argument('--limit', type=int, default=5, help='同名人物最多显示位数（默认 5）')
     p_person.add_argument('--dh-db', default='', help='自定义 dh.db 路径')
@@ -1776,7 +1844,7 @@ def main():
     p_off.add_argument('q', help='官职名称（如 翰林学士、提举、节度使）')
     p_off.add_argument('--dynasty', default='', help='按朝代筛选')
     p_off.add_argument('--grep', action='store_true', help='自动在古籍库中检索该官职用例')
-    p_off.add_argument('-p', default='殆知阁', help='检索目录前缀（默认 殆知阁）')
+    p_off.add_argument('-p', default='', help='检索目录前缀（留空=全量索引；无索引默认 殆知阁）')
     p_off.add_argument('-n', type=int, default=20, help='检索最多显示条数')
     p_off.add_argument('--limit', type=int, default=8, help='最多显示职官条数')
     p_off.add_argument('--dh-db', default='', help='自定义 dh.db 路径')
@@ -1786,7 +1854,7 @@ def main():
     p_place.add_argument('q', help='古地名、古寺名山或政区 ID')
     p_place.add_argument('--year', type=int, default=None, help='筛选特定公元年存续的政区（如 1200、-200）')
     p_place.add_argument('--grep', action='store_true', help='自动在语料库中检索该古地名')
-    p_place.add_argument('-p', default='殆知阁', help='检索目录前缀（默认 殆知阁）')
+    p_place.add_argument('-p', default='', help='检索目录前缀（留空=全量索引；无索引默认 殆知阁）')
     p_place.add_argument('-n', type=int, default=20, help='检索最多显示条数')
     p_place.add_argument('--limit', type=int, default=10, help='每库最多显示条数')
     p_place.add_argument('--dh-db', default='', help='自定义 dh.db 路径')
@@ -1799,13 +1867,14 @@ def main():
     p_dict = sub.add_parser('dict', help='多源古今词典检索（CC-CEDICT + CBDB职官 + 说文/广韵 + DILA）')
     p_dict.add_argument('q', help='词语或单字')
     p_dict.add_argument('--grep', action='store_true', help='自动在古籍库中检索用例')
-    p_dict.add_argument('-p', default='殆知阁', help='检索目录前缀（默认 殆知阁）')
+    p_dict.add_argument('-p', default='', help='检索目录前缀（留空=全量索引；无索引默认 殆知阁）')
     p_dict.add_argument('-n', type=int, default=15, help='检索最多显示条数')
     p_dict.add_argument('--dh-db', default='', help='自定义 dh.db 路径')
     p_dict.set_defaults(f=cmd_dict)
 
     p_idx = sub.add_parser('index', help='构建本地 SQLite FTS5 trigram 毫秒级全文索引')
-    p_idx.add_argument('-p', default='殆知阁', help='要索引的目录（默认 殆知阁）')
+    p_idx.add_argument('-p', default='殆知阁', help='要索引的目录（默认 殆知阁；传 --dedup 时自动覆盖全库+去重增量）')
+    p_idx.add_argument('--dedup', action='store_true', help='方案 C 零重复满血模式：殆知阁全库 + Kanripo 832 部独占/更全增量书目')
     p_idx.add_argument('--db', default='', help='输出 SQLite 文件路径（默认 .guji_cache/fts5.db）')
     p_idx.set_defaults(f=cmd_index)
 
