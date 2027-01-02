@@ -282,7 +282,7 @@ def one(j):
         elif a1>a0 and all(map(ispu,ca[a0:a1])):
             if all(not v for v in rd): continue
             k='殆阙字'
-            if a1-a0==1 and len(tv)==1 and len(rd)==1 and not sup and tv[0] not in(0x3013,0x25a1,0x3007) and a0 not in sE and a1 not in sA:
+            if a1-a0==1 and len(tv)==1 and len(rd)==1 and not sup and tv[0] not in(0x3013,0x25a1,0x3007,0x4e28) and a0 not in sE and a1 not in sA:
                 k='代码字'
                 if SITES: continue
                 fix=1;arr0[pos[a0]]=ord(wr(raw)) if len(raw)==1 else tv[0]

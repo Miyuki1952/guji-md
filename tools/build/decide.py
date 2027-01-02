@@ -138,10 +138,10 @@ def main():
                 elif y in E[x] or pr in NO: pass
                 else:
                     m=bm[i,x];dom=m[y]>=3 and m[y]>=.9*sum(m.values());s=sim(x,y)
-                    tx=T2S.convert(x);norm_bk=(0x4e00<=ord(x)<0xa000) and ((tx!=x and gb(tx)) or plaus(x,pre,post))
+                    tx=T2S.convert(x);norm_bk=(0x4e00<=ord(x)<0xa000) and ((tx!=x and (tx==y or y in E[tx] or tx+y in NO)) or plaus(x,pre,post))
                     if dom and not(s>=.34 and len(pb[pr])>=3) and cy>=1 and (n2>=1 or ind>=2): r='乱码字'
                     elif s<.34 and n2>=2 and cy>=2 and gb(y) and (not norm_bk or (kd=='多证异' and ind>=2 and n2>=5 and cy>=5)): r='乱码字'
-            elif LEX.search(t) or pr in NO or {x,y}<=FN or {x,y}&(NUM|ETH) and not({x,y}&{'千','十','百','五','四','八','一','二','三','万'} and pr in AT and pr not in('八六',)): pass
+            elif LEX.search(t) or pr in NO or {x,y}<=FN or {x,y}&(NUM|ETH) and not({x,y}&{'千','十','百','五','四','八','一','二','三','万'} and pr in AT and pr not in('八六',)) and not(pr in OKP and kd=='多证异' and ind>=2 and n2>=10 and cy>=10): pass
             elif NUM>={x,y}: pass
             elif pr=='郄却' and (raw not in '却卻' or post[:1] in '克縠锜犨至芮缺诜鉴愔超正昙俭氏献家雍谷縠犫称隆虑曼州' or pre[-1:] in '晋胥栾姓刘'): pass
             elif pr in CONV: r='繁简转换' if n2>=2 and cy>=2 else None
